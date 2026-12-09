@@ -5,6 +5,12 @@ löscht ausgewählte Kommentartypen in fortsetzbaren Schritten, exportiert CSV u
 öffentliche Kommentare, ohne Editor-Notizen zu verlieren. Veröffentlicht auf
 https://wordpress.org/plugins/delete-disable-comments/ (Autor-Konto `helpstring`).
 
+## Programm für dieses Projekt
+
+Dieses Projekt läuft in **Claude Code**: PM und alle Arbeits-Chats sitzen dort. Aus Codex wird an diesem
+Projekt nicht gearbeitet. Überschneidungen mit anderen Projekten werden über ein GitHub-Issue abgestimmt.
+(Entscheidung des Inhabers, 09.12.2026)
+
 ## Aufbau
 
 - Der Plugin-Quellcode liegt in `wp-content/plugins/delete-disable-comments/` (Haupt-Datei,
