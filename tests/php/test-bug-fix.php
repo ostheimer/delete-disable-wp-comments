@@ -78,6 +78,7 @@ function delete_option($name) { unset(DDWPC_Test_State::$options[$name]); return
 function register_activation_hook($file, $cb) { /* no-op */ }
 function register_deactivation_hook($file, $cb) { /* no-op */ }
 
+function get_post_type_object($type) { return null; }
 function get_post_types($args = [], $output = 'names') { return ['post', 'page']; }
 function post_type_supports($post_type, $feature) { return true; }
 function remove_post_type_support($post_type, $feature) { /* no-op */ }
@@ -121,13 +122,23 @@ function wp_update_post($post = [], $wp_error = false, $fire_after_hooks = true)
 final class DDWPC_Test_WPDB {
     public string $comments = 'wp_comments';
     public string $last_error = '';
-    public function prepare($sql, ...$args) { return vsprintf($sql, $args); }
+    public function prepare($sql, ...$args) { return vsprintf(str_replace('%s', "'%s'", $sql), $args); }
+    /** Fixtures matching the status, post type and date conditions of the plugin's queries. */
+    private function filtered($sql) {
+        if (!preg_match("/c\.comment_approved = '([^']*)'.*p\.post_type = '([^']*)'.*c\.comment_date < '([^']*)'/s", $sql, $m)) {
+            throw new LogicException('Comment query without filter conditions.');
+        }
+        return array_filter($GLOBALS['fixtures'] ?? [], fn($c) =>
+            ('' === $m[1] || (string) $c->comment_approved === $m[1])
+            && ('' === $m[2] || (string) ($c->ddwpc_post_type ?? 'post') === $m[2])
+            && strcmp((string) $c->comment_date, $m[3]) < 0);
+    }
     public function get_results($sql) {
         if (!empty($GLOBALS['db_read_error'])) { $this->last_error = 'test error'; return null; }
         $this->last_error = '';
         if (str_contains($sql, 'GROUP BY c.comment_type')) {
             $grouped = [];
-            foreach ($GLOBALS['fixtures'] ?? [] as $comment) {
+            foreach ($this->filtered($sql) as $comment) {
                 $type = (string) $comment->comment_type;
                 $post_type = (string) ($comment->ddwpc_post_type ?? 'post');
                 $status = (string) $comment->comment_approved;
@@ -141,7 +152,7 @@ final class DDWPC_Test_WPDB {
             return array_values($grouped);
         }
         preg_match('/comment_ID > (\d+).*LIMIT (\d+)/s', $sql, $m);
-        return array_slice(array_values(array_filter($GLOBALS['fixtures'], fn($c) => $c->comment_ID > (int)$m[1])), 0, (int)$m[2]);
+        return array_slice(array_values(array_filter($this->filtered($sql), fn($c) => $c->comment_ID > (int)$m[1])), 0, (int)$m[2]);
     }
     public string $posts = 'wp_posts';
     public function query(string $sql) {
@@ -442,6 +453,64 @@ $GLOBALS['fixtures'][10]->comment_type = 'custom-type';
 $result = run_cleanup(['public', 'reviews']);
 assert_eq(228, $result['deleted'], 'batched selection deletes public comments and reviews');
 assert_eq([8, 10], array_keys($GLOBALS['fixtures']), 'Notes and other custom types remain');
+
+echo "\n--- cleanup filters ---\n";
+function run_filtered(array $filters, array $scopes = ['public']): array {
+    foreach ($filters as $name => $value) $_POST['filter_' . $name] = $value;
+    try {
+        return run_cleanup($scopes);
+    } finally {
+        foreach ($filters as $name => $value) unset($_POST['filter_' . $name]);
+    }
+}
+// Status by ID modulo 5: 0 approved, 1 pending, 2 spam, 3 trash, 4 custom.
+foreach (['approved' => '1', 'pending' => '0', 'spam' => 'spam', 'trash' => 'trash'] as $filter => $stored) {
+    seed_comments(230);
+    $result = run_filtered(['status' => $filter]);
+    assert_eq(46, $result['deleted'], "status filter deletes only $filter comments");
+    assert_eq(0, count(array_filter($GLOBALS['fixtures'], fn($c) => $c->comment_approved === $stored)), "no $filter comments remain");
+    assert_eq(184, count($GLOBALS['fixtures']), "other statuses are kept ($filter)");
+}
+
+seed_comments(10);
+$GLOBALS['fixtures'][4]->ddwpc_post_type = 'page';
+$GLOBALS['fixtures'][7]->ddwpc_post_type = 'page';
+$GLOBALS['fixtures'][7]->comment_type = 'note';
+run_filtered(['post_type' => 'page']);
+assert_eq([1, 2, 3, 5, 6, 7, 8, 9, 10], array_keys($GLOBALS['fixtures']), 'content type filter keeps other content and Notes on that type');
+
+seed_comments(4);
+foreach ([1 => '2019-12-31 23:59:59', 2 => '2020-01-01 00:00:00', 3 => '2020-06-01 10:00:00', 4 => '2018-01-01 00:00:00'] as $id => $date) {
+    $GLOBALS['fixtures'][$id]->comment_date = $date;
+}
+run_filtered(['before' => '2020-01-01']);
+assert_eq([2, 3], array_keys($GLOBALS['fixtures']), 'date filter keeps the chosen day and later');
+
+seed_comments(10);
+foreach ($GLOBALS['fixtures'] as $id => $comment) {
+    $comment->comment_date = $id <= 5 ? '2019-01-01 00:00:00' : '2024-01-01 00:00:00';
+}
+run_filtered(['status' => 'spam', 'post_type' => 'post', 'before' => '2020-01-01']);
+assert_eq([1, 3, 4, 5, 6, 7, 8, 9, 10], array_keys($GLOBALS['fixtures']), 'combined filters must all match');
+
+foreach ([['status' => 'everything'], ['status' => ['spam']], ['post_type' => "post' OR 1=1"], ['before' => '2020-02-30'], ['before' => '2020'], ['before' => "2020-01-01\n"]] as $invalid) {
+    seed_comments(5);
+    try {
+        run_filtered($invalid);
+        assert_eq(true, false, 'invalid filter must be rejected');
+    } catch (RuntimeException $e) {
+        assert_eq('json_error', $e->getMessage(), 'invalid filter is rejected: ' . json_encode($invalid));
+    }
+    unset($_POST['scopes'], $_POST['cursor']);
+    assert_eq(5, count($GLOBALS['fixtures']), 'invalid filter deletes nothing');
+}
+
+seed_comments(12);
+$_POST['filter_status'] = 'approved';
+try { ddwpc_get_counts(); } catch (RuntimeException $e) { /* JSON response */ }
+unset($_POST['filter_status']);
+assert_eq(2, $GLOBALS['json_data']['public'], 'counts follow the filters');
+assert_eq(3, $GLOBALS['json_data']['public_spam'], 'count of the separate spam button ignores the filters');
 
 seed_comments(12);
 $GLOBALS['fixtures'][2]->ddwpc_post_type = 'product';

@@ -70,7 +70,65 @@ function ddwpc_delete_all_comments() {
         ));
         return;
     }
-    ddwpc_process_delete_batch($scopes, false);
+    $filters = ddwpc_read_cleanup_filters();
+    if (null === $filters) {
+        wp_send_json_error(array(
+            'message' => esc_html__('Invalid filter. Check status, content type and date.', 'delete-disable-comments'),
+        ));
+        return;
+    }
+    ddwpc_process_delete_batch($scopes, false, $filters);
+}
+
+/**
+ * Read the optional cleanup filters from the request.
+ *
+ * Deletion is permanent, so an unreadable value must never be treated as "no
+ * filter": that would delete more than the administrator asked for.
+ *
+ * @return string[]|null Filters with '' meaning "any", or null when a value is invalid.
+ */
+function ddwpc_read_cleanup_filters() {
+    $filters = array('status' => '', 'post_type' => '', 'before' => '');
+    foreach (array_keys($filters) as $name) {
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified by the calling AJAX handler.
+        if (!isset($_POST['filter_' . $name])) {
+            continue;
+        }
+        if (!is_string($_POST['filter_' . $name])) {
+            return null;
+        }
+        $filters[$name] = sanitize_text_field(wp_unslash($_POST['filter_' . $name]));
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+    }
+    if (!in_array($filters['status'], array('', 'approved', 'pending', 'spam', 'trash'), true)) {
+        return null;
+    }
+    if (sanitize_key($filters['post_type']) !== $filters['post_type']) {
+        return null;
+    }
+    if ('' !== $filters['before']
+        && (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $filters['before'], $date)
+            || !checkdate((int) $date[2], (int) $date[3], (int) $date[1]))) {
+        return null;
+    }
+    return $filters;
+}
+
+/**
+ * Translate cleanup filters to the values compared in SQL.
+ *
+ * @param string[] $filters Validated filters; missing keys mean "any".
+ * @return string[] Stored comment status, post type and exclusive upper date.
+ */
+function ddwpc_get_filter_values($filters) {
+    $statuses = array('approved' => '1', 'pending' => '0', 'spam' => 'spam', 'trash' => 'trash');
+    return array(
+        'status' => empty($filters['status']) ? '' : $statuses[$filters['status']],
+        'post_type' => empty($filters['post_type']) ? '' : $filters['post_type'],
+        // MySQL rejects '' as a DATETIME, so "any date" is an upper bound no comment reaches.
+        'before' => empty($filters['before']) ? '9999-12-31 23:59:59' : $filters['before'] . ' 00:00:00',
+    );
 }
 
 /**
@@ -82,17 +140,28 @@ function ddwpc_delete_all_comments() {
  *
  * @param int $after_id Last processed comment ID.
  * @param int $limit Maximum rows to read.
+ * @param string[] $filters Validated cleanup filters; empty reads every comment.
  * @return object[] Comment table rows.
  * @throws RuntimeException When the database read fails.
  */
-function ddwpc_get_comment_batch($after_id, $limit = 500) {
+function ddwpc_get_comment_batch($after_id, $limit = 500, $filters = array()) {
     global $wpdb;
+    $values = ddwpc_get_filter_values($filters);
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh complete table traversal is required for export/deletion verification.
     $comments = $wpdb->get_results($wpdb->prepare(
         "SELECT c.*, COALESCE(p.post_type, '') AS ddwpc_post_type
          FROM {$wpdb->comments} AS c LEFT JOIN {$wpdb->posts} AS p ON p.ID = c.comment_post_ID
-         WHERE c.comment_ID > %d ORDER BY c.comment_ID ASC LIMIT %d",
+         WHERE c.comment_ID > %d
+           AND (%s = '' OR c.comment_approved = %s)
+           AND (%s = '' OR p.post_type = %s)
+           AND c.comment_date < %s
+         ORDER BY c.comment_ID ASC LIMIT %d",
         max(0, (int) $after_id),
+        $values['status'],
+        $values['status'],
+        $values['post_type'],
+        $values['post_type'],
+        $values['before'],
         max(1, min(500, (int) $limit))
     ));
     if (null === $comments || $wpdb->last_error) {
@@ -117,32 +186,51 @@ function ddwpc_comment_scope($comment) {
     return 'other';
 }
 
-/** Return totals by scope, plus the spam count for ordinary public comments. */
-function ddwpc_get_scope_counts() {
+/**
+ * Return totals by scope, the spam count for ordinary public comments and the
+ * post types that have matching comments.
+ *
+ * @param string[] $filters Validated cleanup filters; empty counts every comment.
+ * @return array
+ * @throws RuntimeException When the database read fails.
+ */
+function ddwpc_get_scope_counts($filters = array()) {
     global $wpdb;
+    $values = ddwpc_get_filter_values($filters);
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh grouped counts are needed before irreversible cleanup.
-    $rows = $wpdb->get_results(
+    $rows = $wpdb->get_results($wpdb->prepare(
         "SELECT c.comment_type, COALESCE(p.post_type, '') AS ddwpc_post_type,
                 c.comment_approved, COUNT(*) AS ddwpc_total
          FROM {$wpdb->comments} AS c LEFT JOIN {$wpdb->posts} AS p ON p.ID = c.comment_post_ID
-         GROUP BY c.comment_type, p.post_type, c.comment_approved"
-    );
+         WHERE (%s = '' OR c.comment_approved = %s)
+           AND (%s = '' OR p.post_type = %s)
+           AND c.comment_date < %s
+         GROUP BY c.comment_type, p.post_type, c.comment_approved",
+        $values['status'],
+        $values['status'],
+        $values['post_type'],
+        $values['post_type'],
+        $values['before']
+    ));
     if (null === $rows || $wpdb->last_error) {
         throw new RuntimeException('Could not count comments.');
     }
-    $counts = array('public' => 0, 'reviews' => 0, 'notes' => 0, 'other' => 0, 'public_spam' => 0);
+    $counts = array('public' => 0, 'reviews' => 0, 'notes' => 0, 'other' => 0, 'public_spam' => 0, 'post_types' => array());
     foreach ($rows as $row) {
         $scope = ddwpc_comment_scope($row);
         $counts[$scope] += (int) $row->ddwpc_total;
         if ('public' === $scope && 'spam' === (string) $row->comment_approved) {
             $counts['public_spam'] += (int) $row->ddwpc_total;
         }
+        if ('' !== (string) $row->ddwpc_post_type && !in_array($row->ddwpc_post_type, $counts['post_types'], true)) {
+            $counts['post_types'][] = $row->ddwpc_post_type;
+        }
     }
     return $counts;
 }
 
 /** Delete one bounded batch, returning a cursor so the browser can resume. */
-function ddwpc_process_delete_batch($scopes, $spam_only) {
+function ddwpc_process_delete_batch($scopes, $spam_only, $filters = array()) {
     // The AJAX entry points verify the nonce and administrator capability before calling this helper.
     $cursor = isset($_POST['cursor']) ? sanitize_text_field(wp_unslash($_POST['cursor'])) : '0'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by the calling AJAX handler.
     if (!is_scalar($cursor) || !ctype_digit((string) $cursor)) {
@@ -152,7 +240,7 @@ function ddwpc_process_delete_batch($scopes, $spam_only) {
     $last_id = (int) $cursor;
     $deleted = 0;
     try {
-        $comments = ddwpc_get_comment_batch($last_id, 100);
+        $comments = ddwpc_get_comment_batch($last_id, 100, $filters);
         foreach ($comments as $comment) {
             $last_id = (int) $comment->comment_ID;
             if (!in_array(ddwpc_comment_scope($comment), $scopes, true)
@@ -167,7 +255,7 @@ function ddwpc_process_delete_batch($scopes, $spam_only) {
         $more = count($comments) === 100;
         $remaining = null;
         if (!$more) {
-            $counts = ddwpc_get_scope_counts();
+            $counts = ddwpc_get_scope_counts($filters);
             $remaining = $spam_only ? $counts['public_spam'] : array_sum(array_intersect_key($counts, array_fill_keys($scopes, true)));
             if ($remaining > 0) {
                 throw new RuntimeException('Matching comments remain.');
@@ -516,11 +604,23 @@ function ddwpc_get_counts() {
         wp_send_json_error(array('message' => esc_html__('Insufficient permissions.', 'delete-disable-comments')));
         return;
     }
+    $filters = ddwpc_read_cleanup_filters();
+    if (null === $filters) {
+        wp_send_json_error(array('message' => esc_html__('Invalid filter. Check status, content type and date.', 'delete-disable-comments')));
+        return;
+    }
     try {
-        wp_send_json_success(ddwpc_get_scope_counts());
+        $counts = ddwpc_get_scope_counts($filters);
+        if (array_filter($filters)) {
+            // The separate spam button ignores the filters, so its count does too.
+            $all_counts = ddwpc_get_scope_counts();
+            $counts['public_spam'] = $all_counts['public_spam'];
+        }
     } catch (RuntimeException $error) {
         wp_send_json_error(array('message' => esc_html__('Could not read comment counts.', 'delete-disable-comments')));
+        return;
     }
+    wp_send_json_success($counts);
 }
 
 /**
