@@ -32,6 +32,7 @@ Stand: 2026-07-10 (v1.0.6, GitHub CI und reproduzierbarer Release)
 |--------|-----------|--------------|
 | Plugin Check bei künftigen WordPress-Versionen erneut prüfen | Mittel | Vor dem nächsten WordPress.org-Release lokal oder auf einer Testinstanz ausführen |
 | Löschfilter nach Status, Inhaltstyp und Datum | Hoch | Umgesetzt, erscheint mit 1.2.0. Vor dem Release: readme, Version und deutsche GlotPress-Texte ergänzen |
+| Einmaliger Bewertungshinweis nach erfolgreicher Bereinigung | Hoch | Umgesetzt, erscheint mit 1.2.0. Einmal je Administrator, gemerkt in der User-Meta `ddwpc_review_hint_shown` |
 | EU-Locale-Übersetzungen (22 Sprachen) | Hoch | Via Codex-Prompt (Inhalt im Chat/Archiv), dann msgfmt + .mo kompilieren |
 | GlotPress de_DE readme-Übersetzung | Mittel | Plugin-Beschreibung auf wordpress.org via translate.wordpress.org (Task 4 im Codex-Prompt) |
 | PHPUnit / wp-env | Mittel | Smoke-Tests in offizielle WP-Testumgebung portieren |

@@ -78,6 +78,9 @@ function delete_option($name) { unset(DDWPC_Test_State::$options[$name]); return
 function register_activation_hook($file, $cb) { /* no-op */ }
 function register_deactivation_hook($file, $cb) { /* no-op */ }
 
+function get_current_user_id() { return 7; }
+function get_user_meta($user_id, $key, $single = false) { return $GLOBALS['usermeta'][$user_id][$key] ?? ''; }
+function update_user_meta($user_id, $key, $value) { $GLOBALS['usermeta'][$user_id][$key] = $value; return true; }
 function get_post_type_object($type) { return null; }
 function get_post_types($args = [], $output = 'names') { return ['post', 'page']; }
 function post_type_supports($post_type, $feature) { return true; }
@@ -527,6 +530,20 @@ assert_eq(true, is_wp_error(ddwpc_block_public_rest_comment(['comment_type' => '
 DDWPC_Test_State::$options['ddwpc_disable_comments'] = '0';
 assert_eq(['comment_type' => 'comment'], ddwpc_block_public_rest_comment(['comment_type' => 'comment'], null),
     'REST comments work again after the toggle is off');
+
+echo "\n--- review hint ---\n";
+function admin_page_html(): string { ob_start(); ddwpc_admin_page(); return ob_get_clean(); }
+assert_eq(true, str_contains(admin_page_html(), 'id="ddwpc-review-hint" role="status" style="display: none;"'), 'review hint starts hidden');
+$GLOBALS['can_manage'] = false;
+try { ddwpc_mark_review_hint_shown(); } catch (RuntimeException $e) {
+    assert_eq('json_error', $e->getMessage(), 'marking the hint needs permission');
+}
+unset($GLOBALS['can_manage']);
+assert_eq(true, str_contains(admin_page_html(), 'ddwpc-review-hint'), 'rejected request does not hide the hint');
+try { ddwpc_mark_review_hint_shown(); } catch (RuntimeException $e) {
+    assert_eq('json_success', $e->getMessage(), 'hint is marked as shown');
+}
+assert_eq(false, str_contains(admin_page_html(), 'ddwpc-review-hint'), 'hint is not rendered again for this administrator');
 
 $formula_comment = (object) array_fill_keys(ddwpc_get_comment_backup_headers(), 'safe');
 $formula_comment->comment_ID = '1';
