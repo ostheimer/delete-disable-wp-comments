@@ -156,10 +156,11 @@ final class DDWPC_Test_WPDB {
                 $type = (string) $comment->comment_type;
                 $post_type = (string) ($comment->ddwpc_post_type ?? 'post');
                 $status = (string) $comment->comment_approved;
-                $key = implode('|', [$type, $post_type, $status]);
+                $key = implode('|', [$type, $post_type, $status, isset($comment->ddwpc_note_id)]);
                 if (!isset($grouped[$key])) {
                     $grouped[$key] = (object) ['comment_type' => $type, 'ddwpc_post_type' => $post_type,
-                        'comment_approved' => $status, 'ddwpc_total' => 0, 'ddwpc_max_id' => 0];
+                        'comment_approved' => $status, 'ddwpc_total' => 0, 'ddwpc_max_id' => 0,
+                        'ddwpc_note_id' => $comment->ddwpc_note_id];
                 }
                 $grouped[$key]->ddwpc_total++;
                 $grouped[$key]->ddwpc_max_id = max($grouped[$key]->ddwpc_max_id, $comment->comment_ID);
@@ -598,6 +599,24 @@ assert_eq([0, 5], [$result['deleted'], count($GLOBALS['fixtures'])], 'a removed 
 seed_notes();
 $result = run_cleanup(['public', 'reviews', 'other']);
 assert_eq([1, 2, 3, 4], array_keys($GLOBALS['fixtures']), 'reactions are protected with editor Notes');
+seed_notes();
+$GLOBALS['fixtures'][2]->comment_parent = 5;
+$result = run_cleanup(['notes']);
+assert_eq([3, [2, 5]], [$result['deleted'], array_keys($GLOBALS['fixtures'])], 'another plugin\'s reaction to a public comment is not part of editor Notes');
+seed_notes();
+$GLOBALS['after_delete'] = function ($id) {
+    // A reaction arrives while the first reaction of Note 1 is being deleted.
+    if (2 !== $id) return;
+    $late = clone $GLOBALS['fixtures'][3];
+    $late->comment_ID = 6;
+    $GLOBALS['fixtures'][6] = $late;
+};
+$_POST = ['scopes' => ['notes'], 'cursor' => '0', 'max_id' => '5'];
+try { ddwpc_delete_all_comments(); } catch (RuntimeException $e) {
+    assert_eq('json_error', $e->getMessage(), 'a Note kept during the run is not reported as full success');
+}
+unset($GLOBALS['after_delete']);
+assert_eq([3, [1, 5, 6]], [$GLOBALS['json_data']['deleted'], array_keys($GLOBALS['fixtures'])], 'a reaction added during the run keeps its Note');
 seed_notes();
 $_POST = ['scopes' => ['notes'], 'cursor' => '0', 'max_id' => '5'];
 $late = clone $GLOBALS['fixtures'][2];
