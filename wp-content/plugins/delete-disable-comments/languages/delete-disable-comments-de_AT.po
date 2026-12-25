@@ -369,3 +369,42 @@ msgstr ""
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
 msgid "Confirm permanent change"
 msgstr "Dauerhafte Änderung bestätigen"
+
+msgid "Limit deletion (optional)"
+msgstr "Löschung eingrenzen (optional)"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Any status"
+msgstr "Jeder Status"
+
+msgid "Approved"
+msgstr "Freigegeben"
+
+msgid "Pending"
+msgstr "Ausstehend"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Trash"
+msgstr "Papierkorb"
+
+msgid "Content type"
+msgstr "Inhaltstyp"
+
+msgid "Any content type"
+msgstr "Jeder Inhaltstyp"
+
+msgid "Written before"
+msgstr "Geschrieben vor dem"
+
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Die Zahlen oben zeigen, was diesen Filtern entspricht. Kommentare vom gewählten Tag bleiben erhalten."
+
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Ungültiger Filter. Status, Inhaltstyp und Datum prüfen."
+
+msgid "No comments match the selected types and filters."
+msgstr "Keine Kommentare entsprechen den ausgewählten Typen und Filtern."

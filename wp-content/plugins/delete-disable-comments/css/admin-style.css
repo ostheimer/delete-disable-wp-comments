@@ -343,6 +343,23 @@ input:checked + .slider:before {
     gap: 8px;
 }
 
+.ddwpc-filters {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    margin: 0 0 8px;
+}
+
+.ddwpc-filters legend {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+#confirm-message {
+    white-space: pre-line;
+}
+
 .ddwpc-scope-count {
     margin-left: auto;
     padding: 2px 7px;
