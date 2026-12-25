@@ -44,7 +44,7 @@ msgstr "Kommentare deaktivieren"
 
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:72
 msgid "Toggle comments on or off for your entire website."
-msgstr "Schaltet Kommentare für Ihre gesamte Website ein oder aus."
+msgstr "Schaltet Kommentare für deine gesamte Website ein oder aus."
 
 #: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
 msgid "Error toggling comments."
@@ -57,19 +57,19 @@ msgstr "Kommentare sind geschlossen."
 
 #: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
 msgid "Choose at least one comment type."
-msgstr "Wählen Sie mindestens einen Kommentartyp aus."
+msgstr "Wähle mindestens einen Kommentartyp aus."
 
 #: wp-content/plugins/delete-disable-comments/includes/functions.php:62
 #: wp-content/plugins/delete-disable-comments/includes/functions.php:69
 msgid "Choose at least one valid comment type."
-msgstr "Wählen Sie mindestens einen gültigen Kommentartyp aus."
+msgstr "Wähle mindestens einen gültigen Kommentartyp aus."
 
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
 msgid ""
 "Choose what to remove. Editor Notes, product reviews and extension data are "
 "protected by default."
 msgstr ""
-"Wählen Sie aus, was gelöscht werden soll. Editor-Notizen, Produktbewertungen"
+"Wähle aus, was gelöscht werden soll. Editor-Notizen, Produktbewertungen"
 " und Daten von Erweiterungen bleiben standardmäßig erhalten."
 
 #: wp-content/plugins/delete-disable-comments/includes/functions.php:186
@@ -82,7 +82,7 @@ msgid ""
 "check the counts and try again."
 msgstr ""
 "Die Bereinigung wurde vorzeitig gestoppt. Einige Kommentare wurden "
-"möglicherweise bereits gelöscht. Prüfen Sie die Zahlen und versuchen Sie es "
+"möglicherweise bereits gelöscht. Prüfe die Zahlen und versuche es "
 "erneut."
 
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
@@ -137,7 +137,7 @@ msgstr "Ungültige Position für die Bereinigung."
 
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
 msgid "Need help with a complex cleanup or migration?"
-msgstr "Benötigen Sie Hilfe bei einer komplexen Bereinigung oder Migration?"
+msgstr "Benötigst du Hilfe bei einer komplexen Bereinigung oder Migration?"
 
 #: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
 msgid "No comments match the selected types."
@@ -181,7 +181,7 @@ msgid ""
 "Remove spam from ordinary public comments. Product reviews, editor Notes and"
 " custom types stay untouched."
 msgstr ""
-"Entfernen Sie Spam aus gewöhnlichen öffentlichen Kommentaren. "
+"Entferne Spam aus gewöhnlichen öffentlichen Kommentaren. "
 "Produktbewertungen, Editor-Notizen und benutzerdefinierte Typen bleiben "
 "erhalten."
 
@@ -195,7 +195,7 @@ msgid ""
 " backup. Make a database backup before deletion."
 msgstr ""
 "Die CSV-Datei enthält personenbezogene Daten und alle Kommentartypen. Sie "
-"ist kein wiederherstellbares Backup. Erstellen Sie vor dem Löschen ein "
+"ist kein wiederherstellbares Backup. Erstelle vor dem Löschen ein "
 "Datenbank-Backup."
 
 #: wp-content/plugins/delete-disable-comments/includes/functions.php:424
@@ -203,7 +203,7 @@ msgid ""
 "The plugin is no longer blocking comments. Check Discussion defaults and any"
 " posts closed by the separate maintenance action."
 msgstr ""
-"Das Plugin blockiert Kommentare nicht mehr. Prüfen Sie die "
+"Das Plugin blockiert Kommentare nicht mehr. Prüfe die "
 "Diskussionseinstellungen und Beiträge, die mit der separaten Wartungsaktion "
 "geschlossen wurden."
 
@@ -221,7 +221,7 @@ msgid ""
 "recorded. Check Settings → Discussion after switching back on."
 msgstr ""
 "Diese Website wurde deaktiviert, bevor ihre früheren "
-"Diskussionseinstellungen gespeichert wurden. Prüfen Sie nach dem erneuten "
+"Diskussionseinstellungen gespeichert wurden. Prüfe nach dem erneuten "
 "Aktivieren Einstellungen → Diskussion."
 
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
@@ -334,7 +334,7 @@ msgid ""
 "Comments have been disabled site-wide. Use \"Close all comments now\" below "
 "if existing posts still allow comments."
 msgstr ""
-"Kommentare wurden für die gesamte Website deaktiviert. Nutzen Sie unten "
+"Kommentare wurden für die gesamte Website deaktiviert. Nutze unten "
 "„Alle Kommentare jetzt schließen“, falls bestehende Beiträge noch Kommentare"
 " zulassen."
 
@@ -354,9 +354,9 @@ msgstr[1] "%d Beiträge wurden geschlossen."
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] ""
-"%d Beitrag in Ihrer Datenbank hat noch offene Kommentare oder Pings."
+"%d Beitrag in deiner Datenbank hat noch offene Kommentare oder Pings."
 msgstr[1] ""
-"%d Beiträge in Ihrer Datenbank haben noch offene Kommentare oder Pings."
+"%d Beiträge in deiner Datenbank haben noch offene Kommentare oder Pings."
 
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
 msgid "Confirm permanent change"
@@ -404,13 +404,13 @@ msgid "The numbers above show what matches these filters. Comments written on th
 msgstr "Die Zahlen oben zeigen, was diesen Filtern entspricht. Kommentare vom gewählten Tag bleiben erhalten."
 
 msgid "Invalid filter. Check status, content type and date."
-msgstr "Ungültiger Filter. Status, Inhaltstyp und Datum prüfen."
+msgstr "Ungültiger Filter. Prüfe Status, Inhaltstyp und Datum."
 
 msgid "No comments match the selected types and filters."
 msgstr "Keine Kommentare entsprechen den ausgewählten Typen und Filtern."
 
 msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
-msgstr "Bereinigung abgeschlossen. Wenn Ihnen das Plugin geholfen hat, hilft eine kurze Bewertung auf WordPress.org anderen Website-Betreibern, es zu finden."
+msgstr "Bereinigung abgeschlossen. Wenn dir das Plugin geholfen hat, hilft eine kurze Bewertung auf WordPress.org anderen Website-Betreibern, es zu finden."
 
 msgid "Write a review"
 msgstr "Bewertung schreiben"

@@ -128,11 +128,13 @@ final class DDWPC_Test_WPDB {
     public function prepare($sql, ...$args) { return vsprintf(str_replace('%s', "'%s'", $sql), $args); }
     /** Fixtures matching the status, post type and date conditions of the plugin's queries. */
     private function filtered($sql) {
-        if (!preg_match("/c\.comment_approved = '([^']*)'.*p\.post_type = '([^']*)'.*c\.comment_date < '([^']*)'/s", $sql, $m)) {
+        if (!preg_match("/c\.comment_approved = '([^']*)'.*p\.post_type = '([^']*)'.*c\.comment_date < '([^']*)'/s", $sql, $m)
+            || !preg_match('/c\.comment_ID <= (\d+)/', $sql, $max)) {
             throw new LogicException('Comment query without filter conditions.');
         }
         return array_filter($GLOBALS['fixtures'] ?? [], fn($c) =>
-            ('' === $m[1] || (string) $c->comment_approved === $m[1])
+            $c->comment_ID <= (int) $max[1]
+            && ('' === $m[1] || (string) $c->comment_approved === $m[1])
             && ('' === $m[2] || (string) ($c->ddwpc_post_type ?? 'post') === $m[2])
             && strcmp((string) $c->comment_date, $m[3]) < 0);
     }
@@ -148,9 +150,10 @@ final class DDWPC_Test_WPDB {
                 $key = implode('|', [$type, $post_type, $status]);
                 if (!isset($grouped[$key])) {
                     $grouped[$key] = (object) ['comment_type' => $type, 'ddwpc_post_type' => $post_type,
-                        'comment_approved' => $status, 'ddwpc_total' => 0];
+                        'comment_approved' => $status, 'ddwpc_total' => 0, 'ddwpc_max_id' => 0];
                 }
                 $grouped[$key]->ddwpc_total++;
+                $grouped[$key]->ddwpc_max_id = max($grouped[$key]->ddwpc_max_id, $comment->comment_ID);
             }
             return array_values($grouped);
         }
@@ -188,13 +191,15 @@ function wp_cache_delete($key, $group = '') { return true; }
 function wp_delete_comment($id, $force = false) {
     if (!$force || $id === ($GLOBALS['blocked_id'] ?? null)) return false;
     unset($GLOBALS['fixtures'][$id], $GLOBALS['commentmeta'][$id]);
+    if (isset($GLOBALS['after_delete'])) $GLOBALS['after_delete']($id);
     return true;
 }
 function wp_upload_dir() { return ['basedir' => sys_get_temp_dir(), 'baseurl' => 'http://example.test/uploads']; }
 function wp_mkdir_p($d) { return true; }
 function wp_delete_file($f) { return true; }
 function trailingslashit($s) { return rtrim($s, '/') . '/'; }
-function sanitize_text_field($s) { return $s; }
+// Like WordPress: strips tags, percent-encoded bytes and surrounding whitespace.
+function sanitize_text_field($s) { return trim(preg_replace('/%[a-f0-9]{2}/i', '', preg_replace('/[\r\n\t ]+/', ' ', strip_tags($s)))); }
 function sanitize_key($s) { return strtolower(preg_replace('/[^a-z0-9_-]/', '', (string) $s)); }
 function wp_unslash($s) { return $s; }
 function is_wp_error($value) { return $value instanceof WP_Error; }
@@ -400,6 +405,11 @@ function seed_comments($count) {
 function run_cleanup(array $scopes = ['public'], bool $spam_only = false): array {
     $_POST['scopes'] = $scopes;
     $_POST['cursor'] = '0';
+    // Like the browser: the confirmed count supplies the upper bound for every batch.
+    try { ddwpc_get_counts(); } catch (RuntimeException $e) {
+        if ($e->getMessage() !== 'json_success') throw $e;
+    }
+    $_POST['max_id'] = (string) $GLOBALS['json_data']['max_id'];
     $total = 0;
     do {
         try {
@@ -412,7 +422,7 @@ function run_cleanup(array $scopes = ['public'], bool $spam_only = false): array
         $total += $data['deleted'];
         $_POST['cursor'] = (string) $data['cursor'];
     } while ($data['more']);
-    unset($_POST['scopes'], $_POST['cursor']);
+    unset($_POST['scopes'], $_POST['cursor'], $_POST['max_id']);
     return ['deleted' => $total, 'remaining' => $data['remaining']];
 }
 foreach ([0, 5, 1003] as $count) {
@@ -496,16 +506,71 @@ foreach ($GLOBALS['fixtures'] as $id => $comment) {
 run_filtered(['status' => 'spam', 'post_type' => 'post', 'before' => '2020-01-01']);
 assert_eq([1, 3, 4, 5, 6, 7, 8, 9, 10], array_keys($GLOBALS['fixtures']), 'combined filters must all match');
 
-foreach ([['status' => 'everything'], ['status' => ['spam']], ['post_type' => "post' OR 1=1"], ['before' => '2020-02-30'], ['before' => '2020'], ['before' => "2020-01-01\n"]] as $invalid) {
-    seed_comments(5);
-    try {
-        run_filtered($invalid);
-        assert_eq(true, false, 'invalid filter must be rejected');
-    } catch (RuntimeException $e) {
-        assert_eq('json_error', $e->getMessage(), 'invalid filter is rejected: ' . json_encode($invalid));
+foreach ([
+    ['status' => 'everything'], ['status' => ['spam']], ['status' => '<x>'], ['status' => ' '], ['status' => '%20'], ['status' => '0'], ['status' => 'spam '],
+    ['post_type' => "post' OR 1=1"], ['post_type' => '<b>'], ['post_type' => '0'], ['post_type' => ' '], ['post_type' => "post\n"],
+    ['before' => '2020-02-30'], ['before' => '2020'], ['before' => "2020-01-01\n"], ['before' => '%aa'], ['before' => "\xaa"], ['before' => '0'], ['before' => '<b>'],
+] as $invalid) {
+    $label = json_encode($invalid, JSON_INVALID_UTF8_SUBSTITUTE);
+    $name = key($invalid);
+    foreach (['ddwpc_get_counts', 'ddwpc_delete_all_comments'] as $handler) {
+        seed_comments(5);
+        $_POST = ['scopes' => ['public'], 'cursor' => '0', 'max_id' => '5', 'filter_' . $name => $invalid[$name]];
+        try { $handler(); } catch (RuntimeException $e) {
+            assert_eq('json_error', $e->getMessage(), "$handler rejects $label");
+        }
+        assert_eq(5, count($GLOBALS['fixtures']), "$handler deletes nothing for $label");
     }
-    unset($_POST['scopes'], $_POST['cursor']);
-    assert_eq(5, count($GLOBALS['fixtures']), 'invalid filter deletes nothing');
+}
+$_POST = [];
+
+echo "\n--- only confirmed comments are deleted ---\n";
+foreach ([false, true] as $spam_only) {
+    $mode = $spam_only ? 'spam' : 'selected';
+    seed_comments(150);
+    foreach ($GLOBALS['fixtures'] as $comment) $comment->comment_approved = 'spam';
+    $GLOBALS['after_delete'] = function ($id) {
+        // One new comment arrives in each batch.
+        if (in_array($id, [50, 120], true)) {
+            $new = clone $GLOBALS['fixtures'][150];
+            $new->comment_ID = 1000 + $id;
+            $GLOBALS['fixtures'][$new->comment_ID] = $new;
+        }
+    };
+    $result = run_cleanup(['public'], $spam_only);
+    assert_eq(150, $result['deleted'], "$mode cleanup deletes the confirmed comments");
+    assert_eq([1050, 1120], array_keys($GLOBALS['fixtures']), "$mode cleanup keeps comments that arrive during the run");
+    assert_eq(0, $result['remaining'], "$mode cleanup is complete although newer comments exist");
+    unset($GLOBALS['after_delete']);
+}
+foreach ([null, '', '-1', '5x', '<b>5', ['5']] as $max_id) {
+    foreach (['ddwpc_delete_all_comments', 'ddwpc_delete_spam_comments'] as $handler) {
+        seed_comments(5);
+        $_POST = ['scopes' => ['public'], 'cursor' => '0'] + (null === $max_id ? [] : ['max_id' => $max_id]);
+        try { $handler(); } catch (RuntimeException $e) {
+            assert_eq('json_error', $e->getMessage(), "$handler needs a valid upper bound: " . json_encode($max_id));
+        }
+        assert_eq(5, count($GLOBALS['fixtures']), "$handler deletes nothing without a valid upper bound: " . json_encode($max_id));
+    }
+}
+$_POST = [];
+
+echo "\n--- status is checked again right before deletion ---\n";
+foreach ([['pending', '0', false], ['spam', 'spam', true]] as [$filter, $stored, $spam_only]) {
+    seed_comments(5);
+    foreach ($GLOBALS['fixtures'] as $comment) $comment->comment_approved = $stored;
+    $GLOBALS['after_delete'] = function ($id) {
+        // Another administrator approves comment 4 and removes comment 5 while the batch runs.
+        if (1 !== $id) return;
+        $approved = clone $GLOBALS['fixtures'][4];
+        $approved->comment_approved = '1';
+        $GLOBALS['fixtures'][4] = $approved;
+        unset($GLOBALS['fixtures'][5]);
+    };
+    $result = $spam_only ? run_cleanup(['public'], true) : run_filtered(['status' => $filter]);
+    unset($GLOBALS['after_delete']);
+    assert_eq([4], array_keys($GLOBALS['fixtures']), "comment approved during the run is kept ($filter)");
+    assert_eq(3, $result['deleted'], "only comments deleted by this run are counted ($filter)");
 }
 
 seed_comments(12);
@@ -564,6 +629,7 @@ assert_eq("'=1+1", ddwpc_neutralize_csv_formula('=1+1'), 'equals-prefixed CSV va
 assert_eq("'  @SUM(1+1)", ddwpc_neutralize_csv_formula('  @SUM(1+1)'), 'formula after spaces is neutralized');
 assert_eq("'\nplain text", ddwpc_neutralize_csv_formula("\nplain text"), 'line-break-prefixed CSV value is neutralized');
 
+$_POST = ['cursor' => '0', 'max_id' => '5'];
 seed_comments(5);
 $GLOBALS['blocked_id'] = 3;
 try { ddwpc_delete_all_comments(); } catch (RuntimeException $e) {
@@ -603,6 +669,7 @@ try {
 }
 fclose($stream);
 unset($GLOBALS['db_read_error']);
+$_POST = [];
 echo "\n--- Summary ---\n";
 if (count($failures) === 0) {
     echo "All assertions passed.\n";

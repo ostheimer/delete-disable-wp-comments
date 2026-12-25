@@ -287,6 +287,23 @@ input:checked + .slider:before {
     margin-top: 6px;
 }
 
+/* Long translated labels wrap inside the button instead of running over its edge. */
+.ddwpc-admin .ddwpc-card .button {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    height: auto;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+.ddwpc-admin .ddwpc-card button.button {
+    justify-content: center;
+}
+
 .ddwpc-admin .button[aria-disabled="true"] {
     opacity: 0.7;
     pointer-events: none;
@@ -343,6 +360,15 @@ input:checked + .slider:before {
     gap: 8px;
 }
 
+.ddwpc-scopes input,
+.ddwpc-card .switch {
+    flex-shrink: 0;
+}
+
+.ddwpc-card .toggle-label {
+    line-height: 1.4;
+}
+
 #ddwpc-review-hint a,
 #ddwpc-review-hint button {
     margin-left: 8px;
@@ -359,6 +385,34 @@ input:checked + .slider:before {
 .ddwpc-filters legend {
     margin-bottom: 8px;
     font-weight: 600;
+}
+
+.ddwpc-admin .ddwpc-filters select,
+.ddwpc-admin .ddwpc-filters input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+}
+
+/* Too narrow for label and field side by side: three slim cards, or a phone. */
+@media (max-width: 480px), (min-width: 1101px) and (max-width: 1380px) {
+    .ddwpc-filters {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    .ddwpc-filters label:not(:first-of-type) {
+        margin-top: 6px;
+    }
+}
+
+/* Never smaller than its text, or long translations run into the next line. */
+@media (max-width: 1380px) {
+    .ddwpc-admin .ddwpc-card p {
+        flex: 1 0 auto;
+    }
 }
 
 #confirm-message {
