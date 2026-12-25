@@ -153,6 +153,9 @@ function ddwpc_get_filter_values($filters) {
  * includes custom statuses and avoids third-party query filters hiding records.
  * No offset: removing earlier rows cannot cause later rows to be skipped.
  *
+ * WordPress 7.2+ deletes a Note's reactions together with the Note, whatever
+ * their own status or date. For a reaction, the filters look at its Note.
+ *
  * @param int $after_id Last processed comment ID.
  * @param int $limit Maximum rows to read.
  * @param string[] $filters Validated cleanup filters; empty reads every comment.
@@ -165,12 +168,13 @@ function ddwpc_get_comment_batch($after_id, $limit = 500, $filters = array(), $m
     $values = ddwpc_get_filter_values($filters);
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh complete table traversal is required for export/deletion verification.
     $comments = $wpdb->get_results($wpdb->prepare(
-        "SELECT c.*, COALESCE(p.post_type, '') AS ddwpc_post_type
+        "SELECT c.*, COALESCE(p.post_type, '') AS ddwpc_post_type, n.comment_ID AS ddwpc_note_id
          FROM {$wpdb->comments} AS c LEFT JOIN {$wpdb->posts} AS p ON p.ID = c.comment_post_ID
+         LEFT JOIN {$wpdb->comments} AS n ON c.comment_type = 'reaction' AND n.comment_ID = c.comment_parent AND n.comment_type = 'note'
          WHERE c.comment_ID > %d AND c.comment_ID <= %d
-           AND (%s = '' OR c.comment_approved = %s)
+           AND (%s = '' OR COALESCE(n.comment_approved, c.comment_approved) = %s)
            AND (%s = '' OR p.post_type = %s)
-           AND c.comment_date < %s
+           AND COALESCE(n.comment_date, c.comment_date) < %s
          ORDER BY c.comment_ID ASC LIMIT %d",
         max(0, (int) $after_id),
         (int) $max_id,
@@ -191,7 +195,7 @@ function ddwpc_get_comment_batch($after_id, $limit = 500, $filters = array(), $m
 function ddwpc_comment_scope($comment) {
     $type = (string) $comment->comment_type;
     $post_type = isset($comment->ddwpc_post_type) ? (string) $comment->ddwpc_post_type : '';
-    if ('note' === $type) {
+    if ('note' === $type || 'reaction' === $type) {
         return 'notes';
     }
     if ('review' === $type || 'product' === $post_type) {
@@ -206,6 +210,7 @@ function ddwpc_comment_scope($comment) {
 /**
  * Return totals by scope, the spam count for ordinary public comments, the
  * post types that have matching comments and the highest counted comment ID.
+ * Reactions to editor Notes are part of "notes" and also reported separately.
  *
  * @param string[] $filters Validated cleanup filters; empty counts every comment.
  * @param int $max_id Highest comment ID to count.
@@ -220,10 +225,11 @@ function ddwpc_get_scope_counts($filters = array(), $max_id = PHP_INT_MAX) {
         "SELECT c.comment_type, COALESCE(p.post_type, '') AS ddwpc_post_type,
                 c.comment_approved, COUNT(*) AS ddwpc_total, MAX(c.comment_ID) AS ddwpc_max_id
          FROM {$wpdb->comments} AS c LEFT JOIN {$wpdb->posts} AS p ON p.ID = c.comment_post_ID
+         LEFT JOIN {$wpdb->comments} AS n ON c.comment_type = 'reaction' AND n.comment_ID = c.comment_parent AND n.comment_type = 'note'
          WHERE c.comment_ID <= %d
-           AND (%s = '' OR c.comment_approved = %s)
+           AND (%s = '' OR COALESCE(n.comment_approved, c.comment_approved) = %s)
            AND (%s = '' OR p.post_type = %s)
-           AND c.comment_date < %s
+           AND COALESCE(n.comment_date, c.comment_date) < %s
          GROUP BY c.comment_type, p.post_type, c.comment_approved",
         (int) $max_id,
         $values['status'],
@@ -235,11 +241,14 @@ function ddwpc_get_scope_counts($filters = array(), $max_id = PHP_INT_MAX) {
     if (null === $rows || $wpdb->last_error) {
         throw new RuntimeException('Could not count comments.');
     }
-    $counts = array('public' => 0, 'reviews' => 0, 'notes' => 0, 'other' => 0, 'public_spam' => 0, 'post_types' => array(), 'max_id' => 0);
+    $counts = array('public' => 0, 'reviews' => 0, 'notes' => 0, 'other' => 0, 'public_spam' => 0, 'reactions' => 0, 'post_types' => array(), 'max_id' => 0);
     foreach ($rows as $row) {
         $scope = ddwpc_comment_scope($row);
         $counts[$scope] += (int) $row->ddwpc_total;
         $counts['max_id'] = max($counts['max_id'], (int) $row->ddwpc_max_id);
+        if ('reaction' === (string) $row->comment_type) {
+            $counts['reactions'] += (int) $row->ddwpc_total;
+        }
         if ('public' === $scope && 'spam' === (string) $row->comment_approved) {
             $counts['public_spam'] += (int) $row->ddwpc_total;
         }
@@ -248,6 +257,26 @@ function ddwpc_get_scope_counts($filters = array(), $max_id = PHP_INT_MAX) {
         }
     }
     return $counts;
+}
+
+/**
+ * Read the IDs of all reactions to an editor Note.
+ *
+ * @param int $note_id Comment ID of the Note.
+ * @return int[]
+ * @throws RuntimeException When the database read fails.
+ */
+function ddwpc_get_reaction_ids($note_id) {
+    global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh read right before irreversible deletion.
+    $ids = $wpdb->get_col($wpdb->prepare(
+        "SELECT comment_ID FROM {$wpdb->comments} WHERE comment_parent = %d AND comment_type = 'reaction'",
+        $note_id
+    ));
+    if ($wpdb->last_error) {
+        throw new RuntimeException('Could not read reactions.');
+    }
+    return array_map('intval', $ids);
 }
 
 /** Delete one bounded batch, returning a cursor so the browser can resume. */
@@ -275,10 +304,23 @@ function ddwpc_process_delete_batch($scopes, $spam_only, $filters = array()) {
                 || ($spam_only && 'spam' !== (string) $comment->comment_approved)) {
                 continue;
             }
-            if (!wp_delete_comment($last_id, true)) {
-                throw new RuntimeException('Could not delete comment.');
+            if (!empty($comment->ddwpc_note_id)) {
+                // Deleted together with its Note.
+                continue;
             }
-            $deleted++;
+            $ids = 'note' === $comment->comment_type ? ddwpc_get_reaction_ids($last_id) : array();
+            if ($ids && max($ids) > $max_id) {
+                // Deleting this Note would also delete a reaction nobody confirmed. The
+                // final count then reports the Note as remaining.
+                continue;
+            }
+            $ids[] = $last_id;
+            foreach ($ids as $id) {
+                if (!wp_delete_comment($id, true)) {
+                    throw new RuntimeException('Could not delete comment.');
+                }
+                $deleted++;
+            }
         }
         $more = count($comments) === 100;
         $remaining = null;

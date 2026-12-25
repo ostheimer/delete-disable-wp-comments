@@ -388,3 +388,7 @@ msgstr ""
 
 msgid "No thanks"
 msgstr ""
+
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr ""

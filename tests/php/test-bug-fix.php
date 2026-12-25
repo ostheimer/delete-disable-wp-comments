@@ -126,17 +126,26 @@ final class DDWPC_Test_WPDB {
     public string $comments = 'wp_comments';
     public string $last_error = '';
     public function prepare($sql, ...$args) { return vsprintf(str_replace('%s', "'%s'", $sql), $args); }
+    private function note_of($c) {
+        $parent = 'reaction' === $c->comment_type ? ($GLOBALS['fixtures'][$c->comment_parent] ?? null) : null;
+        return $parent && 'note' === $parent->comment_type ? $parent : null;
+    }
+    public function get_col($sql) {
+        if (!preg_match("/comment_parent = (\d+) AND comment_type = 'reaction'/", $sql, $m)) throw new LogicException('Unexpected query.');
+        return array_map('strval', array_keys(array_filter($GLOBALS['fixtures'], fn($c) => 'reaction' === $c->comment_type && (int) $c->comment_parent === (int) $m[1])));
+    }
     /** Fixtures matching the status, post type and date conditions of the plugin's queries. */
     private function filtered($sql) {
-        if (!preg_match("/c\.comment_approved = '([^']*)'.*p\.post_type = '([^']*)'.*c\.comment_date < '([^']*)'/s", $sql, $m)
+        if (!preg_match("/c\.comment_approved\) = '([^']*)'.*p\.post_type = '([^']*)'.*c\.comment_date\) < '([^']*)'/s", $sql, $m)
             || !preg_match('/c\.comment_ID <= (\d+)/', $sql, $max)) {
             throw new LogicException('Comment query without filter conditions.');
         }
+        foreach ($GLOBALS['fixtures'] ?? [] as $c) $c->ddwpc_note_id = $this->note_of($c)->comment_ID ?? null;
         return array_filter($GLOBALS['fixtures'] ?? [], fn($c) =>
             $c->comment_ID <= (int) $max[1]
-            && ('' === $m[1] || (string) $c->comment_approved === $m[1])
+            && ('' === $m[1] || (string) ($this->note_of($c) ?? $c)->comment_approved === $m[1])
             && ('' === $m[2] || (string) ($c->ddwpc_post_type ?? 'post') === $m[2])
-            && strcmp((string) $c->comment_date, $m[3]) < 0);
+            && strcmp((string) ($this->note_of($c) ?? $c)->comment_date, $m[3]) < 0);
     }
     public function get_results($sql) {
         if (!empty($GLOBALS['db_read_error'])) { $this->last_error = 'test error'; return null; }
@@ -190,6 +199,13 @@ function get_comments($args = []) {
 function wp_cache_delete($key, $group = '') { return true; }
 function wp_delete_comment($id, $force = false) {
     if (!$force || $id === ($GLOBALS['blocked_id'] ?? null)) return false;
+    if (!isset($GLOBALS['fixtures'][$id])) return false;
+    if ('note' === $GLOBALS['fixtures'][$id]->comment_type) {
+        // WordPress 7.2+ deletes every reaction together with its Note.
+        foreach ($GLOBALS['fixtures'] as $child_id => $child) {
+            if ('reaction' === $child->comment_type && (int) $child->comment_parent === $id) wp_delete_comment($child_id, true);
+        }
+    }
     unset($GLOBALS['fixtures'][$id], $GLOBALS['commentmeta'][$id]);
     if (isset($GLOBALS['after_delete'])) $GLOBALS['after_delete']($id);
     return true;
@@ -553,6 +569,44 @@ foreach ([null, '', '-1', '5x', '<b>5', ['5']] as $max_id) {
         assert_eq(5, count($GLOBALS['fixtures']), "$handler deletes nothing without a valid upper bound: " . json_encode($max_id));
     }
 }
+$_POST = [];
+
+echo "\n--- reactions belong to their editor Note ---\n";
+/** Note 1 (old, approved) with reactions 2 and 3 (new, 3 is trashed), Note 4 (new), public comment 5. */
+function seed_notes() {
+    seed_comments(5);
+    foreach ($GLOBALS['fixtures'] as $id => $c) {
+        $c->comment_type = [1 => 'note', 2 => 'reaction', 3 => 'reaction', 4 => 'note', 5 => 'comment'][$id];
+        $c->comment_parent = in_array($id, [2, 3], true) ? 1 : 0;
+        $c->comment_approved = 3 === $id ? 'trash' : '1';
+        $c->comment_date = 1 === $id ? '2019-01-01 00:00:00' : '2024-01-01 00:00:00';
+    }
+}
+seed_notes();
+try { ddwpc_get_counts(); } catch (RuntimeException $e) { /* JSON response */ }
+assert_eq([4, 2, 0], [$GLOBALS['json_data']['notes'], $GLOBALS['json_data']['reactions'], $GLOBALS['json_data']['other']], 'reactions are counted with editor Notes');
+$result = run_cleanup(['notes']);
+assert_eq([4, [5]], [$result['deleted'], array_keys($GLOBALS['fixtures'])], 'deleted number includes the reactions');
+foreach ([['before' => '2020-01-01'], ['before' => '2020-01-01', 'status' => 'approved']] as $filters) {
+    seed_notes();
+    $result = run_filtered($filters, ['notes']);
+    assert_eq([3, [4, 5]], [$result['deleted'], array_keys($GLOBALS['fixtures'])], 'filters look at the Note, its reactions follow: ' . json_encode($filters));
+}
+seed_notes();
+$result = run_filtered(['status' => 'trash'], ['public', 'reviews', 'notes', 'other']);
+assert_eq([0, 5], [$result['deleted'], count($GLOBALS['fixtures'])], 'a removed reaction stays with its Note');
+seed_notes();
+$result = run_cleanup(['public', 'reviews', 'other']);
+assert_eq([1, 2, 3, 4], array_keys($GLOBALS['fixtures']), 'reactions are protected with editor Notes');
+seed_notes();
+$_POST = ['scopes' => ['notes'], 'cursor' => '0', 'max_id' => '5'];
+$late = clone $GLOBALS['fixtures'][2];
+$late->comment_ID = 6;
+$GLOBALS['fixtures'][6] = $late;
+try { ddwpc_delete_all_comments(); } catch (RuntimeException $e) {
+    assert_eq('json_error', $e->getMessage(), 'a kept Note is not reported as full success');
+}
+assert_eq([1, [1, 2, 3, 5, 6]], [$GLOBALS['json_data']['deleted'], array_keys($GLOBALS['fixtures'])], 'a Note with an unconfirmed reaction is kept, other Notes are deleted');
 $_POST = [];
 
 echo "\n--- status is checked again right before deletion ---\n";

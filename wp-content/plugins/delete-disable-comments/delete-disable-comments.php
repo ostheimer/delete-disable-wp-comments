@@ -65,6 +65,8 @@ function ddwpc_admin_enqueue_scripts($hook) {
             'confirm_delete_spam' => esc_html__('Permanently delete spam from public comments?', 'delete-disable-comments'),
             // translators: %d is the number of comments selected for deletion.
             'confirm_delete_selected' => esc_html__('Permanently delete %d selected comments? Exporting CSV does not create a restorable backup.', 'delete-disable-comments'),
+            // translators: %d is the number of reactions deleted together with editor Notes.
+            'confirm_reactions' => esc_html__('Reactions to editor Notes included: %d', 'delete-disable-comments'),
             'confirm_close_posts' => esc_html__('Permanently close comments and pings on existing posts? The toggle cannot undo this change.', 'delete-disable-comments'),
             'deleting' => esc_html__('Deleting...', 'delete-disable-comments'),
             'updating' => esc_html__('Updating...', 'delete-disable-comments'),

@@ -200,7 +200,11 @@ jQuery(document).ready(function($) {
                 showMessage(descriptions.length ? ddwpcAjax.no_filtered_comments : ddwpcAjax.no_matching_comments, 'error');
                 return null;
             }
-            return [ddwpcAjax.confirm_delete_selected.replace('%d', count)].concat(descriptions).join('\n');
+            var lines = [ddwpcAjax.confirm_delete_selected.replace('%d', count)];
+            if (counts.reactions && scopes.indexOf('notes') !== -1) {
+                lines.push(ddwpcAjax.confirm_reactions.replace('%d', counts.reactions));
+            }
+            return lines.concat(descriptions).join('\n');
         }, function(maxId) {
             runDeletion('ddwpc_delete_all', scopes, filters, maxId, $button, ddwpcAjax.delete_all_button);
         });
