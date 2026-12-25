@@ -1,6 +1,6 @@
 # ROADMAP – Delete & Disable Comments
 
-Stand: 2026-07-10 (v1.0.6, GitHub CI und reproduzierbarer Release)
+Stand: 2026-12-25 (v1.2.0 vorbereitet)
 
 ## Erledigt
 
@@ -25,21 +25,21 @@ Stand: 2026-07-10 (v1.0.6, GitHub CI und reproduzierbarer Release)
 | WordPress.org Assets (Banner, Icon, Screenshots) | ✅ | `wordpress-org/assets/`, Generator: `scripts/generate-wordpress-org-assets.py` |
 | SVN-/Asset-Doku | ✅ | `wordpress-org/README.md`, Review archiviert unter `documentation/archive/` |
 | SVN-Zugangsdaten lokal | ✅ | `.local/wordpress-org-svn.credentials` (gitignored, chmod 600) |
+| Löschfilter nach Status, Inhaltstyp und Datum | ✅ | v1.2.0 – PR #23 |
+| Einmaliger Bewertungshinweis je Administrator | ✅ | v1.2.0 – PR #24, User-Meta `ddwpc_review_hint_shown` |
 
 ## In Arbeit / Geplant
 
 | Bereich | Priorität | Beschreibung |
 |--------|-----------|--------------|
 | Plugin Check bei künftigen WordPress-Versionen erneut prüfen | Mittel | Vor dem nächsten WordPress.org-Release lokal oder auf einer Testinstanz ausführen |
-| Löschfilter nach Status, Inhaltstyp und Datum | Hoch | Umgesetzt, erscheint mit 1.2.0. Vor dem Release: readme, Version und deutsche GlotPress-Texte ergänzen |
-| Einmaliger Bewertungshinweis nach erfolgreicher Bereinigung | Hoch | Umgesetzt, erscheint mit 1.2.0. Einmal je Administrator, gemerkt in der User-Meta `ddwpc_review_hint_shown` |
+| Release 1.2.0 auf WordPress.org | Hoch | Löschfilter und Bewertungshinweis sind fertig. Offen: Tag `v1.2.0`, SVN-Upload samt Assets, deutsche Texte in GlotPress |
 | EU-Locale-Übersetzungen (22 Sprachen) | Hoch | Via Codex-Prompt (Inhalt im Chat/Archiv), dann msgfmt + .mo kompilieren |
 | GlotPress de_DE readme-Übersetzung | Mittel | Plugin-Beschreibung auf wordpress.org via translate.wordpress.org (Task 4 im Codex-Prompt) |
 | PHPUnit / wp-env | Mittel | Smoke-Tests in offizielle WP-Testumgebung portieren |
 | Playwright E2E (optional) | Niedrig | Ersetzt Cypress, falls wieder Browser-Tests gewünscht |
 | `uninstall.php` | Niedrig | Optionen beim Deinstallieren aufräumen |
 | Batch-Close für sehr große DBs | Niedrig | Chunked UPDATEs für Wartungs-Button bei Millionen Posts |
-| Live-Screenshots statt Mockups | Niedrig | Optional echte Admin-Screenshots für WordPress.org nach lokalem Test |
 | DE-Screenshots für wordpress.org | Niedrig | Optional zusätzliche Screenshots mit deutscher UI |
 
 ## Bekannte Einschränkungen
