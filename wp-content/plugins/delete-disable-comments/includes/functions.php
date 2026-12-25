@@ -624,6 +624,18 @@ function ddwpc_get_counts() {
 }
 
 /**
+ * Remember that the current administrator has seen the review hint.
+ */
+function ddwpc_mark_review_hint_shown() {
+    if (!check_ajax_referer('ddwpc_nonce', 'nonce', false) || !current_user_can('manage_options')) {
+        wp_send_json_error(array('message' => esc_html__('Insufficient permissions.', 'delete-disable-comments')));
+        return;
+    }
+    update_user_meta(get_current_user_id(), 'ddwpc_review_hint_shown', '1');
+    wp_send_json_success();
+}
+
+/**
  * Register AJAX handlers for the plugin.
  */
 function ddwpc_register_ajax_handlers() {
@@ -632,6 +644,7 @@ function ddwpc_register_ajax_handlers() {
     add_action('wp_ajax_ddwpc_toggle_comments', 'ddwpc_toggle_comments');
     add_action('wp_ajax_ddwpc_get_status', 'ddwpc_get_status');
     add_action('wp_ajax_ddwpc_get_counts', 'ddwpc_get_counts');
+    add_action('wp_ajax_ddwpc_review_hint_shown', 'ddwpc_mark_review_hint_shown');
     add_action('wp_ajax_ddwpc_close_all_now', 'ddwpc_close_all_now');
     add_action('admin_post_ddwpc_backup_comments', 'ddwpc_backup_comments');
 }

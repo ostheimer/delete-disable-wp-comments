@@ -85,6 +85,17 @@ jQuery(document).ready(function($) {
     }
     $('#ddwpc-filters').on('change', 'select, input', refreshCounts);
 
+    // The hint is only in the page until it was shown once to this administrator.
+    function showReviewHint() {
+        var $hint = $('#ddwpc-review-hint');
+        if (!$hint.length || $hint.is(':visible')) return;
+        $hint.show();
+        $.post(ddwpcAjax.ajaxurl, { action: 'ddwpc_review_hint_shown', nonce: ddwpcAjax.nonce });
+    }
+    $('#ddwpc-review-hint-dismiss').on('click', function() {
+        $('#ddwpc-review-hint').remove();
+    });
+
     function runDeletion(action, scopes, filters, $button, originalText) {
         var cursor = 0;
         var deleted = 0;
@@ -111,6 +122,7 @@ jQuery(document).ready(function($) {
                 $button.text(originalText).prop('disabled', false);
                 showMessage(response.data.message, 'success');
                 refreshCounts();
+                if (deleted > 0) showReviewHint();
             }).fail(function() {
                 $button.text(originalText).prop('disabled', false);
                 showMessage(ddwpcAjax.network_error_all, 'error');

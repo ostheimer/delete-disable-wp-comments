@@ -408,3 +408,12 @@ msgstr "Ungültiger Filter. Status, Inhaltstyp und Datum prüfen."
 
 msgid "No comments match the selected types and filters."
 msgstr "Keine Kommentare entsprechen den ausgewählten Typen und Filtern."
+
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Bereinigung abgeschlossen. Wenn Ihnen das Plugin geholfen hat, hilft eine kurze Bewertung auf WordPress.org anderen Website-Betreibern, es zu finden."
+
+msgid "Write a review"
+msgstr "Bewertung schreiben"
+
+msgid "No thanks"
+msgstr "Nein danke"

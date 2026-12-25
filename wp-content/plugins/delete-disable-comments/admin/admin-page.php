@@ -19,6 +19,17 @@ function ddwpc_admin_page() {
             <div class="notice notice-error"><p><?php esc_html_e('Could not read comment counts. Cleanup is unavailable until the database can be read.', 'delete-disable-comments'); ?></p></div>
         <?php endif; ?>
         
+        <?php if (!get_user_meta(get_current_user_id(), 'ddwpc_review_hint_shown', true)) : ?>
+            <?php // Revealed once by the script after the first successful cleanup. ?>
+            <div class="notice notice-info inline" id="ddwpc-review-hint" role="status" style="display: none;">
+                <p>
+                    <?php esc_html_e('Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it.', 'delete-disable-comments'); ?>
+                    <a href="https://wordpress.org/support/plugin/delete-disable-comments/reviews/#new-post" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Write a review', 'delete-disable-comments'); ?></a>
+                    <button type="button" class="button-link" id="ddwpc-review-hint-dismiss"><?php esc_html_e('No thanks', 'delete-disable-comments'); ?></button>
+                </p>
+            </div>
+        <?php endif; ?>
+
         <div class="ddwpc-admin-grid">
             <div class="card ddwpc-card ddwpc-card-spam">
                 <div class="ddwpc-card-icon" aria-hidden="true">

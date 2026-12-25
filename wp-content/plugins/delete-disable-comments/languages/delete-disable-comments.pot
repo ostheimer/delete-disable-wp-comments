@@ -379,3 +379,12 @@ msgstr ""
 
 msgid "No comments match the selected types and filters."
 msgstr ""
+
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr ""
+
+msgid "Write a review"
+msgstr ""
+
+msgid "No thanks"
+msgstr ""
