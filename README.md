@@ -9,6 +9,7 @@ This plugin provides a simple way to:
 - Export existing comments to CSV for inspection (not a restorable backup)
 - Neutralize formula-like comment values in spreadsheet CSV exports
 - Delete selected comment types; Notes, reviews and custom types are protected by default
+- Limit a cleanup by comment status, content type and date
 - Disable comments site-wide
 
 ## Installation
@@ -32,6 +33,13 @@ Deletion is permanent. The CSV export omits comment metadata and cannot be resto
 5. Separate maintenance action for existing posts
 
 ## Changelog
+
+### 1.2.0
+
+* Löschung lässt sich nach Kommentarstatus, Inhaltstyp und Datum eingrenzen; die Zahlen folgen den Filtern.
+* Die Bestätigung zählt unmittelbar vor dem Löschen neu und nennt die aktiven Filter. Ungültige oder unvollständige Filter brechen ab.
+* Einmaliger, wegklickbarer Bewertungshinweis je Administrator nach der ersten erfolgreichen Bereinigung.
+* Getestet mit WordPress 7.2 und WooCommerce 11.4.
 
 ### 1.1.1
 
@@ -108,11 +116,11 @@ This plugin is licensed under the GPL v2 or later.
 
 ## Tested up to
 
-* WordPress 7.1
+* WordPress 7.2
 
 ## Stable tag
 
-* 1.1.0
+* 1.2.0
 
 ## Übersetzungen (DE/EN)
 

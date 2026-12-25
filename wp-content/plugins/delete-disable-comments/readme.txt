@@ -2,8 +2,8 @@
 Contributors: helpstring
 Tags: delete comments, disable comments, delete all comments, remove comments, delete spam comments
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.1.1
+Tested up to: 7.2
+Stable tag: 1.2.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,6 +18,7 @@ Delete all comments, bulk delete spam, or disable comments on your whole WordPre
 
 * **Works on large sites and cheap hosting.** Comments are deleted in small batches with a live counter, so a big cleanup does not time out or run out of memory.
 * **Protects what you want to keep.** WooCommerce product reviews, block editor Notes and comment types added by other plugins stay untouched unless you select them.
+* **Delete only what you mean.** Limit a cleanup by status, content type and date, for example only spam, only comments on pages, or everything written before 2020.
 * **Exact counts first.** See how many comments of each type and how much spam your site has before anything is deleted.
 * **Free CSV export.** Download all comments as a spreadsheet before you delete. Formula-like values are neutralized, so the file opens safely in Excel, Numbers or LibreOffice.
 * **Disable comments site-wide with one switch.** Comment forms and existing comments disappear from your pages, along with the Comments menu, the Recent Comments widget and comment feeds. New public comments and pings are refused, including through the REST API.
@@ -33,6 +34,7 @@ One user removed 32,509 unwanted comments from a client site with a PHP memory l
 * Clean up years of accumulated spam.
 * Remove all comments before a redesign, migration or client handover.
 * Turn a blog into a website without discussion.
+* Delete comments older than a certain date and keep recent discussions.
 * Delete old comments, pingbacks and trackbacks while keeping product reviews.
 
 = Try it before you install =
@@ -74,6 +76,10 @@ Open **Tools → Delete & Disable Comments**. Keep **Public comments and pingbac
 = How do I delete only spam comments? =
 
 Click **Delete Spam Comments** and confirm. Only comments, pingbacks and trackbacks marked as spam are removed. Approved and pending comments, product reviews and editor Notes stay.
+
+= Can I delete only old comments, or only comments on pages? =
+
+Yes. Under **Limit deletion (optional)**, choose a status, a content type, a date, or any combination. The counts update to show what matches, and the confirmation repeats the number and your filters before anything is deleted. The date filter removes comments written before the chosen day; comments from that day on are kept. The filters do not affect **Delete Spam Comments** or the CSV export.
 
 = How do I disable comments on my whole site? =
 
@@ -133,13 +139,20 @@ CSV files are sent as a protected administrator download. The plugin does not le
 
 == Screenshots ==
 
-1. One screen to delete spam, delete selected or all comments, export them to CSV and disable comments site-wide
+1. One screen to delete spam, delete comments by type, status, content type and date, export them to CSV and disable comments site-wide
 2. Bulk delete thousands of comments in safe batches with a live counter
 3. Confirmation before deleting spam comments
-4. Confirmation with the exact number of comments that will be deleted
+4. Confirmation with the exact number of comments and the filters that apply
 5. Disable comments site-wide, with a one-click option to close comments on existing posts
 
 == Changelog ==
+
+= 1.2.0 =
+* New: limit a cleanup by comment status, content type and date. Counts follow the filters.
+* The confirmation counts again right before deletion and lists the active filters.
+* Invalid or incomplete filter values stop the cleanup, so they never delete more than intended.
+* After the first successful cleanup, the plugin screen asks once per administrator for a review. The note can be dismissed.
+* Tested with WordPress 7.2 and WooCommerce 11.4.
 
 = 1.1.1 =
 * Clearer plugin name, description, FAQ and screenshots for the WordPress.org plugin directory.
@@ -196,6 +209,9 @@ CSV files are sent as a protected administrator download. The plugin does not le
 * Initial release with spam deletion, delete-all with backup, and site-wide comment disable.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Delete comments by status, content type and date, for example only comments written before 2020.
 
 = 1.1.1 =
 Listing and naming update only. No functional changes.

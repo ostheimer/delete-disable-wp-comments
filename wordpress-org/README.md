@@ -59,7 +59,7 @@ Für Releases können SVN-Benutzername und -Passwort **nur lokal** in `.local/wo
    svn commit -m "Update plugin directory assets"
    ```
 
-4. **Stable Tag** in `trunk/readme.txt` muss mit dem veröffentlichten Tag übereinstimmen (`Stable tag: 1.1.1`).
+4. **Stable Tag** in `trunk/readme.txt` muss mit dem veröffentlichten Tag übereinstimmen (`Stable tag: 1.2.0`).
 
 5. Nach dem Commit erscheinen Banner und Screenshots auf der Plugin-Seite nach Cache-Aktualisierung (oft innerhalb weniger Minuten, gelegentlich länger).
 
