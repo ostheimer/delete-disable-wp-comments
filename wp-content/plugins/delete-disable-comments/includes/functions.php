@@ -98,13 +98,16 @@ function ddwpc_read_cleanup_filters() {
         if (!is_string($_POST['filter_' . $name])) {
             return null;
         }
-        $filters[$name] = sanitize_text_field(wp_unslash($_POST['filter_' . $name]));
+        // Sanitizing first would turn an invalid value such as "<x>" into "no filter".
+        $filters[$name] = wp_unslash($_POST['filter_' . $name]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Rejected below unless it matches a strict allow list.
         // phpcs:enable WordPress.Security.NonceVerification.Missing
     }
     if (!in_array($filters['status'], array('', 'approved', 'pending', 'spam', 'trash'), true)) {
         return null;
     }
-    if (sanitize_key($filters['post_type']) !== $filters['post_type']) {
+    // WordPress cannot register a post type named "0".
+    if ('' !== $filters['post_type']
+        && ('0' === $filters['post_type'] || !preg_match('/^[a-z0-9_-]+$/D', $filters['post_type']))) {
         return null;
     }
     if ('' !== $filters['before']
@@ -113,6 +116,18 @@ function ddwpc_read_cleanup_filters() {
         return null;
     }
     return $filters;
+}
+
+/**
+ * Read a non-negative whole number from the request.
+ *
+ * @param string $name Request field.
+ * @return int|null Null when the field is missing or not a whole number.
+ */
+function ddwpc_read_id($name) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by the calling AJAX handler; only digits are accepted.
+    $value = isset($_POST[$name]) ? wp_unslash($_POST[$name]) : null;
+    return is_string($value) && ctype_digit($value) ? (int) $value : null;
 }
 
 /**
@@ -125,7 +140,7 @@ function ddwpc_get_filter_values($filters) {
     $statuses = array('approved' => '1', 'pending' => '0', 'spam' => 'spam', 'trash' => 'trash');
     return array(
         'status' => empty($filters['status']) ? '' : $statuses[$filters['status']],
-        'post_type' => empty($filters['post_type']) ? '' : $filters['post_type'],
+        'post_type' => isset($filters['post_type']) ? $filters['post_type'] : '',
         // MySQL rejects '' as a DATETIME, so "any date" is an upper bound no comment reaches.
         'before' => empty($filters['before']) ? '9999-12-31 23:59:59' : $filters['before'] . ' 00:00:00',
     );
@@ -138,25 +153,32 @@ function ddwpc_get_filter_values($filters) {
  * includes custom statuses and avoids third-party query filters hiding records.
  * No offset: removing earlier rows cannot cause later rows to be skipped.
  *
+ * WordPress 7.2+ deletes a Note's reactions together with the Note, whatever
+ * their own status or date. For a reaction, the filters look at its Note.
+ *
  * @param int $after_id Last processed comment ID.
  * @param int $limit Maximum rows to read.
  * @param string[] $filters Validated cleanup filters; empty reads every comment.
+ * @param int $max_id Highest comment ID to read.
  * @return object[] Comment table rows.
  * @throws RuntimeException When the database read fails.
  */
-function ddwpc_get_comment_batch($after_id, $limit = 500, $filters = array()) {
+function ddwpc_get_comment_batch($after_id, $limit = 500, $filters = array(), $max_id = PHP_INT_MAX) {
     global $wpdb;
     $values = ddwpc_get_filter_values($filters);
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh complete table traversal is required for export/deletion verification.
     $comments = $wpdb->get_results($wpdb->prepare(
-        "SELECT c.*, COALESCE(p.post_type, '') AS ddwpc_post_type
-         FROM {$wpdb->comments} AS c LEFT JOIN {$wpdb->posts} AS p ON p.ID = c.comment_post_ID
-         WHERE c.comment_ID > %d
-           AND (%s = '' OR c.comment_approved = %s)
+        "SELECT c.*, COALESCE(p.post_type, '') AS ddwpc_post_type, n.comment_ID AS ddwpc_note_id
+         FROM {$wpdb->comments} AS c
+         LEFT JOIN {$wpdb->comments} AS n ON c.comment_type = 'reaction' AND n.comment_ID = c.comment_parent AND n.comment_type = 'note'
+         LEFT JOIN {$wpdb->posts} AS p ON p.ID = COALESCE(n.comment_post_ID, c.comment_post_ID)
+         WHERE c.comment_ID > %d AND c.comment_ID <= %d
+           AND (%s = '' OR COALESCE(n.comment_approved, c.comment_approved) = %s)
            AND (%s = '' OR p.post_type = %s)
-           AND c.comment_date < %s
+           AND COALESCE(n.comment_date, c.comment_date) < %s
          ORDER BY c.comment_ID ASC LIMIT %d",
         max(0, (int) $after_id),
+        (int) $max_id,
         $values['status'],
         $values['status'],
         $values['post_type'],
@@ -174,7 +196,7 @@ function ddwpc_get_comment_batch($after_id, $limit = 500, $filters = array()) {
 function ddwpc_comment_scope($comment) {
     $type = (string) $comment->comment_type;
     $post_type = isset($comment->ddwpc_post_type) ? (string) $comment->ddwpc_post_type : '';
-    if ('note' === $type) {
+    if ('note' === $type || !empty($comment->ddwpc_note_id)) {
         return 'notes';
     }
     if ('review' === $type || 'product' === $post_type) {
@@ -187,25 +209,32 @@ function ddwpc_comment_scope($comment) {
 }
 
 /**
- * Return totals by scope, the spam count for ordinary public comments and the
- * post types that have matching comments.
+ * Return totals by scope, the spam count for ordinary public comments, the
+ * post types that have matching comments and the highest counted comment ID.
+ * Reactions to editor Notes are part of "notes" and also reported separately.
  *
  * @param string[] $filters Validated cleanup filters; empty counts every comment.
+ * @param int $max_id Highest comment ID to count.
  * @return array
  * @throws RuntimeException When the database read fails.
  */
-function ddwpc_get_scope_counts($filters = array()) {
+function ddwpc_get_scope_counts($filters = array(), $max_id = PHP_INT_MAX) {
     global $wpdb;
     $values = ddwpc_get_filter_values($filters);
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh grouped counts are needed before irreversible cleanup.
     $rows = $wpdb->get_results($wpdb->prepare(
         "SELECT c.comment_type, COALESCE(p.post_type, '') AS ddwpc_post_type,
-                c.comment_approved, COUNT(*) AS ddwpc_total
-         FROM {$wpdb->comments} AS c LEFT JOIN {$wpdb->posts} AS p ON p.ID = c.comment_post_ID
-         WHERE (%s = '' OR c.comment_approved = %s)
+                c.comment_approved, COUNT(*) AS ddwpc_total, MAX(c.comment_ID) AS ddwpc_max_id,
+                MAX(n.comment_ID) AS ddwpc_note_id
+         FROM {$wpdb->comments} AS c
+         LEFT JOIN {$wpdb->comments} AS n ON c.comment_type = 'reaction' AND n.comment_ID = c.comment_parent AND n.comment_type = 'note'
+         LEFT JOIN {$wpdb->posts} AS p ON p.ID = COALESCE(n.comment_post_ID, c.comment_post_ID)
+         WHERE c.comment_ID <= %d
+           AND (%s = '' OR COALESCE(n.comment_approved, c.comment_approved) = %s)
            AND (%s = '' OR p.post_type = %s)
-           AND c.comment_date < %s
-         GROUP BY c.comment_type, p.post_type, c.comment_approved",
+           AND COALESCE(n.comment_date, c.comment_date) < %s
+         GROUP BY c.comment_type, p.post_type, c.comment_approved, n.comment_ID IS NULL",
+        (int) $max_id,
         $values['status'],
         $values['status'],
         $values['post_type'],
@@ -215,10 +244,14 @@ function ddwpc_get_scope_counts($filters = array()) {
     if (null === $rows || $wpdb->last_error) {
         throw new RuntimeException('Could not count comments.');
     }
-    $counts = array('public' => 0, 'reviews' => 0, 'notes' => 0, 'other' => 0, 'public_spam' => 0, 'post_types' => array());
+    $counts = array('public' => 0, 'reviews' => 0, 'notes' => 0, 'other' => 0, 'public_spam' => 0, 'reactions' => 0, 'post_types' => array(), 'max_id' => 0);
     foreach ($rows as $row) {
         $scope = ddwpc_comment_scope($row);
         $counts[$scope] += (int) $row->ddwpc_total;
+        $counts['max_id'] = max($counts['max_id'], (int) $row->ddwpc_max_id);
+        if (!empty($row->ddwpc_note_id)) {
+            $counts['reactions'] += (int) $row->ddwpc_total;
+        }
         if ('public' === $scope && 'spam' === (string) $row->comment_approved) {
             $counts['public_spam'] += (int) $row->ddwpc_total;
         }
@@ -229,23 +262,68 @@ function ddwpc_get_scope_counts($filters = array()) {
     return $counts;
 }
 
+/**
+ * Read the IDs of all reactions to an editor Note.
+ *
+ * @param int $note_id Comment ID of the Note.
+ * @return int[]
+ * @throws RuntimeException When the database read fails.
+ */
+function ddwpc_get_reaction_ids($note_id) {
+    global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh read right before irreversible deletion.
+    $ids = $wpdb->get_col($wpdb->prepare(
+        "SELECT comment_ID FROM {$wpdb->comments} WHERE comment_parent = %d AND comment_type = 'reaction'",
+        $note_id
+    ));
+    if ($wpdb->last_error) {
+        throw new RuntimeException('Could not read reactions.');
+    }
+    return array_map('intval', $ids);
+}
+
 /** Delete one bounded batch, returning a cursor so the browser can resume. */
 function ddwpc_process_delete_batch($scopes, $spam_only, $filters = array()) {
     // The AJAX entry points verify the nonce and administrator capability before calling this helper.
-    $cursor = isset($_POST['cursor']) ? sanitize_text_field(wp_unslash($_POST['cursor'])) : '0'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by the calling AJAX handler.
-    if (!is_scalar($cursor) || !ctype_digit((string) $cursor)) {
+    $last_id = ddwpc_read_id('cursor');
+    // Highest ID at the time of the confirmed count: comments that arrive later were never confirmed.
+    $max_id = ddwpc_read_id('max_id');
+    if (null === $last_id || null === $max_id) {
         wp_send_json_error(array('message' => esc_html__('Invalid cleanup cursor.', 'delete-disable-comments')));
         return;
     }
-    $last_id = (int) $cursor;
     $deleted = 0;
     try {
-        $comments = ddwpc_get_comment_batch($last_id, 100, $filters);
+        $comments = ddwpc_get_comment_batch($last_id, 100, $filters, $max_id);
         foreach ($comments as $comment) {
             $last_id = (int) $comment->comment_ID;
+            // Read the comment again: it may have been approved or removed since the batch was loaded.
+            $current = ddwpc_get_comment_batch($last_id - 1, 1, $filters, $last_id);
+            if (!$current) {
+                continue;
+            }
+            $comment = $current[0];
             if (!in_array(ddwpc_comment_scope($comment), $scopes, true)
                 || ($spam_only && 'spam' !== (string) $comment->comment_approved)) {
                 continue;
+            }
+            if (!empty($comment->ddwpc_note_id)) {
+                // Deleted together with its Note.
+                continue;
+            }
+            // Repeat until no reaction is left, so one added meanwhile is noticed.
+            while ('note' === $comment->comment_type && ($ids = ddwpc_get_reaction_ids($last_id))) {
+                if (max($ids) > $max_id) {
+                    // Deleting this Note would also delete a reaction nobody confirmed. The
+                    // final count then reports the Note as remaining.
+                    continue 2;
+                }
+                foreach ($ids as $id) {
+                    if (!wp_delete_comment($id, true)) {
+                        throw new RuntimeException('Could not delete comment.');
+                    }
+                    $deleted++;
+                }
             }
             if (!wp_delete_comment($last_id, true)) {
                 throw new RuntimeException('Could not delete comment.');
@@ -255,7 +333,7 @@ function ddwpc_process_delete_batch($scopes, $spam_only, $filters = array()) {
         $more = count($comments) === 100;
         $remaining = null;
         if (!$more) {
-            $counts = ddwpc_get_scope_counts($filters);
+            $counts = ddwpc_get_scope_counts($filters, $max_id);
             $remaining = $spam_only ? $counts['public_spam'] : array_sum(array_intersect_key($counts, array_fill_keys($scopes, true)));
             if ($remaining > 0) {
                 throw new RuntimeException('Matching comments remain.');
