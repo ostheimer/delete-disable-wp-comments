@@ -8,20 +8,23 @@ https://wordpress.org/plugins/delete-disable-comments/ (Autor-Konto `helpstring`
 ## Programm für dieses Projekt
 
 PM ist der Koordinator des Cloud-Projekts „Delete & Disable Comments“ in **Claude Code**. Er reiht und
-vergibt die Aufgaben, lässt sie prüfen, übernimmt Pull Requests, veröffentlicht Versionen und stellt dem
-Inhaber die Fragen, immer nur eine auf einmal. Der frühere PM-Chat am Mac ist abgelöst. (Entscheidung des
-Inhabers, 27.12.2026)
+vergibt die Aufgaben, lässt sie prüfen, mergt Pull Requests, veröffentlicht Versionen und stellt dem Inhaber
+die Fragen, immer nur eine auf einmal. Der frühere PM-Chat am Mac ist abgelöst. (Entscheidung des Inhabers,
+27.12.2026)
 
 - Ein Issue bearbeitet immer nur ein Programm: ohne Label Claude Code, mit `bearbeitung:codex` Codex.
   Überschneidungen mit anderen Projekten werden über ein GitHub-Issue abgestimmt.
 - Umsetzung und Review laufen in getrennten Threads. Urteil und Belege stehen vor dem Merge im Pull Request.
 - Vor jeder sichtbaren Änderung bekommt der Inhaber ein Bild vom Ist-Zustand und vom Entwurf und sagt Ja.
-- Jede Version braucht die Freigabe des Inhabers. Ist sie erteilt, wird nicht noch einmal gefragt.
+- Ohne das Ja des Inhabers zu genau dieser Version weder Tag `v*` noch SVN-Upload. Liegt es vor, wird nicht noch
+  einmal gefragt. Einen vorhandenen Tag nie neu setzen.
 - Aus der Cloud nicht möglich, dafür startet der Koordinator einen Chat am Mac: den Tag `v*` setzen und nach
-  wordpress.org veröffentlichen. Die Datei mit den SVN-Zugangsdaten dabei nie anzeigen.
-- Ist eine Version mit wesentlicher Neuerung live geprüft, bekommt ihr GitHub-Release den Abschnitt
-  „Projekt-Update“ nach dem Muster von v1.2.0. Nur den Text ergänzen, keinen neuen Tag setzen.
-- Das Repo ist öffentlich: nichts zu Kunden, Zugängen oder internen Abläufen in Issues, Pull Requests und Commits.
+  wordpress.org veröffentlichen. Die Datei mit den SVN-Zugangsdaten dabei nie anzeigen. Ist der Mac nicht
+  erreichbar, wartet die Veröffentlichung, und der Koordinator sagt es dem Inhaber.
+- Ist eine Version mit wesentlicher Neuerung live geprüft, bekommt ihr GitHub-Release zusätzlich zum
+  vorhandenen Text den Abschnitt „Projekt-Update“ nach dem Muster von v1.2.0. Kein neuer Tag, und nie für
+  Sicherheitslücken oder interne Änderungen.
+- Das Repo ist öffentlich: nichts zu Kunden, Zugängen oder Privatem in Issues, Pull Requests und Commits.
 
 ## Aufbau
 
@@ -48,7 +51,7 @@ Inhabers, 27.12.2026)
 
 - `ci.yml` ist auf GitHub von Hand abgeschaltet und bleibt es (Entscheidung des Inhabers, 24.11.2026). Ihre
   Prüfungen laufen deshalb vor jedem Merge von Hand und stehen im Pull Request: PHP-Lint, `npm test`,
-  ShellCheck, `verify:release` und WordPress Plugin Check.
+  ShellCheck, `verify:release` und WordPress Plugin Check (Befehle wie in `ci.yml`).
 - `release.yml` startet nur bei einem Tag `v*` (nicht bei Push auf `main`): Tests, Verifikation
   gegen die Tag-Version, dann `gh release create` mit ZIP und SHA-256-Datei. Ein Merge auf
   `main` veröffentlicht nichts.
