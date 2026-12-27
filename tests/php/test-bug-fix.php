@@ -104,6 +104,10 @@ function esc_html_e($s, $domain = null) { echo $s; }
 function esc_html($s) { return $s; }
 function esc_url($s) { return $s; }
 function esc_attr($s) { return $s; }
+function esc_attr_e($s, $domain = null) { echo $s; }
+function get_post_type($post = null) { return $GLOBALS['post_types'][$post ?? 0] ?? false; }
+function get_queried_object_id() { return 0; }
+function is_singular() { return true; }
 function checked($condition) { if ($condition) echo 'checked="checked"'; }
 function disabled($condition) { if ($condition) echo 'disabled="disabled"'; }
 function __($s, $domain = null) { return $s; }
@@ -125,7 +129,10 @@ function wp_update_post($post = [], $wp_error = false, $fire_after_hooks = true)
 final class DDWPC_Test_WPDB {
     public string $comments = 'wp_comments';
     public string $last_error = '';
-    public function prepare($sql, ...$args) { return vsprintf(str_replace('%s', "'%s'", $sql), $args); }
+    public function prepare($sql, ...$args) {
+        if (isset($args[0]) && is_array($args[0])) $args = $args[0];
+        return vsprintf(str_replace('%s', "'%s'", $sql), $args);
+    }
     private function note_of($c) {
         $parent = 'reaction' === $c->comment_type ? ($GLOBALS['fixtures'][$c->comment_parent] ?? null) : null;
         return $parent && 'note' === $parent->comment_type ? $parent : null;
@@ -747,6 +754,74 @@ try {
 fclose($stream);
 unset($GLOBALS['db_read_error']);
 $_POST = [];
+// ---------------------------------------------------------------------------
+// Selected post types (1.3.0)
+// ---------------------------------------------------------------------------
+
+echo "\n--- disabling comments for selected post types ---\n";
+function call_ajax(callable $handler, array $post): string {
+    $_POST = $post;
+    try { $handler(); $result = 'none'; } catch (RuntimeException $e) { $result = $e->getMessage(); }
+    $_POST = [];
+    return $result;
+}
+$GLOBALS['post_types'] = [1 => 'post', 2 => 'page'];
+DDWPC_Test_State::$options = ['ddwpc_disable_comments' => '0', 'default_comment_status' => 'open', 'default_ping_status' => 'open'];
+
+foreach ([
+    'no post types' => ['scope' => 'selected'],
+    'unknown post type' => ['scope' => 'selected', 'post_types' => ['page', 'nope']],
+    'post types as string' => ['scope' => 'selected', 'post_types' => 'page'],
+    'unknown scope' => ['scope' => 'some', 'post_types' => ['page']],
+] as $label => $payload) {
+    $before = DDWPC_Test_State::$options;
+    assert_eq('json_error', call_ajax('ddwpc_toggle_comments', ['disabled' => 'true'] + $payload), "rejected: $label");
+    assert_eq($before, DDWPC_Test_State::$options, "nothing stored: $label");
+}
+
+// Whole website first, then narrowed to pages: the Discussion defaults must come back.
+assert_eq('json_success', call_ajax('ddwpc_toggle_comments', ['disabled' => 'true', 'scope' => 'all']), 'whole website accepted');
+assert_eq('closed', get_option('default_comment_status'), 'whole website closes the default');
+assert_eq(true, ddwpc_is_post_type_disabled('post'), 'whole website covers posts');
+assert_eq('json_success', call_ajax('ddwpc_toggle_comments', ['disabled' => 'true', 'scope' => 'selected', 'post_types' => ['page']]), 'selection accepted');
+assert_eq('open', get_option('default_comment_status'), 'selection restores the default for other types');
+assert_eq(true, ddwpc_is_post_type_disabled('page'), 'selected type is disabled');
+assert_eq(false, ddwpc_is_post_type_disabled('post'), 'other type stays enabled');
+assert_eq(false, ddwpc_is_post_type_disabled(false), 'unknown post stays enabled');
+
+DDWPC_Test_State::$filters = [];
+ddwpc_init();
+assert_eq(true, ddwpc_close_selected_post_types(true, 1), 'comments on posts stay open');
+assert_eq(false, ddwpc_close_selected_post_types(false, 1), 'closed posts are not reopened');
+assert_eq(false, ddwpc_close_selected_post_types(true, 2), 'comments on pages are closed');
+assert_eq(['c'], ddwpc_hide_selected_comments(['c'], 1), 'comments on posts stay visible');
+assert_eq([], ddwpc_hide_selected_comments(['c'], 2), 'comments on pages are hidden');
+assert_eq(false, isset(DDWPC_Test_State::$filters['comment_link']), 'site-wide filters are not registered');
+$rest = ['comment_type' => 'comment', 'comment_post_ID' => 1];
+assert_eq($rest, ddwpc_block_public_rest_comment($rest, null), 'REST comment on a post is accepted');
+assert_eq(true, is_wp_error(ddwpc_block_public_rest_comment(['comment_post_ID' => 2] + $rest, null)), 'REST comment on a page is refused');
+$note = ['comment_type' => 'note', 'comment_post_ID' => 2];
+assert_eq($note, ddwpc_block_public_rest_comment($note, null), 'editor Note on a page is accepted');
+assert_eq(['post'], ddwpc_filter_recent_comments([])['post_type'], 'recent comments leave out pages');
+assert_eq([0], ddwpc_filter_recent_comments(['post_type' => 'page'])['comment__in'], 'recent comments of pages only are empty');
+
+DDWPC_Test_State::$sql_queries = [];
+assert_eq('json_error', call_ajax('ddwpc_close_all_now', ['post_types' => '']), 'closing refuses an outdated confirmation');
+assert_eq([], DDWPC_Test_State::$sql_queries, 'refused closing does not touch the database');
+assert_eq('json_success', call_ajax('ddwpc_close_all_now', ['post_types' => 'page']), 'closing accepts the current selection');
+foreach (DDWPC_Test_State::$sql_queries as $query) {
+    assert_eq(true, str_contains($query, "closed') AND post_type IN ('page')"), 'closing and counting are limited to pages');
+}
+
+// Off keeps the selection; on without a scope (outdated script) must not widen it.
+call_ajax('ddwpc_toggle_comments', ['disabled' => 'false']);
+assert_eq(false, ddwpc_is_post_type_disabled('page'), 'switched off covers nothing');
+call_ajax('ddwpc_toggle_comments', ['disabled' => 'true']);
+assert_eq(['page'], ddwpc_get_disabled_post_types(), 'missing scope keeps the selection');
+call_ajax('ddwpc_toggle_comments', ['disabled' => 'true', 'scope' => 'all']);
+assert_eq([], ddwpc_get_disabled_post_types(), 'whole website clears the selection');
+assert_eq('closed', get_option('default_comment_status'), 'whole website closes the default again');
+
 echo "\n--- Summary ---\n";
 if (count($failures) === 0) {
     echo "All assertions passed.\n";

@@ -3,7 +3,7 @@
  * Plugin Name: Delete & Disable Comments – Bulk Delete Spam & All Comments
  * Plugin URI: https://www.ostheimer.at/leistungen/wordpress-plugins/delete-disable-comments
  * Description: Review comment counts, clean up selected types, export CSV, and disable public comments without losing editor Notes.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Andreas Ostheimer
  * Author URI: https://www.ostheimer.at/
  * License: GPL v2 or later
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Removed direct loading of wp-load.php via require_once to comply with review.
 
 // Define plugin constants
-define('DDWPC_VERSION', '1.2.1');
+define('DDWPC_VERSION', '1.3.0');
 define('DDWPC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('DDWPC_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -60,13 +60,12 @@ function ddwpc_admin_enqueue_scripts($hook) {
             'nonce' => wp_create_nonce('ddwpc_nonce'),
             'error_toggling' => esc_html__('Error toggling comments.', 'delete-disable-comments'),
             'network_error' => esc_html__('Network error while updating comments.', 'delete-disable-comments'),
-            'comments_disabled' => esc_html__('Comments are currently disabled', 'delete-disable-comments'),
-            'comments_enabled' => esc_html__('Comments are currently enabled', 'delete-disable-comments'),
             'confirm_delete_spam' => esc_html__('Permanently delete spam from public comments?', 'delete-disable-comments'),
             // translators: %d is the number of comments selected for deletion.
             'confirm_delete_selected' => esc_html__('Permanently delete %d selected comments? Exporting CSV does not create a restorable backup.', 'delete-disable-comments'),
             // translators: %d is the number of reactions deleted together with editor Notes.
             'confirm_reactions' => esc_html__('Reactions to editor Notes included: %d', 'delete-disable-comments'),
+            'choose_post_type' => esc_html__('Choose at least one content type.', 'delete-disable-comments'),
             'confirm_close_posts' => esc_html__('Permanently close comments and pings on existing posts? The toggle cannot undo this change.', 'delete-disable-comments'),
             'deleting' => esc_html__('Deleting...', 'delete-disable-comments'),
             'updating' => esc_html__('Updating...', 'delete-disable-comments'),
@@ -143,6 +142,54 @@ function ddwpc_is_disable_comments_enabled() {
 }
 
 /**
+ * Post types the disable switch is limited to.
+ *
+ * @since 1.3.0
+ * @return string[] Empty when the switch covers the whole website.
+ */
+function ddwpc_get_disabled_post_types() {
+    $post_types = get_option('ddwpc_disabled_post_types', array());
+    return is_array($post_types) ? array_values(array_filter($post_types, 'is_string')) : array();
+}
+
+/**
+ * Whether comments are switched off for a post type.
+ *
+ * @since 1.3.0
+ * @param string|false $post_type Post type name.
+ * @return bool
+ */
+function ddwpc_is_post_type_disabled($post_type) {
+    if (!ddwpc_is_disable_comments_enabled()) {
+        return false;
+    }
+    $selected = ddwpc_get_disabled_post_types();
+    return !$selected || in_array($post_type, $selected, true);
+}
+
+/**
+ * Public post types that support comments when this plugin does not interfere.
+ *
+ * ddwpc_init() removes that support, so it calls this first and the result is
+ * kept for the settings screen of the same request.
+ *
+ * @since 1.3.0
+ * @return string[]
+ */
+function ddwpc_get_commentable_post_types() {
+    static $post_types = null;
+    if (null === $post_types) {
+        $post_types = array();
+        foreach (get_post_types(array('public' => true), 'names') as $post_type) {
+            if (post_type_supports($post_type, 'comments')) {
+                $post_types[] = $post_type;
+            }
+        }
+    }
+    return $post_types;
+}
+
+/**
  * Persist the WordPress defaults that match the plugin state.
  *
  * Idempotent: only writes when the current value differs from the desired value,
@@ -184,7 +231,8 @@ function ddwpc_apply_disable_comments_defaults($disabled = true) {
 }
 
 /**
- * Close comments and pings on every post directly in the database.
+ * Close comments and pings directly in the database, on every post or, when the
+ * switch is limited to selected post types, on posts of those types.
  *
  * Uses $wpdb->query() with a single UPDATE statement instead of wp_update_post()
  * to avoid triggering save_post / transition_post_status / wp_after_insert_post
@@ -199,12 +247,25 @@ function ddwpc_apply_disable_comments_defaults($disabled = true) {
 function ddwpc_close_all_post_comments_in_db() {
     global $wpdb;
 
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional single bulk UPDATE; avoids per-post wp_update_post() and save_post hooks.
-    $rows = $wpdb->query(
-        "UPDATE {$wpdb->posts}
-         SET comment_status = 'closed', ping_status = 'closed'
-         WHERE comment_status <> 'closed' OR ping_status <> 'closed'"
-    );
+    $post_types = ddwpc_get_disabled_post_types();
+    if ($post_types) {
+        $placeholders = implode(', ', array_fill(0, count($post_types), '%s'));
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Intentional single bulk UPDATE, see below; $placeholders only contains %s.
+        $rows = $wpdb->query($wpdb->prepare(
+            "UPDATE {$wpdb->posts}
+             SET comment_status = 'closed', ping_status = 'closed'
+             WHERE (comment_status <> 'closed' OR ping_status <> 'closed') AND post_type IN ($placeholders)",
+            $post_types
+        ));
+        // phpcs:enable
+    } else {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional single bulk UPDATE; avoids per-post wp_update_post() and save_post hooks.
+        $rows = $wpdb->query(
+            "UPDATE {$wpdb->posts}
+             SET comment_status = 'closed', ping_status = 'closed'
+             WHERE comment_status <> 'closed' OR ping_status <> 'closed'"
+        );
+    }
 
     if (false === $rows) {
         return false;
@@ -235,7 +296,7 @@ function ddwpc_invalidate_posts_cache() {
 }
 
 /**
- * Count how many posts in the DB still have comments or pings open.
+ * Count how many posts covered by the switch still have comments or pings open.
  *
  * Used by the admin UI to show whether the operator should run the
  * "Close all comments now" maintenance action.
@@ -245,6 +306,18 @@ function ddwpc_invalidate_posts_cache() {
  */
 function ddwpc_count_posts_with_open_comments() {
     global $wpdb;
+
+    $post_types = ddwpc_get_disabled_post_types();
+    if ($post_types) {
+        $placeholders = implode(', ', array_fill(0, count($post_types), '%s'));
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Intentional aggregate COUNT, see below; $placeholders only contains %s.
+        return (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT COUNT(*) FROM {$wpdb->posts}
+             WHERE (comment_status <> 'closed' OR ping_status <> 'closed') AND post_type IN ($placeholders)",
+            $post_types
+        ));
+        // phpcs:enable
+    }
 
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional aggregate COUNT for admin maintenance UI; not suitable for object-cache wrapping.
     $count = $wpdb->get_var(
@@ -257,19 +330,26 @@ function ddwpc_count_posts_with_open_comments() {
 
 // Initialize the plugin
 function ddwpc_init() {
-    // Bail out cheaply if the operator did not enable site-wide disabling.
+    // Bail out cheaply if the operator did not disable comments.
     if ( ! ddwpc_is_disable_comments_enabled() ) {
         return;
     }
 
-    // Remove comment / trackback support from public post types.
+    // Remove comment / trackback support from the public post types covered by the switch.
     // Note: this is in-memory only, no DB writes, so it is safe on every request.
-    $post_types = get_post_types(array('public' => true), 'names');
-    foreach ($post_types as $post_type) {
-        if (post_type_supports($post_type, 'comments')) {
+    foreach (ddwpc_get_commentable_post_types() as $post_type) {
+        if (ddwpc_is_post_type_disabled($post_type)) {
             remove_post_type_support($post_type, 'comments');
             remove_post_type_support($post_type, 'trackbacks');
         }
+    }
+
+    // Used by the Recent Comments widget and the Latest Comments block.
+    add_filter('widget_comments_args', 'ddwpc_filter_recent_comments');
+
+    if (ddwpc_get_disabled_post_types()) {
+        ddwpc_init_selected_post_types();
+        return;
     }
 
     // Filter to ensure comments are closed.
@@ -332,17 +412,79 @@ function ddwpc_init() {
 }
 add_action('init', 'ddwpc_init', 100);
 
+/**
+ * Hide and refuse comments on the selected post types only.
+ *
+ * Everything shared by all post types (Comments menu, admin bar, widgets, site
+ * comment feed) stays available, without comments from the selected types.
+ *
+ * @since 1.3.0
+ * @return void
+ */
+function ddwpc_init_selected_post_types() {
+    add_filter('comments_open', 'ddwpc_close_selected_post_types', 20, 2);
+    add_filter('pings_open', 'ddwpc_close_selected_post_types', 20, 2);
+    add_filter('comments_template', 'ddwpc_use_blank_template', 20);
+    add_filter('comments_array', 'ddwpc_hide_selected_comments', 20, 2);
+    add_filter('get_comments_number', 'ddwpc_hide_selected_comment_count', 20, 2);
+    add_filter('rest_pre_insert_comment', 'ddwpc_block_public_rest_comment', 20, 2);
+    add_filter('allowed_block_types_all', 'ddwpc_remove_comment_blocks', 10, 2);
+    add_action('template_redirect', 'ddwpc_block_comment_feed');
+    add_filter('feed_links_extra_show_post_comments_feed', 'ddwpc_hide_selected_feed_link');
+    add_filter('comment_feed_where', 'ddwpc_filter_site_comment_feed', 10, 2);
+}
+
+function ddwpc_close_selected_post_types($open, $post_id) {
+    return $open && !ddwpc_is_post_type_disabled(get_post_type($post_id));
+}
+
+function ddwpc_hide_selected_comments($comments, $post_id) {
+    return ddwpc_is_post_type_disabled(get_post_type($post_id)) ? array() : $comments;
+}
+
+function ddwpc_hide_selected_comment_count($count, $post_id) {
+    return ddwpc_is_post_type_disabled(get_post_type($post_id)) ? 0 : $count;
+}
+
+function ddwpc_hide_selected_feed_link($show) {
+    return $show && !ddwpc_is_post_type_disabled(get_post_type());
+}
+
+function ddwpc_filter_site_comment_feed($where, $query) {
+    global $wpdb;
+    // The feed of a single post does not join the posts table and is refused separately.
+    if ($query->is_singular) {
+        return $where;
+    }
+    foreach (ddwpc_get_disabled_post_types() as $post_type) {
+        $where .= $wpdb->prepare(" AND {$wpdb->posts}.post_type <> %s", $post_type);
+    }
+    return $where;
+}
+
+function ddwpc_filter_recent_comments($args) {
+    $selected = ddwpc_get_disabled_post_types();
+    $post_types = empty($args['post_type']) ? get_post_types() : (array) $args['post_type'];
+    $args['post_type'] = array_values(array_diff($post_types, $selected));
+    if (!$selected || !$args['post_type']) {
+        // The whole website is covered, or nothing is left: an empty list would mean "any post type".
+        $args['comment__in'] = array(0);
+    }
+    return $args;
+}
+
 // Callback Functions (previously anonymous or defined elsewhere)
 
 function ddwpc_use_blank_template($template) {
-    if (ddwpc_is_disable_comments_enabled()) {
+    if (ddwpc_is_post_type_disabled(get_post_type())) {
         return DDWPC_PLUGIN_DIR . 'templates/blank.php';
     }
     return $template;
 }
 
 function ddwpc_block_comment_feed() {
-    if (ddwpc_is_disable_comments_enabled() && is_comment_feed()) {
+    // An empty selection covers every feed, a selection only the feeds of its own posts.
+    if (is_comment_feed() && ddwpc_is_post_type_disabled(is_singular() ? get_post_type(get_queried_object_id()) : '')) {
         wp_die(esc_html__('Comments are closed.', 'delete-disable-comments'), '', array('response' => 403));
     }
 }
@@ -366,11 +508,16 @@ function ddwpc_block_public_rest_comment($prepared_comment, $request) {
     if (in_array($type, array('note', 'reaction'), true)) {
         return $prepared_comment;
     }
+    $post_id = isset($prepared_comment['comment_post_ID']) ? (int) $prepared_comment['comment_post_ID'] : 0;
+    if (!ddwpc_is_post_type_disabled($post_id ? get_post_type($post_id) : '')) {
+        return $prepared_comment;
+    }
     return new WP_Error('ddwpc_comments_disabled', __('Comments are closed.', 'delete-disable-comments'), array('status' => 403));
 }
 
-function ddwpc_remove_comment_blocks($allowed_blocks) {
-    if (ddwpc_is_disable_comments_enabled()) {
+function ddwpc_remove_comment_blocks($allowed_blocks, $editor_context = null) {
+    $post_type = isset($editor_context->post->post_type) ? $editor_context->post->post_type : '';
+    if (ddwpc_is_post_type_disabled($post_type)) {
         if (!is_array($allowed_blocks)) {
             return $allowed_blocks;
         }

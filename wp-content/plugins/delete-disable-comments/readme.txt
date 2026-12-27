@@ -3,7 +3,7 @@ Contributors: helpstring
 Tags: delete comments, disable comments, delete all comments, remove comments, delete spam comments
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,8 @@ Delete all comments, bulk delete spam, or disable comments on your whole WordPre
 * **Delete only what you mean.** Limit a cleanup by status, content type and date, for example only spam, only comments on pages, or everything written before 2020.
 * **Exact counts first.** See how many comments of each type and how much spam your site has before anything is deleted.
 * **Free CSV export.** Download all comments as a spreadsheet before you delete. Formula-like values are neutralized, so the file opens safely in Excel, Numbers or LibreOffice.
-* **Disable comments site-wide with one switch.** Comment forms and existing comments disappear from your pages, along with the Comments menu, the Recent Comments widget and comment feeds. New public comments and pings are refused, including through the REST API.
+* **Disable comments everywhere or only where you want.** Switch comments off for the whole site, or only for selected content types, for example off on pages and media but on for blog posts.
+* **One switch for the whole site.** Comment forms and existing comments disappear from your pages, along with the Comments menu, the Recent Comments widget and comment feeds. New public comments and pings are refused, including through the REST API.
 * **No mass post updates.** Closing comments on existing posts is a single database update and does not trigger the `save_post` hooks used by WPML, Polylang or Yoast SEO.
 * **100% free.** No Pro version, no ads, no account, no tracking.
 
@@ -34,6 +35,7 @@ One user removed 32,509 unwanted comments from a client site with a PHP memory l
 * Clean up years of accumulated spam.
 * Remove all comments before a redesign, migration or client handover.
 * Turn a blog into a website without discussion.
+* Disable comments on pages and keep them on blog posts.
 * Delete comments older than a certain date and keep recent discussions.
 * Delete old comments, pingbacks and trackbacks while keeping product reviews.
 
@@ -49,7 +51,9 @@ The default selection covers ordinary comments, pingbacks and trackbacks on non-
 
 = What the disable switch does =
 
-When comments are disabled, new content defaults to closed comments and pings, the comment form and existing comments are hidden on the front end, the Comments menu, the Recent Comments widget and comment feeds are removed, and product reviews are closed. Existing comments stay in the database until you delete them. Block editor Notes keep working.
+When comments are disabled for the entire website, new content defaults to closed comments and pings, the comment form and existing comments are hidden on the front end, the Comments menu, the Recent Comments widget and comment feeds are removed, and product reviews are closed. Existing comments stay in the database until you delete them. Block editor Notes keep working.
+
+With **Only selected content types**, forms and existing comments disappear only there, and new comments and pings are refused only there. All other content, the Comments menu and your Discussion defaults keep working as before. Recent comment lists and the site comment feed leave out the selected types.
 
 Some existing posts may still be marked as open. The screen then offers **Close all comments now**, which permanently closes them in one database update. Switching comments back on restores your previous Discussion defaults, but posts closed this way stay closed. Sites disabled with a version before 1.1.0 did not record those defaults.
 
@@ -85,6 +89,10 @@ Yes. Under **Limit deletion (optional)**, choose a status, a content type, a dat
 
 Switch on the **Disable Comments** toggle. Comment forms and existing comments disappear from the front end, and new comments and pings are refused. If the screen then shows **Close all comments now**, you can also close the comment status on existing posts.
 
+= Can I disable comments only on pages, or only on certain post types? =
+
+Yes. Under **Where to disable comments**, choose **Only selected content types**, tick for example **Pages** and **Media**, and switch on the toggle. To change the selection later, tick other types and click **Save selection**. Custom post types that support comments are listed too, including WooCommerce products with their reviews.
+
 = Can it handle tens of thousands of comments on shared hosting? =
 
 Yes. Each request processes a batch of 100 comments, so memory use and request time stay small. If you close the browser tab during a cleanup, start it again; it continues with the comments that are left.
@@ -115,7 +123,7 @@ Yes, if you want comments again. Switching the toggle off restores your earlier 
 
 = What does “Close all comments now” do? =
 
-When disable mode is active, some existing posts may still have `comment_status` or `ping_status` set to open. The button permanently closes those fields in one SQL update. Switching the toggle off does not reopen them.
+When disable mode is active, some existing posts may still have `comment_status` or `ping_status` set to open. The button permanently closes those fields in one SQL update. If you disabled only selected content types, it changes only those. Switching the toggle off does not reopen them.
 
 = Is the close action safe with WPML, Yoast SEO, or Polylang? =
 
@@ -143,9 +151,14 @@ CSV files are sent as a protected administrator download. The plugin does not le
 2. Bulk delete thousands of comments in safe batches with a live counter
 3. Confirmation before deleting spam comments
 4. Confirmation with the exact number of comments and the filters that apply
-5. Disable comments site-wide, with a one-click option to close comments on existing posts
+5. Disable comments site-wide or only for selected content types, with a one-click option to close comments on existing posts
 
 == Changelog ==
+
+= 1.3.0 =
+* New: disable comments only for selected content types, for example pages, media or products, and keep them everywhere else.
+* **Close all comments now** only changes the selected content types and refuses to run if the selection has changed in the meantime.
+* Fixed: the Latest Comments block still listed comments while comments were disabled site-wide.
 
 = 1.2.1 =
 * Fixed: the CSV export failed on PHP 7.2 and 7.3.
@@ -213,6 +226,9 @@ CSV files are sent as a protected administrator download. The plugin does not le
 * Initial release with spam deletion, delete-all with backup, and site-wide comment disable.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Disable comments only for selected content types, for example off on pages and on for blog posts.
 
 = 1.2.1 =
 Fixes the CSV export on PHP 7.2 and 7.3, and reactions to editor Notes while comments are disabled.

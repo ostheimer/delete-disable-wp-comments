@@ -10,7 +10,7 @@ This plugin provides a simple way to:
 - Neutralize formula-like comment values in spreadsheet CSV exports
 - Delete selected comment types; Notes, reviews and custom types are protected by default
 - Limit a cleanup by comment status, content type and date
-- Disable comments site-wide
+- Disable comments site-wide or only for selected content types
 
 ## Installation
 
@@ -33,6 +33,12 @@ Deletion is permanent. The CSV export omits comment metadata and cannot be resto
 5. Separate maintenance action for existing posts
 
 ## Changelog
+
+### 1.3.0
+
+* Kommentare lassen sich nur für ausgewählte Inhaltstypen abschalten, zum Beispiel für Seiten; überall sonst bleiben sie an.
+* „Alle Kommentare jetzt schließen“ ändert dann nur diese Inhaltstypen und bricht ab, wenn sich die Auswahl inzwischen geändert hat.
+* Der Block „Neueste Kommentare“ zeigt bei websiteweit deaktivierten Kommentaren keine Kommentare mehr.
 
 ### 1.2.1
 
@@ -125,7 +131,7 @@ This plugin is licensed under the GPL v2 or later.
 
 ## Stable tag
 
-* 1.2.1
+* 1.3.0
 
 ## Übersetzungen (DE/EN)
 

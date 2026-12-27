@@ -536,6 +536,29 @@ function ddwpc_format_comment_for_backup($comment) {
 }
 
 /**
+ * Post types offered for the disable switch: everything that supports comments,
+ * plus stored types whose plugin is currently inactive.
+ *
+ * @since 1.3.0
+ * @return string[]
+ */
+function ddwpc_get_selectable_post_types() {
+    return array_values(array_unique(array_merge(ddwpc_get_commentable_post_types(), ddwpc_get_disabled_post_types())));
+}
+
+/**
+ * Name of a post type as shown in the WordPress menu.
+ *
+ * @since 1.3.0
+ * @param string $post_type Post type name.
+ * @return string
+ */
+function ddwpc_get_post_type_label($post_type) {
+    $post_type_object = get_post_type_object($post_type);
+    return $post_type_object ? $post_type_object->labels->name : $post_type;
+}
+
+/**
  * Toggle comments status
  */
 function ddwpc_toggle_comments() {
@@ -573,6 +596,30 @@ function ddwpc_toggle_comments() {
         return;
     }
 
+    // Without a readable scope the stored one stays: never widen or narrow it by accident.
+    $scope = isset($_POST['scope']) ? sanitize_key(wp_unslash($_POST['scope'])) : '';
+    if ($disabled && '' !== $scope) {
+        $post_types = array();
+        if ('selected' === $scope) {
+            $raw_post_types = isset($_POST['post_types']) ? wp_unslash($_POST['post_types']) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each post type is sanitized with sanitize_key() below.
+            $post_types = is_array($raw_post_types) ? array_values(array_unique(array_map('sanitize_key', $raw_post_types))) : array();
+        }
+        if (!in_array($scope, array('all', 'selected'), true)
+            || ('selected' === $scope && (!$post_types || array_diff($post_types, ddwpc_get_selectable_post_types())))) {
+            wp_send_json_error(array(
+                'message' => esc_html__('Choose at least one content type.', 'delete-disable-comments'),
+            ));
+            return;
+        }
+        update_option('ddwpc_disabled_post_types', $post_types);
+        if (ddwpc_get_disabled_post_types() !== $post_types) {
+            wp_send_json_error(array(
+                'message' => esc_html__('Failed to update comment settings.', 'delete-disable-comments'),
+            ));
+            return;
+        }
+    }
+
     // Persist the new setting (string '0' / '1' for backwards compatibility).
     $new_value     = $disabled ? '1' : '0';
     $current_value = get_option('ddwpc_disable_comments');
@@ -589,22 +636,27 @@ function ddwpc_toggle_comments() {
         return;
     }
 
-    if ($disabled) {
+    if ($disabled && !ddwpc_get_disabled_post_types()) {
         // Fast path only: flip defaults so new content stays closed.
         // Bulk-closing existing posts is intentionally deferred to the
         // "Close all comments now" maintenance action so the AJAX request
         // returns immediately and does not lock wp_posts on large sites.
         ddwpc_apply_disable_comments_defaults(true);
     } else {
+        // Also for selected post types: the Discussion defaults apply to all the others.
         ddwpc_apply_disable_comments_defaults(false);
     }
 
-    $message = $disabled
-        ? esc_html__(
+    if (!$disabled) {
+        $message = esc_html__('The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action.', 'delete-disable-comments');
+    } elseif (ddwpc_get_disabled_post_types()) {
+        $message = esc_html__('Comments have been disabled for the selected content types.', 'delete-disable-comments');
+    } else {
+        $message = esc_html__(
             'Comments have been disabled site-wide. Use "Close all comments now" below if existing posts still allow comments.',
             'delete-disable-comments'
-        )
-        : esc_html__('The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action.', 'delete-disable-comments');
+        );
+    }
 
     wp_send_json_success(array(
         'message' => $message,
@@ -635,6 +687,15 @@ function ddwpc_close_all_now() {
     if (!current_user_can('manage_options')) {
         wp_send_json_error(array(
             'message' => esc_html__('Insufficient permissions.', 'delete-disable-comments'),
+        ));
+        return;
+    }
+
+    // Closing is permanent: refuse when the selection changed since the screen was loaded.
+    $confirmed = isset($_POST['post_types']) ? sanitize_text_field(wp_unslash($_POST['post_types'])) : '';
+    if (!ddwpc_is_disable_comments_enabled() || implode(',', ddwpc_get_disabled_post_types()) !== $confirmed) {
+        wp_send_json_error(array(
+            'message' => esc_html__('The settings have changed. Reload the page and try again.', 'delete-disable-comments'),
         ));
         return;
     }

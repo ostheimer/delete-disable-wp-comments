@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.2.1\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
 "POT-Creation-Date: 2026-09-23 20:19+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -291,13 +291,9 @@ msgstr ""
 msgid "Disable Comments"
 msgstr ""
 
-#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:72
-msgid "Toggle comments on or off for your entire website."
-msgstr ""
-
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
 msgid ""
-"Disabling also closes product reviews. Switching back restores saved site "
+"Disabling comments on the entire website also closes product reviews. Switching back restores saved site "
 "defaults when available, but does not reopen posts closed with the separate "
 "maintenance button."
 msgstr ""
@@ -391,4 +387,39 @@ msgstr ""
 
 #. translators: %d is the number of reactions deleted together with editor Notes.
 msgid "Reactions to editor Notes included: %d"
+msgstr ""
+
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr ""
+
+msgid "Where to disable comments"
+msgstr ""
+
+msgid "Entire website"
+msgstr ""
+
+msgid "Only selected content types"
+msgstr ""
+
+msgid "Content types without comments"
+msgstr ""
+
+msgid "Save selection"
+msgstr ""
+
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr ""
+
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr ""
+
+msgid "Choose at least one content type."
+msgstr ""
+
+msgid "Comments have been disabled for the selected content types."
+msgstr ""
+
+msgid "The settings have changed. Reload the page and try again."
 msgstr ""
