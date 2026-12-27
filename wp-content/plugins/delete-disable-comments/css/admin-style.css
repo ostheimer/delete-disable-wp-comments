@@ -276,8 +276,9 @@ input:checked + .slider:before {
     line-height: 1.3;
 }
 
+/* Never smaller than its text, or long translations run into the next line. */
 .ddwpc-admin .ddwpc-card p {
-    flex: 1;
+    flex: 1 0 auto;
     min-height: 44px;
     margin-top: 0;
     color: #646970;
@@ -348,6 +349,29 @@ input:checked + .slider:before {
     line-height: 1.5;
 }
 
+.ddwpc-disable-scope,
+.ddwpc-post-types {
+    display: grid;
+    gap: 9px;
+}
+
+.ddwpc-disable-scope {
+    margin: 12px 0 16px;
+}
+
+.ddwpc-disable-scope legend {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.ddwpc-post-types {
+    margin-left: 24px;
+}
+
+.ddwpc-disable-scope .button {
+    justify-self: start;
+}
+
 .ddwpc-scopes {
     display: grid;
     gap: 9px;
@@ -405,13 +429,6 @@ input:checked + .slider:before {
 
     .ddwpc-filters label:not(:first-of-type) {
         margin-top: 6px;
-    }
-}
-
-/* Never smaller than its text, or long translations run into the next line. */
-@media (max-width: 1380px) {
-    .ddwpc-admin .ddwpc-card p {
-        flex: 1 0 auto;
     }
 }
 

@@ -219,43 +219,75 @@ jQuery(document).ready(function($) {
         }, 2000);
     });
 
-    // Handle Toggle Comments
-    $('#toggle-comments').on('change', function() {
-        var $toggle = $(this);
+    // Where comments are disabled: the whole website or selected content types.
+    function readScope() {
+        return {
+            scope: $('input[name="ddwpc_disable_scope"]:checked').val(),
+            post_types: $('input[name="ddwpc_disabled_post_type"]:checked').map(function() { return this.value; }).get()
+        };
+    }
+
+    // Reports a missing choice instead of sending it.
+    function isScopeComplete(scope) {
+        if (scope.scope !== 'selected' || scope.post_types.length) return true;
+        showMessage(ddwpcAjax.choose_post_type, 'error');
+        return false;
+    }
+
+    function updateScopeFields() {
+        $('#ddwpc-post-types').toggle(readScope().scope === 'selected');
+    }
+    $('#ddwpc-disable-scope').on('change', 'input', function() {
+        updateScopeFields();
+        $('#ddwpc-save-scope').prop('disabled', false);
+    });
+
+    function saveDisabled(disabled, scope, onError) {
         var $statusLabel = $('.toggle-label');
-        var disabled = $toggle.is(':checked');
-        var previousChecked = !disabled;
-
+        var previousText = $statusLabel.text();
+        var $controls = $('#toggle-comments, #ddwpc-disable-scope');
         $statusLabel.text(ddwpcAjax.updating);
-        $toggle.prop('disabled', true);
-
-        $.post(ddwpcAjax.ajaxurl, {
+        $controls.prop('disabled', true);
+        function fail(message) {
+            showMessage(message, 'error');
+            $statusLabel.text(previousText);
+            $controls.prop('disabled', false);
+            onError();
+        }
+        $.post(ddwpcAjax.ajaxurl, $.extend({
             action: 'ddwpc_toggle_comments',
             nonce: ddwpcAjax.nonce,
             disabled: disabled ? 'true' : 'false'
-        })
-        .done(function(response) {
+        }, disabled ? scope : {})).done(function(response) {
             if (response && response.success) {
                 // Reload so the maintenance notice and open-post count render server-side.
                 window.location.reload();
                 return;
             }
-
-            var errorMessage = (response && response.data && response.data.message)
-                ? response.data.message
-                : ddwpcAjax.error_toggling;
-            showMessage(errorMessage, 'error');
-            $toggle.prop('checked', previousChecked);
-            $statusLabel.text(previousChecked ? ddwpcAjax.comments_disabled : ddwpcAjax.comments_enabled);
-        })
-        .fail(function() {
-            showMessage(ddwpcAjax.network_error, 'error');
-            $toggle.prop('checked', previousChecked);
-            $statusLabel.text(previousChecked ? ddwpcAjax.comments_disabled : ddwpcAjax.comments_enabled);
-        })
-        .always(function() {
-            $toggle.prop('disabled', false);
+            fail((response && response.data && response.data.message) || ddwpcAjax.error_toggling);
+        }).fail(function() {
+            fail(ddwpcAjax.network_error);
         });
+    }
+
+    // Handle Toggle Comments
+    $('#toggle-comments').on('change', function() {
+        var $toggle = $(this);
+        var disabled = $toggle.is(':checked');
+        var scope = readScope();
+        function revert() {
+            $toggle.prop('checked', !disabled);
+        }
+        if (disabled && !isScopeComplete(scope)) {
+            revert();
+            return;
+        }
+        saveDisabled(disabled, scope, revert);
+    });
+
+    $('#ddwpc-save-scope').on('click', function() {
+        var scope = readScope();
+        if (isScopeComplete(scope)) saveDisabled(true, scope, function() {});
     });
 
     // Handle the separate permanent change to post comment statuses.
@@ -263,13 +295,15 @@ jQuery(document).ready(function($) {
         var $button = $(this);
         var $notice = $button.closest('.ddwpc-maintenance-notice');
         var $count  = $notice.find('.ddwpc-open-posts-count');
-        showConfirmDialog(ddwpcAjax.confirm_close_posts, function(confirmed) {
+        var labels = $button.attr('data-labels');
+        showConfirmDialog((labels ? labels + ':\n' : '') + ddwpcAjax.confirm_close_posts, function(confirmed) {
             if (!confirmed) return;
             $button.text(ddwpcAjax.closing_now);
             setBusy(true);
             $.post(ddwpcAjax.ajaxurl, {
             action: 'ddwpc_close_all_now',
-            nonce: ddwpcAjax.nonce
+            nonce: ddwpcAjax.nonce,
+            post_types: $button.attr('data-post-types')
             }, function(response) {
             $button.text(ddwpcAjax.close_all_now_button);
             setBusy(false);

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.2.1\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
 "POT-Creation-Date: 2024-03-23 09:07+0100\n"
 "PO-Revision-Date: 2024-03-23 09:24+0100\n"
@@ -41,10 +41,6 @@ msgstr "Spam-Kommentare löschen"
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
 msgid "Disable Comments"
 msgstr "Kommentare deaktivieren"
-
-#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:72
-msgid "Toggle comments on or off for your entire website."
-msgstr "Schaltet Kommentare für Ihre gesamte Website ein oder aus."
 
 #: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
 msgid "Error toggling comments."
@@ -113,11 +109,11 @@ msgstr "Ausgewählte Kommentare löschen"
 
 #: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
 msgid ""
-"Disabling also closes product reviews. Switching back restores saved site "
+"Disabling comments on the entire website also closes product reviews. Switching back restores saved site "
 "defaults when available, but does not reopen posts closed with the separate "
 "maintenance button."
 msgstr ""
-"Beim Deaktivieren werden auch Produktbewertungen geschlossen. Beim erneuten "
+"Beim Deaktivieren für die gesamte Website werden auch Produktbewertungen geschlossen. Beim erneuten "
 "Aktivieren werden gespeicherte Website-Standardwerte wiederhergestellt, "
 "sofern vorhanden. Beiträge, die mit dem separaten Wartungsbutton geschlossen"
 " wurden, bleiben geschlossen."
@@ -421,3 +417,38 @@ msgstr "Nein danke"
 #. translators: %d is the number of reactions deleted together with editor Notes.
 msgid "Reactions to editor Notes included: %d"
 msgstr "Davon Reaktionen auf Editor-Notizen: %d"
+
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Schalten Sie Kommentare für die gesamte Website oder nur für ausgewählte Inhaltstypen ab, zum Beispiel für Seiten."
+
+msgid "Where to disable comments"
+msgstr "Wo Kommentare deaktiviert werden"
+
+msgid "Entire website"
+msgstr "Gesamte Website"
+
+msgid "Only selected content types"
+msgstr "Nur ausgewählte Inhaltstypen"
+
+msgid "Content types without comments"
+msgstr "Inhaltstypen ohne Kommentare"
+
+msgid "Save selection"
+msgstr "Auswahl speichern"
+
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Neue Inhalte aller Typen starten derzeit mit geschlossenen Kommentaren. Das können Sie unter Einstellungen → Diskussion ändern."
+
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Kommentare sind deaktiviert für: %s"
+
+msgid "Choose at least one content type."
+msgstr "Wählen Sie mindestens einen Inhaltstyp aus."
+
+msgid "Comments have been disabled for the selected content types."
+msgstr "Kommentare wurden für die ausgewählten Inhaltstypen deaktiviert."
+
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Die Einstellungen haben sich geändert. Laden Sie die Seite neu und versuchen Sie es noch einmal."
