@@ -34,6 +34,11 @@ Deletion is permanent. The CSV export omits comment metadata and cannot be resto
 
 ## Changelog
 
+### 1.2.1
+
+* CSV-Export funktioniert wieder mit PHP 7.2 und 7.3.
+* Reaktionen auf Editor-Notizen funktionieren auch bei deaktivierten Kommentaren.
+
 ### 1.2.0
 
 * Löschung lässt sich nach Kommentarstatus, Inhaltstyp und Datum eingrenzen; die Zahlen folgen den Filtern.
@@ -120,7 +125,7 @@ This plugin is licensed under the GPL v2 or later.
 
 ## Stable tag
 
-* 1.2.0
+* 1.2.1
 
 ## Übersetzungen (DE/EN)
 
