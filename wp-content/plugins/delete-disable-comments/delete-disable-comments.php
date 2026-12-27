@@ -3,7 +3,7 @@
  * Plugin Name: Delete & Disable Comments – Bulk Delete Spam & All Comments
  * Plugin URI: https://www.ostheimer.at/leistungen/wordpress-plugins/delete-disable-comments
  * Description: Review comment counts, clean up selected types, export CSV, and disable public comments without losing editor Notes.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Andreas Ostheimer
  * Author URI: https://www.ostheimer.at/
  * License: GPL v2 or later
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Removed direct loading of wp-load.php via require_once to comply with review.
 
 // Define plugin constants
-define('DDWPC_VERSION', '1.2.0');
+define('DDWPC_VERSION', '1.2.1');
 define('DDWPC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('DDWPC_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -361,7 +361,9 @@ function ddwpc_block_public_rest_comment($prepared_comment, $request) {
         return $prepared_comment;
     }
     $type = isset($prepared_comment['comment_type']) ? (string) $prepared_comment['comment_type'] : '';
-    if ($type === 'note') {
+    // WordPress 7.2+ stores reactions to editor Notes as their own type and only
+    // accepts them on a Note, from users who may edit the post.
+    if (in_array($type, array('note', 'reaction'), true)) {
         return $prepared_comment;
     }
     return new WP_Error('ddwpc_comments_disabled', __('Comments are closed.', 'delete-disable-comments'), array('status' => 403));

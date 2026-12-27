@@ -3,7 +3,7 @@ Contributors: helpstring
 Tags: delete comments, disable comments, delete all comments, remove comments, delete spam comments
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -147,6 +147,10 @@ CSV files are sent as a protected administrator download. The plugin does not le
 
 == Changelog ==
 
+= 1.2.1 =
+* Fixed: the CSV export failed on PHP 7.2 and 7.3.
+* Fixed: reactions to editor Notes were rejected while comments were disabled.
+
 = 1.2.0 =
 * New: limit a cleanup by comment status, content type and date. Counts follow the filters.
 * The confirmation counts again right before deletion and lists the active filters.
@@ -209,6 +213,9 @@ CSV files are sent as a protected administrator download. The plugin does not le
 * Initial release with spam deletion, delete-all with backup, and site-wide comment disable.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Fixes the CSV export on PHP 7.2 and 7.3, and reactions to editor Notes while comments are disabled.
 
 = 1.2.0 =
 Delete comments by status, content type and date, for example only comments written before 2020.

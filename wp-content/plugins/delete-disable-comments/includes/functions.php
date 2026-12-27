@@ -425,7 +425,7 @@ function ddwpc_backup_comments() {
  * @throws RuntimeException When reading or writing fails.
  */
 function ddwpc_write_comment_backup($output) {
-    if (false === fputcsv($output, ddwpc_get_comment_backup_headers(), ',', '"', '')) {
+    if (false === ddwpc_put_csv_row($output, ddwpc_get_comment_backup_headers())) {
         throw new RuntimeException('Could not write CSV header.');
     }
     $last_id = 0;
@@ -433,7 +433,7 @@ function ddwpc_write_comment_backup($output) {
     do {
         $comments = ddwpc_get_comment_batch($last_id);
         foreach ($comments as $comment) {
-            if (false === fputcsv($output, ddwpc_format_comment_for_backup($comment), ',', '"', '')) {
+            if (false === ddwpc_put_csv_row($output, ddwpc_format_comment_for_backup($comment))) {
                 throw new RuntimeException('Could not write CSV row.');
             }
             $last_id = (int) $comment->comment_ID;
@@ -441,6 +441,23 @@ function ddwpc_write_comment_backup($output) {
         }
     } while (count($comments) === 500);
     return $exported;
+}
+
+/**
+ * Write one CSV row without PHP's non-standard backslash escaping.
+ *
+ * PHP 7.4+ switches it off with an empty escape character. PHP 7.2 and 7.3
+ * reject that, so they get a NUL byte, which is removed from the values.
+ *
+ * @param resource $output Writable stream.
+ * @param array $row CSV cell values.
+ * @return int|false Written bytes, or false on failure.
+ */
+function ddwpc_put_csv_row($output, $row) {
+    if (PHP_VERSION_ID >= 70400) {
+        return fputcsv($output, $row, ',', '"', '');
+    }
+    return fputcsv($output, str_replace("\0", '', $row), ',', '"', "\0");
 }
 
 /**

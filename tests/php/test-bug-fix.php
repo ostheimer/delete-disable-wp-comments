@@ -665,6 +665,10 @@ $note = ['comment_type' => 'note'];
 assert_eq($note, ddwpc_block_public_rest_comment($note, null), 'editor Notes remain writable through REST');
 assert_eq(true, is_wp_error(ddwpc_block_public_rest_comment(['comment_type' => 'comment'], null)),
     'public REST comment creation is blocked');
+$reaction = ['comment_type' => 'reaction'];
+assert_eq($reaction, ddwpc_block_public_rest_comment($reaction, null), 'reactions to editor Notes remain writable through REST');
+assert_eq(true, is_wp_error(ddwpc_block_public_rest_comment(['comment_type' => 'pingback'], null)),
+    'other comment types stay blocked through REST');
 DDWPC_Test_State::$options['ddwpc_disable_comments'] = '0';
 assert_eq(['comment_type' => 'comment'], ddwpc_block_public_rest_comment(['comment_type' => 'comment'], null),
     'REST comments work again after the toggle is off');

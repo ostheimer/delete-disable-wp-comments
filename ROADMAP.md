@@ -1,6 +1,6 @@
 # ROADMAP – Delete & Disable Comments
 
-Stand: 2026-12-25 (v1.2.0 vorbereitet)
+Stand: 2026-12-27 (v1.2.1 vorbereitet)
 
 ## Erledigt
 
@@ -27,13 +27,15 @@ Stand: 2026-12-25 (v1.2.0 vorbereitet)
 | SVN-Zugangsdaten lokal | ✅ | `.local/wordpress-org-svn.credentials` (gitignored, chmod 600) |
 | Löschfilter nach Status, Inhaltstyp und Datum | ✅ | v1.2.0 – PR #23 |
 | Einmaliger Bewertungshinweis je Administrator | ✅ | v1.2.0 – PR #24, User-Meta `ddwpc_review_hint_shown` |
+| Release 1.2.0 auf WordPress.org | ✅ | 26.12.2026, deutsche Texte in GlotPress eingetragen |
+| CSV-Export unter PHP 7.2/7.3, Reaktionen auf Editor-Notizen bei deaktivierten Kommentaren | ✅ | v1.2.1 |
 
 ## In Arbeit / Geplant
 
 | Bereich | Priorität | Beschreibung |
 |--------|-----------|--------------|
 | Plugin Check bei künftigen WordPress-Versionen erneut prüfen | Mittel | Vor dem nächsten WordPress.org-Release lokal oder auf einer Testinstanz ausführen |
-| Release 1.2.0 auf WordPress.org | Hoch | Löschfilter und Bewertungshinweis sind fertig. Offen: Tag `v1.2.0`, SVN-Upload samt Assets, deutsche Texte in GlotPress |
+| Release 1.2.1 auf WordPress.org | Hoch | Offen: Tag `v1.2.1`, SVN-Upload, neue readme-Texte in GlotPress |
 | EU-Locale-Übersetzungen (22 Sprachen) | Hoch | Via Codex-Prompt (Inhalt im Chat/Archiv), dann msgfmt + .mo kompilieren |
 | GlotPress de_DE readme-Übersetzung | Mittel | Plugin-Beschreibung auf wordpress.org via translate.wordpress.org (Task 4 im Codex-Prompt) |
 | PHPUnit / wp-env | Mittel | Smoke-Tests in offizielle WP-Testumgebung portieren |

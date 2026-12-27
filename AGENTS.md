@@ -25,7 +25,7 @@ Projekt nicht gearbeitet. Überschneidungen mit anderen Projekten werden über e
 
 ## Befehle
 
-- `npm test` führt `php tests/php/test-bug-fix.php` aus (eigenständiges PHP-Skript, keine
+- `npm test` führt die Skripte in `tests/php/` aus (eigenständige PHP-Skripte, keine
   WordPress-Installation).
 - `npm run verify:release` prüft, dass Version in `package.json`, Plugin-Header und
   `Stable tag` in `readme.txt` übereinstimmen, baut `dist/delete-disable-comments.zip` zweimal
