@@ -1,6 +1,6 @@
 # ROADMAP – Delete & Disable Comments
 
-Stand: 2026-12-27 (v1.3.0 vorbereitet)
+Stand: 2026-12-28 (v1.3.0 veröffentlicht)
 
 ## Erledigt
 
@@ -24,20 +24,20 @@ Stand: 2026-12-27 (v1.3.0 vorbereitet)
 | WordPress.org `readme.txt` überarbeitet | ✅ | Kurzbeschreibung, FAQ, Changelog 1.0.2/1.0.3, Tools-Menüpfad |
 | WordPress.org Assets (Banner, Icon, Screenshots) | ✅ | `wordpress-org/assets/`, Generator: `scripts/generate-wordpress-org-assets.py` |
 | SVN-/Asset-Doku | ✅ | `wordpress-org/README.md`, Review archiviert unter `documentation/archive/` |
-| SVN-Zugangsdaten lokal | ✅ | `.local/wordpress-org-svn.credentials` (gitignored, chmod 600) |
+| SVN-Zugangsdaten | ✅ | Am Mac in `.local/wordpress-org-svn.credentials` (gitignored, chmod 600), dazu in der Cloud-Umgebung hinterlegt |
 | Löschfilter nach Status, Inhaltstyp und Datum | ✅ | v1.2.0 – PR #23 |
 | Einmaliger Bewertungshinweis je Administrator | ✅ | v1.2.0 – PR #24, User-Meta `ddwpc_review_hint_shown` |
 | Release 1.2.0 auf WordPress.org | ✅ | 26.12.2026, deutsche Texte in GlotPress eingetragen |
 | CSV-Export unter PHP 7.2/7.3, Reaktionen auf Editor-Notizen bei deaktivierten Kommentaren | ✅ | v1.2.1 |
 | Release 1.2.1 auf WordPress.org | ✅ | 27.12.2026, deutsche Texte in GlotPress eingetragen |
 | Kommentare nur für ausgewählte Inhaltstypen abschalten | ✅ | v1.3.0, Option `ddwpc_disabled_post_types` (leer = gesamte Website) |
+| Release 1.3.0 auf WordPress.org | ✅ | 27.12.2026, deutsche Texte in GlotPress eingetragen |
 
 ## In Arbeit / Geplant
 
 | Bereich | Priorität | Beschreibung |
 |--------|-----------|--------------|
 | Plugin Check bei künftigen WordPress-Versionen erneut prüfen | Mittel | Vor dem nächsten WordPress.org-Release lokal oder auf einer Testinstanz ausführen |
-| Release 1.3.0 auf WordPress.org | Hoch | Offen: Tag `v1.3.0`, SVN-Upload samt Screenshots, neue Texte in GlotPress |
 | EU-Locale-Übersetzungen (22 Sprachen) | Hoch | Via Codex-Prompt (Inhalt im Chat/Archiv), dann msgfmt + .mo kompilieren |
 | GlotPress de_DE readme-Übersetzung | Mittel | Plugin-Beschreibung auf wordpress.org via translate.wordpress.org (Task 4 im Codex-Prompt) |
 | PHPUnit / wp-env | Mittel | Smoke-Tests in offizielle WP-Testumgebung portieren |
