@@ -32,13 +32,13 @@ Stand: 2026-12-28 (v1.3.0 veröffentlicht)
 | Release 1.2.1 auf WordPress.org | ✅ | 27.12.2026, deutsche Texte in GlotPress eingetragen |
 | Kommentare nur für ausgewählte Inhaltstypen abschalten | ✅ | v1.3.0, Option `ddwpc_disabled_post_types` (leer = gesamte Website) |
 | Release 1.3.0 auf WordPress.org | ✅ | 27.12.2026, deutsche Texte in GlotPress eingetragen |
+| Oberfläche in 22 weiteren Sprachen vollständig übersetzt, Laden vor WordPress 6.8 | ✅ | v1.3.1, noch nicht veröffentlicht |
 
 ## In Arbeit / Geplant
 
 | Bereich | Priorität | Beschreibung |
 |--------|-----------|--------------|
 | Plugin Check bei künftigen WordPress-Versionen erneut prüfen | Mittel | Vor dem nächsten WordPress.org-Release lokal oder auf einer Testinstanz ausführen |
-| EU-Locale-Übersetzungen (22 Sprachen) | Hoch | Via Codex-Prompt (Inhalt im Chat/Archiv), dann msgfmt + .mo kompilieren |
 | GlotPress de_DE readme-Übersetzung | Mittel | Plugin-Beschreibung auf wordpress.org via translate.wordpress.org (Task 4 im Codex-Prompt) |
 | PHPUnit / wp-env | Mittel | Smoke-Tests in offizielle WP-Testumgebung portieren |
 | Playwright E2E (optional) | Niedrig | Ersetzt Cypress, falls wieder Browser-Tests gewünscht |

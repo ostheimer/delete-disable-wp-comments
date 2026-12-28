@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Irish\n"
 "Language: ga\n"
@@ -15,62 +15,274 @@ msgstr ""
 "Plural-Forms: nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : (n>=3 && n<=6) ? 2 : (n>=7 && n<=10) ? 3 : 4);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Scrios agus díchumasaigh tráchtanna"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Earráid agus tráchtanna á scoránú."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Scrios tráchtanna turscair"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Earráid líonra agus tráchtanna á nuashonrú."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Bain gach trácht atá marcáilte mar thurscar ó do bhunachar sonraí."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Scrios gach trácht"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Bain gach trácht de do shuíomh Gréasáin. Is féidir leat cúltaca a íoslódáil roimh an scriosadh."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Íoslódáil cúltaca"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Díchumasaigh tráchtanna"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Cuir tráchtanna ar siúl nó as ar fud do shuímh Gréasáin."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Tá tráchtanna díchumasaithe faoi láthair"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Tá tráchtanna cumasaithe faoi láthair"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Scrios turscar ó thráchtanna poiblí go buan?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Scrios na tráchtanna roghnaithe (%d) go buan? Ní cúltaca is féidir a athchóiriú é easpórtáil CSV."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Dún tráchtanna agus pingí go buan ar phoist atá ann cheana? Ní féidir an t-athrú seo a chealú leis an lasc."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Á scriosadh..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Á nuashonrú..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Easpórtáil CSV á cruthú..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "trácht scriosta go dtí seo."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Roghnaigh cineál tráchta amháin ar a laghad."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "Níl aon trácht ag teacht leis na cineálacha roghnaithe."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Scriosadh na tráchtanna turscair go rathúil."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Scriosadh gach trácht go rathúil."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Earráid agus tráchtanna turscair á scriosadh."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Earráid agus gach trácht á scriosadh."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Earráid líonra agus tráchtanna turscair á scriosadh."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Earráid líonra agus gach trácht á scriosadh."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Scrios tráchtanna turscair"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Scrios na tráchtanna roghnaithe"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Easpórtáil gach trácht mar CSV"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Dún gach trácht anois"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Á dhúnadh..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Earráid agus tráchtanna á ndúnadh."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Earráid líonra agus tráchtanna á ndúnadh."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Earráid agus stádas á luchtú."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Scrios agus díchumasaigh tráchtanna"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Tá tráchtanna dúnta."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Theip ar an seiceáil slándála."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Ceadanna neamhleora."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Roghnaigh cineál bailí tráchta amháin ar a laghad."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Suíomh glantacháin neamhbhailí."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "Stop an glantachán sular críochnaíodh é. Seans go bhfuil roinnt tráchtanna scriosta cheana féin. Seiceáil na líonta agus bain triail eile as."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "Leanann an glantachán ar aghaidh leis an gcéad bhaisc eile."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "Scriosadh na tráchtanna roghnaithe."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "Theip ar chruthú na heaspórtála CSV."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Formáid ionchuir neamhbhailí."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Luach Boole neamhbhailí."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "Theip ar nuashonrú socruithe tráchtanna."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Díchumasaíodh tráchtanna ar fud an tsuímh. Úsáid „Dún gach trácht anois“ thíos má cheadaíonn poist atá ann cheana tráchtanna fós."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Níl an breiseán ag cur bac ar thráchtanna a thuilleadh. Seiceáil na réamhshocruithe plé agus aon phoist a dúnadh leis an ngníomh cothabhála ar leith."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Níorbh fhéidir tráchtanna na bpost a dhúnadh. Níor deimhníodh gur éirigh leis an ngníomh."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "Dúnadh %d phost."
+msgstr[1] "Dúnadh %d phost."
+msgstr[2] "Dúnadh %d phost."
+msgstr[3] "Dúnadh %d bpost."
+msgstr[4] "Dúnadh %d post."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "Níorbh fhéidir líon na dtráchtanna a léamh."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "Níorbh fhéidir líon na dtráchtanna a léamh. Ní bheidh an glantachán ar fáil go dtí gur féidir an bunachar sonraí a léamh."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Bain turscar de ghnáth-thráchtanna poiblí. Fágtar léirmheasanna táirgí, nótaí eagarthóra agus cineálacha saincheaptha mar atá."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "trácht turscair a mheaitseálann"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Roghnaigh cad ba cheart a bhaint. Tá nótaí eagarthóra, léirmheasanna táirgí agus sonraí breiseán cosanta de réir réamhshocraithe."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Cineálacha tráchta le scriosadh"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Tráchtanna poiblí agus pingbacks"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Léirmheasanna táirgí"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Nótaí eagarthóra"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Cineálacha saincheaptha eile tráchta"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "Tá sonraí pearsanta agus gach cineál tráchta sa chomhad CSV. Ní cúltaca is féidir a athchóiriú é. Déan cúltaca den bhunachar sonraí roimh scriosadh."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Díchumasaigh tráchtanna"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Nuair a dhíchumasaítear tráchtanna ar an suíomh Gréasáin ar fad, dúntar léirmheasanna táirgí freisin. Nuair a chumasaítear arís iad, cuirtear réamhshocruithe sábháilte an tsuímh ar ais má tá siad ar fáil, ach ní athosclaítear poist a dúnadh leis an gcnaipe cothabhála ar leith."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Díchumasaíodh tráchtanna ar an suíomh seo sular taifeadadh na réamhshocruithe plé a bhí ann roimhe. Seiceáil Socruithe → Plé tar éis duit iad a chumasú arís."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "Tá tráchtanna nó pingí oscailte fós ag %d phost i do bhunachar sonraí."
@@ -79,182 +291,113 @@ msgstr[2] "Tá tráchtanna nó pingí oscailte fós ag %d phost i do bhunachar s
 msgstr[3] "Tá tráchtanna nó pingí oscailte fós ag %d bpost i do bhunachar sonraí."
 msgstr[4] "Tá tráchtanna nó pingí oscailte fós ag %d post i do bhunachar sonraí."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Cliceáil an cnaipe thíos chun iad a dhúnadh le nuashonrú SQL sábháilte amháin. Seachnaíonn sé seo save_post hooks agus tá sé comhoiriúnach le WPML, Yoast agus breiseáin eile."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "Athraíonn sé seo stádas tráchtanna agus pingí na bpost atá ann cheana go buan. Ní athosclófar iad nuair a chuirtear an lasc as."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Dún gach trácht anois"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Deimhnigh an t-athrú buan"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Tá"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Níl"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Earráid agus tráchtanna á scoránú."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "An bhfuil cabhair uait le glantachán nó aistriú casta?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Earráid líonra agus tráchtanna á nuashonrú."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Tacaíocht do bhreiseáin WordPress"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "An bhfuil tú cinnte gur mhaith leat gach trácht turscair a scriosadh?"
+msgid "Limit deletion (optional)"
+msgstr "Cuir teorainn leis an scriosadh (roghnach)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "An bhfuil tú cinnte gur mhaith leat GACH trácht a scriosadh? Ní féidir an gníomh seo a chealú!"
+msgid "Status"
+msgstr "Stádas"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Á scriosadh..."
+msgid "Any status"
+msgstr "Stádas ar bith"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Á nuashonrú..."
+msgid "Approved"
+msgstr "Ceadaithe"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Cúltaca á chruthú..."
+msgid "Pending"
+msgstr "Ar feitheamh"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Scriosadh na tráchtanna turscair go rathúil."
+msgid "Spam"
+msgstr "Turscar"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Scriosadh gach trácht go rathúil."
+msgid "Trash"
+msgstr "Bruscar"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Cruthaíodh an cúltaca go rathúil."
+msgid "Content type"
+msgstr "Cineál ábhair"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Earráid agus tráchtanna turscair á scriosadh."
+msgid "Any content type"
+msgstr "Cineál ábhair ar bith"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Earráid agus gach trácht á scriosadh."
+msgid "Written before"
+msgstr "Scríofa roimh"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Earráid agus cúltaca á chruthú."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Taispeánann na huimhreacha thuas cad a mheaitseálann na scagairí seo. Coinnítear tráchtanna a scríobhadh ar an lá roghnaithe."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Earráid líonra agus tráchtanna turscair á scriosadh."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Scagaire neamhbhailí. Seiceáil an stádas, an cineál ábhair agus an dáta."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Earráid líonra agus gach trácht á scriosadh."
+msgid "No comments match the selected types and filters."
+msgstr "Níl aon trácht ag teacht leis na cineálacha agus na scagairí roghnaithe."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Earráid líonra agus cúltaca á chruthú."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Tá an glantachán críochnaithe. Má chabhraigh an breiseán seo leat, cabhraíonn léirmheas gairid ar WordPress.org le húinéirí suíomhanna eile teacht air."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Á dhúnadh..."
+msgid "Write a review"
+msgstr "Scríobh léirmheas"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Earráid agus tráchtanna á ndúnadh."
+msgid "No thanks"
+msgstr "Ná bac, go raibh maith agat"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Earráid líonra agus tráchtanna á ndúnadh."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "Freagairtí ar nótaí eagarthóra san áireamh: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Earráid agus stádas á luchtú."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Cuir tráchtanna as do do shuíomh Gréasáin ar fad nó do chineálacha roghnaithe ábhair amháin, leathanaigh mar shampla."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Tá tráchtanna dúnta."
+msgid "Where to disable comments"
+msgstr "Cá háit ar cheart tráchtanna a dhíchumasú"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Theip ar an seiceáil slándála."
+msgid "Entire website"
+msgstr "An suíomh Gréasáin ar fad"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Ceadanna neamhleora."
+msgid "Only selected content types"
+msgstr "Cineálacha roghnaithe ábhair amháin"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "Scriosadh %d trácht turscair go rathúil."
+msgid "Content types without comments"
+msgstr "Cineálacha ábhair gan tráchtanna"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Níor aimsíodh aon trácht turscair."
+msgid "Save selection"
+msgstr "Sábháil an rogha"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Scriosadh gach trácht go rathúil."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Faoi láthair, tosaíonn ábhar nua de gach cineál le tráchtanna dúnta. Is féidir leat é seo a athrú faoi Socruithe → Plé."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Níor aimsíodh aon trácht."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Tá tráchtanna díchumasaithe do: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Níor aimsíodh aon trácht le cúltacú."
+msgid "Choose at least one content type."
+msgstr "Roghnaigh cineál ábhair amháin ar a laghad."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "Níorbh fhéidir WP_Filesystem a thúsú. Seiceáil ceadanna comhaid nó tabhair sonraí FTP más gá."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Díchumasaíodh tráchtanna do na cineálacha ábhair roghnaithe."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Theip ar chruthú an chomhaid chúltaca."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Cruthaíodh an cúltaca go rathúil."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Formáid ionchuir neamhbhailí."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Luach Boole neamhbhailí."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "Theip ar nuashonrú socruithe tráchtanna."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Díchumasaíodh tráchtanna ar fud an tsuímh. Úsáid „Dún gach trácht anois“ thíos má cheadaíonn poist atá ann cheana tráchtanna fós."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Cumasíodh tráchtanna ar fud an tsuímh."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "Dúnadh %d phost."
-msgstr[1] "Dúnadh %d phost."
-msgstr[2] "Dúnadh %d phost."
-msgstr[3] "Dúnadh %d bpost."
-msgstr[4] "Dúnadh %d post."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Tá na socruithe athraithe. Athlódáil an leathanach agus bain triail eile as."

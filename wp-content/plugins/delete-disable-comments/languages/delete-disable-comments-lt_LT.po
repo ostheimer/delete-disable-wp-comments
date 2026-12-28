@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Lithuanian\n"
 "Language: lt_LT\n"
@@ -15,242 +15,385 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Ištrinti ir išjungti komentarus"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Klaida perjungiant komentarus."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Ištrinti šlamšto komentarus"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Tinklo klaida atnaujinant komentarus."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Pašalinkite iš duomenų bazės visus komentarus, pažymėtus kaip šlamštas."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Ištrinti visus komentarus"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Pašalinkite visus komentarus iš savo svetainės. Prieš trynimą galite atsisiųsti atsarginę kopiją."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Atsisiųsti atsarginę kopiją"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Išjungti komentarus"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Įjunkite arba išjunkite komentarus visoje svetainėje."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Komentarai šiuo metu išjungti"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Komentarai šiuo metu įjungti"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Visam laikui ištrinti šlamštą iš viešų komentarų?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Visam laikui ištrinti pasirinktus komentarus (%d)? CSV eksportas nėra atsarginė kopija, iš kurios galima atkurti duomenis."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Visam laikui uždaryti esamų įrašų komentarus ir pingus? Jungikliu šio pakeitimo atšaukti negalima."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Trinama..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Atnaujinama..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Kuriamas CSV eksportas..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "komentarų jau ištrinta."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Pasirinkite bent vieną komentarų tipą."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "Nė vienas komentaras neatitinka pasirinktų tipų."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Šlamšto komentarai sėkmingai ištrinti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Visi komentarai sėkmingai ištrinti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Klaida trinant šlamšto komentarus."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Klaida trinant visus komentarus."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Tinklo klaida trinant šlamšto komentarus."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Tinklo klaida trinant visus komentarus."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Ištrinti šlamšto komentarus"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Ištrinti pasirinktus komentarus"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Eksportuoti visus komentarus į CSV"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Uždaryti visus komentarus dabar"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Uždaroma..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Klaida uždarant komentarus."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Tinklo klaida uždarant komentarus."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Klaida įkeliant būseną."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Ištrinti ir išjungti komentarus"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Komentarai uždaryti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Saugumo patikra nepavyko."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Nepakanka leidimų."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Pasirinkite bent vieną tinkamą komentarų tipą."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Netinkama valymo pozicija."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "Valymas sustojo nebaigtas. Kai kurie komentarai jau gali būti ištrinti. Patikrinkite skaičius ir bandykite dar kartą."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "Valymas tęsiamas su kita dalimi."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "Pasirinkti komentarai ištrinti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "Nepavyko sukurti CSV eksporto."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Neteisingas įvesties formatas."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Neteisinga loginė reikšmė."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "Nepavyko atnaujinti komentarų nustatymų."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Komentarai išjungti visoje svetainėje. Naudokite žemiau „Uždaryti visus komentarus dabar“, jei esami įrašai vis dar leidžia komentarus."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Įskiepis komentarų nebeblokuoja. Patikrinkite numatytuosius diskusijos nustatymus ir įrašus, uždarytus atskiru priežiūros veiksmu."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Nepavyko uždaryti įrašų komentarų. Sėkmingas atlikimas nepatvirtintas."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "%d įrašas buvo uždarytas."
+msgstr[1] "%d įrašai buvo uždaryti."
+msgstr[2] "%d įrašų buvo uždaryta."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "Nepavyko nuskaityti komentarų skaičiaus."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "Nepavyko nuskaityti komentarų skaičiaus. Valymas negalimas, kol nepavyksta nuskaityti duomenų bazės."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Pašalinkite šlamštą iš įprastų viešų komentarų. Produktų atsiliepimai, redaktoriaus užrašai ir pasirinktiniai tipai lieka nepakeisti."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "atitinkančių šlamšto komentarų"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Pasirinkite, ką pašalinti. Redaktoriaus užrašai, produktų atsiliepimai ir plėtinių duomenys pagal numatytuosius nustatymus apsaugoti."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Trintini komentarų tipai"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Vieši komentarai ir atgaliniai pranešimai (pingback)"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Produktų atsiliepimai"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Redaktoriaus užrašai"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Kiti pasirinktiniai komentarų tipai"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "CSV faile yra asmens duomenų ir visų tipų komentarai. Tai nėra atsarginė kopija, iš kurios galima atkurti duomenis. Prieš trindami sukurkite atsarginę duomenų bazės kopiją."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Išjungti komentarus"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Išjungus komentarus visoje svetainėje, uždaromi ir produktų atsiliepimai. Vėl įjungus, atkuriami išsaugoti numatytieji svetainės nustatymai, jei jie yra, tačiau atskiru priežiūros mygtuku uždaryti įrašai iš naujo neatidaromi."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Komentarai šioje svetainėje buvo išjungti prieš išsaugant ankstesnius diskusijos nustatymus. Vėl įjungę patikrinkite Nustatymai → Diskusija."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "%d įrašas jūsų duomenų bazėje vis dar turi atvirus komentarus arba pingus."
 msgstr[1] "%d įrašai jūsų duomenų bazėje vis dar turi atvirus komentarus arba pingus."
 msgstr[2] "%d įrašų jūsų duomenų bazėje vis dar turi atvirus komentarus arba pingus."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Spustelėkite žemiau esantį mygtuką, kad uždarytumėte juos vienu saugiu SQL atnaujinimu. Tai apeina save_post hooks ir yra suderinama su WPML, Yoast bei kitais įskiepiais."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "Tai visam laikui pakeičia esamų įrašų komentarų ir pingų būseną. Išjungus jungiklį jie iš naujo nebus atidaryti."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Uždaryti visus komentarus dabar"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Patvirtinkite negrįžtamą pakeitimą"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Taip"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Ne"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Klaida perjungiant komentarus."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "Reikia pagalbos dėl sudėtingo valymo ar perkėlimo?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Tinklo klaida atnaujinant komentarus."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Pagalba dėl WordPress įskiepių"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "Ar tikrai norite ištrinti visus šlamšto komentarus?"
+msgid "Limit deletion (optional)"
+msgstr "Apriboti trynimą (nebūtina)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "Ar tikrai norite ištrinti VISUS komentarus? Šio veiksmo anuliuoti negalima!"
+msgid "Status"
+msgstr "Būsena"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Trinama..."
+msgid "Any status"
+msgstr "Bet kokia būsena"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Atnaujinama..."
+msgid "Approved"
+msgstr "Patvirtintas"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Kuriama atsarginė kopija..."
+msgid "Pending"
+msgstr "Laukia patvirtinimo"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Šlamšto komentarai sėkmingai ištrinti."
+msgid "Spam"
+msgstr "Šlamštas"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Visi komentarai sėkmingai ištrinti."
+msgid "Trash"
+msgstr "Šiukšlinė"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Atsarginė kopija sėkmingai sukurta."
+msgid "Content type"
+msgstr "Turinio tipas"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Klaida trinant šlamšto komentarus."
+msgid "Any content type"
+msgstr "Bet koks turinio tipas"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Klaida trinant visus komentarus."
+msgid "Written before"
+msgstr "Parašyta prieš"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Klaida kuriant atsarginę kopiją."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Aukščiau esantys skaičiai rodo, kas atitinka šiuos filtrus. Pasirinktą dieną parašyti komentarai išsaugomi."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Tinklo klaida trinant šlamšto komentarus."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Netinkamas filtras. Patikrinkite būseną, turinio tipą ir datą."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Tinklo klaida trinant visus komentarus."
+msgid "No comments match the selected types and filters."
+msgstr "Nė vienas komentaras neatitinka pasirinktų tipų ir filtrų."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Tinklo klaida kuriant atsarginę kopiją."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Valymas baigtas. Jei šis įskiepis jums padėjo, trumpas atsiliepimas WordPress.org svetainėje padės jį rasti kitiems svetainių savininkams."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Uždaroma..."
+msgid "Write a review"
+msgstr "Parašyti atsiliepimą"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Klaida uždarant komentarus."
+msgid "No thanks"
+msgstr "Ne, ačiū"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Tinklo klaida uždarant komentarus."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "Įskaitant reakcijas į redaktoriaus užrašus: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Klaida įkeliant būseną."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Išjunkite komentarus visoje svetainėje arba tik pasirinktiems turinio tipams, pavyzdžiui, puslapiams."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Komentarai uždaryti."
+msgid "Where to disable comments"
+msgstr "Kur išjungti komentarus"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Saugumo patikra nepavyko."
+msgid "Entire website"
+msgstr "Visa svetainė"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Nepakanka leidimų."
+msgid "Only selected content types"
+msgstr "Tik pasirinkti turinio tipai"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "Sėkmingai ištrinta %d šlamšto komentarų."
+msgid "Content types without comments"
+msgstr "Turinio tipai be komentarų"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Šlamšto komentarų nerasta."
+msgid "Save selection"
+msgstr "Išsaugoti pasirinkimą"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Visi komentarai sėkmingai ištrinti."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Šiuo metu visų tipų naujo turinio komentarai iš pradžių būna uždaryti. Tai galite pakeisti skiltyje Nustatymai → Diskusija."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Komentarų nerasta."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Komentarai išjungti šiems tipams: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Nerasta komentarų atsarginei kopijai."
+msgid "Choose at least one content type."
+msgstr "Pasirinkite bent vieną turinio tipą."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "Nepavyko inicijuoti WP_Filesystem. Patikrinkite failų leidimus arba, jei reikia, pateikite FTP prisijungimo duomenis."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Komentarai išjungti pasirinktiems turinio tipams."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Nepavyko sukurti atsarginės kopijos failo."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Atsarginė kopija sėkmingai sukurta."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Neteisingas įvesties formatas."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Neteisinga loginė reikšmė."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "Nepavyko atnaujinti komentarų nustatymų."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Komentarai išjungti visoje svetainėje. Naudokite žemiau „Uždaryti visus komentarus dabar“, jei esami įrašai vis dar leidžia komentarus."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Komentarai įjungti visoje svetainėje."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "%d įrašas buvo uždarytas."
-msgstr[1] "%d įrašai buvo uždaryti."
-msgstr[2] "%d įrašų buvo uždaryta."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Nustatymai pasikeitė. Įkelkite puslapį iš naujo ir bandykite dar kartą."

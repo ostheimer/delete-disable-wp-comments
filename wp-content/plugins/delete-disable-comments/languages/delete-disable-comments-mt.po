@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Maltese\n"
 "Language: mt\n"
@@ -15,62 +15,273 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==0 || (n%100>1 && n%100<11) ? 1 : (n%100>10 && n%100<20) ? 2 : 3);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Ħassar u ddiżattiva l-kummenti"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Żball waqt il-bidla tal-kummenti."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Ħassar kummenti spam"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Żball tan-netwerk waqt l-aġġornament tal-kummenti."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Neħħi mill-bażi tad-dejta tiegħek il-kummenti kollha mmarkati bħala spam."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Ħassar il-kummenti kollha"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Neħħi l-kummenti kollha mis-sit tiegħek. Tista’ tniżżel kopja ta’ riżerva qabel it-tħassir."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Niżżel kopja ta’ riżerva"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Diżattiva l-kummenti"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Ixgħel jew itfi l-kummenti għas-sit kollu tiegħek."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Il-kummenti bħalissa huma diżattivati"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Il-kummenti bħalissa huma attivati"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Tħassar l-ispam mill-kummenti pubbliċi b’mod permanenti?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Tħassar il-kummenti magħżula (%d) b’mod permanenti? L-esportazzjoni CSV mhijiex kopja ta’ riżerva li tista’ terġa’ tiġi rrestawrata."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Tagħlaq il-kummenti u l-pings fuq posts eżistenti b’mod permanenti? L-iswiċċ ma jistax ireġġa’ lura din il-bidla."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Qed jitħassar..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Qed jiġi aġġornat..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Qed tinħoloq l-esportazzjoni CSV..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "kummenti mħassra s’issa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Agħżel mill-inqas tip wieħed ta’ kummenti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "L-ebda kumment ma jaqbel mat-tipi magħżula."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Il-kummenti spam tħassru b’suċċess."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Il-kummenti kollha tħassru b’suċċess."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Żball waqt it-tħassir tal-kummenti spam."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Żball waqt it-tħassir tal-kummenti kollha."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Żball tan-netwerk waqt it-tħassir tal-kummenti spam."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Żball tan-netwerk waqt it-tħassir tal-kummenti kollha."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Ħassar kummenti spam"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Ħassar il-kummenti magħżula"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Esporta l-kummenti kollha bħala CSV"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Agħlaq il-kummenti kollha issa"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Qed jingħalaq..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Żball waqt l-għeluq tal-kummenti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Żball tan-netwerk waqt l-għeluq tal-kummenti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Żball waqt it-tagħbija tal-istatus."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Ħassar u ddiżattiva l-kummenti"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Il-kummenti huma magħluqa."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Il-kontroll tas-sigurtà falla."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Permessi insuffiċjenti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Agħżel mill-inqas tip validu wieħed ta’ kummenti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Pożizzjoni tat-tindif mhux valida."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "It-tindif waqaf qabel ma tlesta. Xi kummenti jistgħu jkunu diġà tħassru. Iċċekkja n-numri u erġa’ pprova."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "It-tindif ikompli bil-lott li jmiss."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "Il-kummenti magħżula tħassru."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "Il-ħolqien tal-esportazzjoni CSV falla."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Format tal-input mhux validu."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Valur Boolean mhux validu."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "L-aġġornament tas-settings tal-kummenti falla."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Il-kummenti ġew diżattivati fis-sit kollu. Uża „Agħlaq il-kummenti kollha issa“ hawn taħt jekk posts eżistenti għadhom jippermettu kummenti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Il-plugin m’għadux jimblokka l-kummenti. Iċċekkja s-settings awtomatiċi tad-diskussjoni u kwalunkwe post magħluq bl-azzjoni separata ta’ manutenzjoni."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Il-kummenti tal-posts ma setgħux jingħalqu. Ma ġiex ikkonfermat li l-azzjoni rnexxiet."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "%d post ingħalaq."
+msgstr[1] "%d posts ingħalqu."
+msgstr[2] "%d-il post ingħalqu."
+msgstr[3] "%d post ingħalqu."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "In-numru ta’ kummenti ma setax jinqara."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "In-numru ta’ kummenti ma setax jinqara. It-tindif mhux disponibbli sakemm il-bażi tad-dejta tkun tista’ tinqara."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Neħħi l-ispam mill-kummenti pubbliċi ordinarji. Ir-reċensjonijiet tal-prodotti, in-noti tal-editur u t-tipi personalizzati jibqgħu kif inhuma."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "kummenti spam li jaqblu"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Agħżel x’tixtieq tneħħi. In-noti tal-editur, ir-reċensjonijiet tal-prodotti u d-dejta tal-estensjonijiet huma protetti b’mod awtomatiku."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Tipi ta’ kummenti x’jitħassru"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Kummenti pubbliċi u pingbacks"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Reċensjonijiet tal-prodotti"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Noti tal-editur"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Tipi personalizzati oħra ta’ kummenti"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "Il-fajl CSV fih dejta personali u t-tipi kollha ta’ kummenti. Mhuwiex kopja ta’ riżerva li tista’ terġa’ tiġi rrestawrata. Agħmel kopja ta’ riżerva tal-bażi tad-dejta qabel it-tħassir."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Diżattiva l-kummenti"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Id-diżattivazzjoni tal-kummenti fuq is-sit kollu tagħlaq ukoll ir-reċensjonijiet tal-prodotti. Meta terġa’ tixgħelhom, jiġu rrestawrati s-settings awtomatiċi ssejvjati tas-sit, jekk ikunu disponibbli, iżda ma jerġgħux jinfetħu posts magħluqa bil-buttuna separata ta’ manutenzjoni."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Il-kummenti fuq dan is-sit ġew diżattivati qabel ma ġew irreġistrati s-settings preċedenti tad-diskussjoni. Iċċekkja Settings → Diskussjoni wara li terġa’ tixgħelhom."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "%d post fil-bażi tad-dejta tiegħek għad għandu kummenti jew pings miftuħa."
@@ -78,181 +289,113 @@ msgstr[1] "%d posts fil-bażi tad-dejta tiegħek għad għandhom kummenti jew pi
 msgstr[2] "%d-il post fil-bażi tad-dejta tiegħek għad għandhom kummenti jew pings miftuħa."
 msgstr[3] "%d post fil-bażi tad-dejta tiegħek għad għandhom kummenti jew pings miftuħa."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Ikklikkja l-buttuna hawn taħt biex tagħlaqhom b’aġġornament SQL sikur wieħed. Dan jevita save_post hooks u huwa kompatibbli ma’ WPML, Yoast u plugins oħra."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "Dan ibiddel b’mod permanenti l-istat tal-kummenti u tal-pings ta’ posts eżistenti. Jekk titfi l-iswiċċ, dawn ma jerġgħux jinfetħu."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Agħlaq il-kummenti kollha issa"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Ikkonferma l-bidla permanenti"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Iva"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Le"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Żball waqt il-bidla tal-kummenti."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "Għandek bżonn għajnuna b’tindif jew migrazzjoni kumplessa?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Żball tan-netwerk waqt l-aġġornament tal-kummenti."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Appoġġ għal plugins ta’ WordPress"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "Tassew trid tħassar il-kummenti spam kollha?"
+msgid "Limit deletion (optional)"
+msgstr "Illimita t-tħassir (mhux obbligatorju)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "Tassew trid tħassar il-kummenti KOLLHA? Din l-azzjoni ma tistax titreġġa’ lura!"
+msgid "Status"
+msgstr "Stat"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Qed jitħassar..."
+msgid "Any status"
+msgstr "Kwalunkwe stat"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Qed jiġi aġġornat..."
+msgid "Approved"
+msgstr "Approvat"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Qed tinħoloq kopja ta’ riżerva..."
+msgid "Pending"
+msgstr "Pendenti"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Il-kummenti spam tħassru b’suċċess."
+msgid "Spam"
+msgstr "Spam"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Il-kummenti kollha tħassru b’suċċess."
+msgid "Trash"
+msgstr "Skart"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Il-kopja ta’ riżerva nħolqot b’suċċess."
+msgid "Content type"
+msgstr "Tip ta’ kontenut"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Żball waqt it-tħassir tal-kummenti spam."
+msgid "Any content type"
+msgstr "Kwalunkwe tip ta’ kontenut"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Żball waqt it-tħassir tal-kummenti kollha."
+msgid "Written before"
+msgstr "Miktub qabel"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Żball waqt il-ħolqien tal-kopja ta’ riżerva."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "In-numri ta’ hawn fuq juru x’jaqbel ma’ dawn il-filtri. Il-kummenti miktuba fil-jum magħżul jinżammu."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Żball tan-netwerk waqt it-tħassir tal-kummenti spam."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Filtru mhux validu. Iċċekkja l-istat, it-tip ta’ kontenut u d-data."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Żball tan-netwerk waqt it-tħassir tal-kummenti kollha."
+msgid "No comments match the selected types and filters."
+msgstr "L-ebda kumment ma jaqbel mat-tipi u l-filtri magħżula."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Żball tan-netwerk waqt il-ħolqien tal-kopja ta’ riżerva."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "It-tindif tlesta. Jekk dan il-plugin għenek, reċensjoni qasira fuq WordPress.org tgħin lil sidien oħra ta’ siti jsibuh."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Qed jingħalaq..."
+msgid "Write a review"
+msgstr "Ikteb reċensjoni"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Żball waqt l-għeluq tal-kummenti."
+msgid "No thanks"
+msgstr "Le, grazzi"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Żball tan-netwerk waqt l-għeluq tal-kummenti."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "Reazzjonijiet għan-noti tal-editur inklużi: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Żball waqt it-tagħbija tal-istatus."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Itfi l-kummenti għas-sit kollu tiegħek jew għal tipi magħżula ta’ kontenut biss, bħall-paġni."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Il-kummenti huma magħluqa."
+msgid "Where to disable comments"
+msgstr "Fejn għandhom jiġu diżattivati l-kummenti"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Il-kontroll tas-sigurtà falla."
+msgid "Entire website"
+msgstr "Is-sit kollu"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Permessi insuffiċjenti."
+msgid "Only selected content types"
+msgstr "Tipi magħżula ta’ kontenut biss"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "Tħassru b’suċċess %d kummenti spam."
+msgid "Content types without comments"
+msgstr "Tipi ta’ kontenut mingħajr kummenti"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Ma nstabu l-ebda kummenti spam."
+msgid "Save selection"
+msgstr "Issejvja l-għażla"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Il-kummenti kollha tħassru b’suċċess."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Bħalissa, il-kontenut il-ġdid ta’ kull tip jibda b’kummenti magħluqa. Tista’ tibdel dan f’Settings → Diskussjoni."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Ma nstabu l-ebda kummenti."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Il-kummenti huma diżattivati għal: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Ma nstabu l-ebda kummenti għal kopja ta’ riżerva."
+msgid "Choose at least one content type."
+msgstr "Agħżel mill-inqas tip wieħed ta’ kontenut."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "Ma setax jinbeda WP_Filesystem. Iċċekkja l-permessi tal-fajls jew ipprovdi kredenzjali FTP jekk meħtieġ."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Il-kummenti ġew diżattivati għat-tipi ta’ kontenut magħżula."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Il-ħolqien tal-fajl tal-kopja ta’ riżerva falla."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Il-kopja ta’ riżerva nħolqot b’suċċess."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Format tal-input mhux validu."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Valur Boolean mhux validu."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "L-aġġornament tas-settings tal-kummenti falla."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Il-kummenti ġew diżattivati fis-sit kollu. Uża „Agħlaq il-kummenti kollha issa“ hawn taħt jekk posts eżistenti għadhom jippermettu kummenti."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Il-kummenti ġew attivati fis-sit kollu."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "%d post ingħalaq."
-msgstr[1] "%d posts ingħalqu."
-msgstr[2] "%d-il post ingħalqu."
-msgstr[3] "%d post ingħalqu."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Is-settings inbidlu. Erġa’ għabbi l-paġna u pprova mill-ġdid."

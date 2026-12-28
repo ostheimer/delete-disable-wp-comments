@@ -3,7 +3,7 @@ Contributors: helpstring
 Tags: delete comments, disable comments, delete all comments, remove comments, delete spam comments
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -154,6 +154,10 @@ CSV files are sent as a protected administrator download. The plugin does not le
 5. Disable comments site-wide or only for selected content types, with a one-click option to close comments on existing posts
 
 == Changelog ==
+
+= 1.3.1 =
+* The plugin screen is now fully translated in 22 more European languages, for example French, Spanish, Italian, Dutch and Polish. The texts are machine translated, so corrections from native speakers are welcome.
+* Fixed: the bundled translations were not loaded on WordPress versions before 6.8.
 
 = 1.3.0 =
 * New: disable comments only for selected content types, for example pages, media or products, and keep them everywhere else.

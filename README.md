@@ -34,6 +34,11 @@ Deletion is permanent. The CSV export omits comment metadata and cannot be resto
 
 ## Changelog
 
+### 1.3.1
+
+* Die Oberfläche ist in 22 weiteren europäischen Sprachen vollständig übersetzt. Die Texte sind maschinell erstellt und nicht von Muttersprachlern geprüft.
+* Mitgelieferte Übersetzungen werden jetzt auch in WordPress-Versionen vor 6.8 geladen.
+
 ### 1.3.0
 
 * Kommentare lassen sich nur für ausgewählte Inhaltstypen abschalten, zum Beispiel für Seiten; überall sonst bleiben sie an.
@@ -131,11 +136,11 @@ This plugin is licensed under the GPL v2 or later.
 
 ## Stable tag
 
-* 1.3.0
+* 1.3.1
 
 ## Übersetzungen (DE/EN)
 
-- **Plugin-UI:** Englische Quellstrings im Code (WordPress-Standard); mitgeliefert werden kompilierte `.mo`-Dateien für `de_AT` und `de_DE`. WordPress wählt die Sprache automatisch anhand der Site-Locale.
+- **Plugin-UI:** Englische Quellstrings im Code (WordPress-Standard); mitgeliefert werden kompilierte `.mo`-Dateien für Deutsch und 22 weitere europäische Sprachen. WordPress wählt die Sprache automatisch anhand der Site-Locale.
 - **WordPress.org-Listing:** Die primäre `readme.txt` im Plugin-Verzeichnis muss Englisch sein. Deutsche Plugin-Seitenbeschreibung ist über [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/delete-disable-comments) (GlotPress) möglich — siehe [wordpress-org/README.md](wordpress-org/README.md).
 
 ## 🌟 Features

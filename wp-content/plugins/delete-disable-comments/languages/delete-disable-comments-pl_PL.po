@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Polish\n"
 "Language: pl_PL\n"
@@ -15,242 +15,385 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Usuń i wyłącz komentarze"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Błąd podczas przełączania komentarzy."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Usuń komentarze spam"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Błąd sieci podczas aktualizowania komentarzy."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Usuń z bazy danych wszystkie komentarze oznaczone jako spam."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Usuń wszystkie komentarze"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Usuń wszystkie komentarze z witryny. Przed usunięciem możesz pobrać kopię zapasową."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Pobierz kopię zapasową"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Wyłącz komentarze"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Włącz lub wyłącz komentarze w całej witrynie."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Komentarze są obecnie wyłączone"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Komentarze są obecnie włączone"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Trwale usunąć spam z publicznych komentarzy?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Trwale usunąć wybrane komentarze (%d)? Eksport do CSV nie jest kopią zapasową, z której można przywrócić dane."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Trwale zamknąć komentarze i pingi w istniejących wpisach? Przełącznik nie może cofnąć tej zmiany."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Usuwanie..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Aktualizowanie..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Tworzenie eksportu CSV..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "komentarzy usunięto do tej pory."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Wybierz co najmniej jeden typ komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "Żadne komentarze nie pasują do wybranych typów."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Komentarze spam zostały pomyślnie usunięte."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Wszystkie komentarze zostały pomyślnie usunięte."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Błąd podczas usuwania komentarzy spam."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Błąd podczas usuwania wszystkich komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Błąd sieci podczas usuwania komentarzy spam."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Błąd sieci podczas usuwania wszystkich komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Usuń komentarze spam"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Usuń wybrane komentarze"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Eksportuj wszystkie komentarze do CSV"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Zamknij teraz wszystkie komentarze"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Zamykanie..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Błąd podczas zamykania komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Błąd sieci podczas zamykania komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Błąd podczas wczytywania statusu."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Usuń i wyłącz komentarze"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Komentarze są zamknięte."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Kontrola bezpieczeństwa nie powiodła się."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Niewystarczające uprawnienia."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Wybierz co najmniej jeden prawidłowy typ komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Nieprawidłowa pozycja czyszczenia."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "Czyszczenie zatrzymało się przed zakończeniem. Niektóre komentarze mogły już zostać usunięte. Sprawdź liczby i spróbuj ponownie."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "Czyszczenie jest kontynuowane w następnej partii."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "Wybrane komentarze zostały usunięte."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "Nie udało się utworzyć eksportu CSV."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Nieprawidłowy format danych wejściowych."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Nieprawidłowa wartość logiczna."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "Nie udało się zaktualizować ustawień komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Komentarze zostały wyłączone w całej witrynie. Użyj poniżej „Zamknij teraz wszystkie komentarze”, jeśli istniejące wpisy nadal pozwalają na komentowanie."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Wtyczka nie blokuje już komentarzy. Sprawdź domyślne ustawienia dyskusji oraz wpisy zamknięte osobną czynnością konserwacyjną."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Nie udało się zamknąć komentarzy we wpisach. Powodzenie operacji nie zostało potwierdzone."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "%d wpis został zamknięty."
+msgstr[1] "%d wpisy zostały zamknięte."
+msgstr[2] "%d wpisów zostało zamkniętych."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "Nie udało się odczytać liczby komentarzy."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "Nie udało się odczytać liczby komentarzy. Czyszczenie jest niedostępne, dopóki nie można odczytać bazy danych."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Usuń spam ze zwykłych publicznych komentarzy. Opinie o produktach, notatki w edytorze i własne typy pozostają nienaruszone."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "pasujących komentarzy spam"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Wybierz, co chcesz usunąć. Notatki w edytorze, opinie o produktach i dane rozszerzeń są domyślnie chronione."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Typy komentarzy do usunięcia"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Publiczne komentarze i pingbacki"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Opinie o produktach"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Notatki w edytorze"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Inne własne typy komentarzy"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "Plik CSV zawiera dane osobowe i wszystkie typy komentarzy. Nie jest to kopia zapasowa, z której można przywrócić dane. Przed usunięciem wykonaj kopię zapasową bazy danych."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Wyłącz komentarze"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Wyłączenie komentarzy w całej witrynie zamyka także opinie o produktach. Ponowne włączenie przywraca zapisane ustawienia domyślne witryny, jeśli są dostępne, ale nie otwiera wpisów zamkniętych osobnym przyciskiem konserwacji."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Komentarze w tej witrynie wyłączono, zanim zapisano poprzednie ustawienia dyskusji. Po ponownym włączeniu sprawdź Ustawienia → Dyskusja."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "%d wpis w bazie danych nadal ma otwarte komentarze lub pingi."
 msgstr[1] "%d wpisy w bazie danych nadal mają otwarte komentarze lub pingi."
 msgstr[2] "%d wpisów w bazie danych nadal ma otwarte komentarze lub pingi."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Kliknij przycisk poniżej, aby zamknąć je jedną bezpieczną aktualizacją SQL. Pomija to hooki save_post i jest zgodne z WPML, Yoast oraz innymi wtyczkami."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "To trwale zmienia status komentarzy i pingów w istniejących wpisach. Wyłączenie przełącznika nie otworzy ich ponownie."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Zamknij teraz wszystkie komentarze"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Potwierdź trwałą zmianę"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Tak"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Nie"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Błąd podczas przełączania komentarzy."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "Potrzebujesz pomocy przy złożonym czyszczeniu lub migracji?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Błąd sieci podczas aktualizowania komentarzy."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Pomoc dotycząca wtyczek WordPress"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "Czy na pewno chcesz usunąć wszystkie komentarze spam?"
+msgid "Limit deletion (optional)"
+msgstr "Ogranicz usuwanie (opcjonalnie)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "Czy na pewno chcesz usunąć WSZYSTKIE komentarze? Tej operacji nie można cofnąć!"
+msgid "Status"
+msgstr "Status"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Usuwanie..."
+msgid "Any status"
+msgstr "Dowolny status"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Aktualizowanie..."
+msgid "Approved"
+msgstr "Zatwierdzono"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Tworzenie kopii zapasowej..."
+msgid "Pending"
+msgstr "Oczekuje"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Komentarze spam zostały pomyślnie usunięte."
+msgid "Spam"
+msgstr "Spam"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Wszystkie komentarze zostały pomyślnie usunięte."
+msgid "Trash"
+msgstr "Kosz"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Kopia zapasowa została pomyślnie utworzona."
+msgid "Content type"
+msgstr "Typ treści"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Błąd podczas usuwania komentarzy spam."
+msgid "Any content type"
+msgstr "Dowolny typ treści"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Błąd podczas usuwania wszystkich komentarzy."
+msgid "Written before"
+msgstr "Napisane przed"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Błąd podczas tworzenia kopii zapasowej."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Powyższe liczby pokazują, co pasuje do tych filtrów. Komentarze napisane w wybranym dniu zostaną zachowane."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Błąd sieci podczas usuwania komentarzy spam."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Nieprawidłowy filtr. Sprawdź status, typ treści i datę."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Błąd sieci podczas usuwania wszystkich komentarzy."
+msgid "No comments match the selected types and filters."
+msgstr "Żadne komentarze nie pasują do wybranych typów i filtrów."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Błąd sieci podczas tworzenia kopii zapasowej."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Czyszczenie zakończone. Jeśli ta wtyczka okazała się pomocna, krótka recenzja na WordPress.org pomoże innym właścicielom witryn ją znaleźć."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Zamykanie..."
+msgid "Write a review"
+msgstr "Napisz recenzję"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Błąd podczas zamykania komentarzy."
+msgid "No thanks"
+msgstr "Nie, dziękuję"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Błąd sieci podczas zamykania komentarzy."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "W tym reakcje na notatki w edytorze: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Błąd podczas wczytywania statusu."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Wyłącz komentarze w całej witrynie lub tylko dla wybranych typów treści, na przykład stron."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Komentarze są zamknięte."
+msgid "Where to disable comments"
+msgstr "Gdzie wyłączyć komentarze"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Kontrola bezpieczeństwa nie powiodła się."
+msgid "Entire website"
+msgstr "Cała witryna"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Niewystarczające uprawnienia."
+msgid "Only selected content types"
+msgstr "Tylko wybrane typy treści"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "Pomyślnie usunięto %d komentarzy spam."
+msgid "Content types without comments"
+msgstr "Typy treści bez komentarzy"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Nie znaleziono komentarzy spam."
+msgid "Save selection"
+msgstr "Zapisz wybór"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Pomyślnie usunięto wszystkie komentarze."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Obecnie nowe treści wszystkich typów mają początkowo zamknięte komentarze. Możesz to zmienić w Ustawienia → Dyskusja."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Nie znaleziono komentarzy."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Komentarze są wyłączone dla: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Nie znaleziono komentarzy do kopii zapasowej."
+msgid "Choose at least one content type."
+msgstr "Wybierz co najmniej jeden typ treści."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "Nie można zainicjować WP_Filesystem. Sprawdź uprawnienia plików lub podaj dane FTP, jeśli są wymagane."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Komentarze zostały wyłączone dla wybranych typów treści."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Nie udało się utworzyć pliku kopii zapasowej."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Kopia zapasowa została pomyślnie utworzona."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Nieprawidłowy format danych wejściowych."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Nieprawidłowa wartość logiczna."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "Nie udało się zaktualizować ustawień komentarzy."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Komentarze zostały wyłączone w całej witrynie. Użyj poniżej „Zamknij teraz wszystkie komentarze”, jeśli istniejące wpisy nadal pozwalają na komentowanie."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Komentarze zostały włączone w całej witrynie."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "%d wpis został zamknięty."
-msgstr[1] "%d wpisy zostały zamknięte."
-msgstr[2] "%d wpisów zostało zamkniętych."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Ustawienia uległy zmianie. Odśwież stronę i spróbuj ponownie."

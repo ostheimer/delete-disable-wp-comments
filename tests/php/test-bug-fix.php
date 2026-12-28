@@ -87,6 +87,8 @@ function post_type_supports($post_type, $feature) { return true; }
 function remove_post_type_support($post_type, $feature) { /* no-op */ }
 function unregister_widget($w) { /* no-op */ }
 function plugin_dir_path($f) { return dirname($f) . '/'; }
+function plugin_basename($f) { return basename(dirname($f)) . '/' . basename($f); }
+function load_plugin_textdomain($domain, $deprecated = false, $path = false) { return true; }
 function plugin_dir_url($f)  { return 'http://example.test/wp-content/plugins/delete-disable-comments/'; }
 function wp_die($msg = '', $title = '', $args = []) { throw new RuntimeException("wp_die: $msg"); }
 function is_comment_feed() { return false; }
