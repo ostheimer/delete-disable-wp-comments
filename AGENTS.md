@@ -18,9 +18,10 @@ die Fragen, immer nur eine auf einmal. Der frühere PM-Chat am Mac ist abgelöst
 - Vor jeder sichtbaren Änderung bekommt der Inhaber ein Bild vom Ist-Zustand und vom Entwurf und sagt Ja.
 - Ohne das Ja des Inhabers zu genau dieser Version weder Tag `v*` noch SVN-Upload. Liegt es vor, wird nicht noch
   einmal gefragt. Einen vorhandenen Tag nie neu setzen.
-- Aus der Cloud nicht möglich, dafür startet der Koordinator einen Chat am Mac: den Tag `v*` setzen und nach
-  wordpress.org veröffentlichen. Die Datei mit den SVN-Zugangsdaten dabei nie anzeigen. Ist der Mac nicht
-  erreichbar, wartet die Veröffentlichung, und der Koordinator sagt es dem Inhaber.
+- Den Tag `v*` setzt ein Chat am Mac, den der Koordinator startet, weil das aus der Cloud nicht geht. Der
+  SVN-Upload nach wordpress.org geht am Mac und voraussichtlich auch aus der Cloud: Die Anmeldung ist dort seit
+  28.12.2026 geprüft, ein echter Upload noch nicht. Die Datei mit den SVN-Zugangsdaten nie anzeigen. Ist der Mac
+  für den Tag nicht erreichbar, wartet die Veröffentlichung, und der Koordinator sagt es dem Inhaber.
 - Ist eine Version mit wesentlicher Neuerung live geprüft, bekommt ihr GitHub-Release zusätzlich zum
   vorhandenen Text den Abschnitt „Projekt-Update“ nach dem Muster von v1.2.0. Kein neuer Tag, und nie für
   Sicherheitslücken oder interne Änderungen.
@@ -57,8 +58,8 @@ die Fragen, immer nur eine auf einmal. Der frühere PM-Chat am Mac ist abgelöst
   `main` veröffentlicht nichts.
 - Nach wordpress.org gelangt nichts automatisch. Dort wird von Hand per SVN veröffentlicht
   (Ablauf: `wordpress-org/README.md`: `trunk/` synchronisieren und committen, dann `tags/<version>`;
-  `Stable tag` in `trunk/readme.txt` muss zum Tag passen). Die SVN-Zugangsdaten liegen nur lokal in
-  `.local/wordpress-org-svn.credentials` (gitignored).
+  `Stable tag` in `trunk/readme.txt` muss zum Tag passen). Die SVN-Zugangsdaten liegen am Mac in
+  `.local/wordpress-org-svn.credentials` (gitignored) und als Netzwerk-Geheimnis in der Cloud-Umgebung, nie im Repo.
 
 ## Fallen
 

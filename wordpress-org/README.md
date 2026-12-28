@@ -28,9 +28,19 @@ python3 -m venv .venv-assets
 ```
 
 
-## Lokale SVN-Zugangsdaten
+## SVN-Zugangsdaten
 
-Für Releases können SVN-Benutzername und -Passwort **nur lokal** in `.local/wordpress-org-svn.credentials` abgelegt werden (Datei ist via `.gitignore` ausgeschlossen, Berechtigung `600`). Passwörter gehören nicht ins Git-Repository.
+Am Mac liegen SVN-Benutzername und -Passwort in `.local/wordpress-org-svn.credentials` (Datei ist via `.gitignore` ausgeschlossen, Berechtigung `600`). In der Cloud-Umgebung sind sie als Netzwerk-Geheimnis für `plugins.svn.wordpress.org` hinterlegt, die Umgebung ergänzt sie selbst. Passwörter gehören nicht ins Git-Repository und werden nie angezeigt. Wer das SVN-Passwort neu erzeugt, muss es an beiden Stellen ersetzen.
+
+**Anmeldung prüfen, ohne etwas zu veröffentlichen:** Einen Ordner anlegen, den es schon gibt. Lesen allein prüft das Passwort nicht.
+
+```bash
+svn mkdir https://plugins.svn.wordpress.org/delete-disable-comments/trunk -m "auth check" --non-interactive --no-auth-cache
+# „Path already exists“: Anmeldung gültig. „Authentication failed“: Zugangsdaten fehlen oder sind falsch.
+```
+
+- Am Mac zusätzlich `--username helpstring --password-from-stdin` und Zeile 2 der Datei per Pipe übergeben.
+- In der Cloud `subversion` installieren und SVN mit `--config-option servers:global:http-proxy-host=…`, `http-proxy-port=…` und `ssl-authority-files=…` auf den Proxy der Umgebung einstellen (SVN liest `HTTPS_PROXY` nicht).
 
 ## SVN-Upload (Plugin-Autor)
 
