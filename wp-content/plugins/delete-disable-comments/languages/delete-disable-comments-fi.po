@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Finnish\n"
 "Language: fi\n"
@@ -15,240 +15,383 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Poista ja poista kommentit käytöstä"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Virhe kommenttien tilan vaihtamisessa."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Poista roskakommentit"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Verkkovirhe kommentteja päivitettäessä."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Poista tietokannasta kaikki roskaksi merkityt kommentit."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Poista kaikki kommentit"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Poista kaikki kommentit sivustoltasi. Voit ladata varmuuskopion ennen poistamista."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Lataa varmuuskopio"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Poista kommentit käytöstä"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Ota kommentit käyttöön tai poista ne käytöstä koko sivustolla."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Kommentit ovat tällä hetkellä poissa käytöstä"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Kommentit ovat tällä hetkellä käytössä"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Poistetaanko roskakommentit pysyvästi julkisista kommenteista?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Poistetaanko valitut kommentit (%d) pysyvästi? CSV-vienti ei ole palautettava varmuuskopio."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Suljetaanko olemassa olevien artikkelien kommentit ja pingit pysyvästi? Muutosta ei voi kumota kytkimellä."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Poistetaan..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Päivitetään..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Luodaan CSV-vientiä..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "kommenttia poistettu tähän mennessä."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Valitse vähintään yksi kommenttityyppi."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "Valittuja tyyppejä vastaavia kommentteja ei ole."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Roskakommentit on poistettu onnistuneesti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Kaikki kommentit on poistettu onnistuneesti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Virhe roskakommenttien poistamisessa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Virhe kaikkien kommenttien poistamisessa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Verkkovirhe roskakommentteja poistettaessa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Verkkovirhe kaikkia kommentteja poistettaessa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Poista roskakommentit"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Poista valitut kommentit"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Vie kaikki kommentit CSV-tiedostona"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Sulje kaikki kommentit nyt"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Suljetaan..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Virhe kommenttien sulkemisessa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Verkkovirhe kommentteja suljettaessa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Virhe tilan lataamisessa."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Kommenttien poistaminen ja käytöstä poisto"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Kommentit on suljettu."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Turvatarkistus epäonnistui."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Käyttöoikeudet eivät riitä."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Valitse vähintään yksi kelvollinen kommenttityyppi."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Virheellinen siivouksen sijainti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "Siivous pysähtyi ennen valmistumista. Osa kommenteista on ehkä jo poistettu. Tarkista määrät ja yritä uudelleen."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "Siivous jatkuu seuraavalla erällä."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "Valitut kommentit poistettiin."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "CSV-viennin luominen epäonnistui."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Virheellinen syötemuoto."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Virheellinen totuusarvo."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "Kommenttiasetusten päivittäminen epäonnistui."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Kommentit on poistettu käytöstä koko sivustolla. Käytä alla olevaa „Sulje kaikki kommentit nyt“ -toimintoa, jos olemassa olevat artikkelit sallivat edelleen kommentit."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Lisäosa ei enää estä kommentteja. Tarkista keskustelun oletusasetukset ja artikkelit, jotka on suljettu erillisellä ylläpitotoiminnolla."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Artikkelien kommentteja ei voitu sulkea. Toiminnon onnistumista ei vahvistettu."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "%d artikkeli suljettiin."
+msgstr[1] "%d artikkelia suljettiin."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "Kommenttien määriä ei voitu lukea."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "Kommenttien määriä ei voitu lukea. Siivous ei ole käytettävissä ennen kuin tietokantaa voidaan lukea."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Poista roskakommentit tavallisista julkisista kommenteista. Tuotearvostelut, editorin muistiinpanot ja mukautetut tyypit säilyvät ennallaan."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "vastaavaa roskakommenttia"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Valitse, mitä poistetaan. Editorin muistiinpanot, tuotearvostelut ja laajennusten tiedot on oletuksena suojattu."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Poistettavat kommenttityypit"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Julkiset kommentit ja pingbackit"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Tuotearvostelut"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Editorin muistiinpanot"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Muut mukautetut kommenttityypit"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "CSV-tiedosto sisältää henkilötietoja ja kaikki kommenttityypit. Se ei ole palautettava varmuuskopio. Varmuuskopioi tietokanta ennen poistamista."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Poista kommentit käytöstä"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Kommenttien poistaminen käytöstä koko sivustolla sulkee myös tuotearvostelut. Kun kommentit otetaan taas käyttöön, sivuston tallennetut oletusasetukset palautetaan, jos ne ovat saatavilla. Erillisellä ylläpitopainikkeella suljettuja artikkeleita ei kuitenkaan avata uudelleen."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Tämän sivuston kommentit poistettiin käytöstä ennen kuin aiemmat keskustelun oletusasetukset tallennettiin. Tarkista Asetukset → Keskustelu, kun olet ottanut kommentit taas käyttöön."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "%d tietokannassasi oleva artikkeli sallii edelleen kommentit tai pingit."
 msgstr[1] "%d tietokannassasi olevaa artikkelia sallii edelleen kommentit tai pingit."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Napsauta alla olevaa painiketta sulkeaksesi ne yhdellä turvallisella SQL-päivityksellä. Tämä ohittaa save_post hooks -toiminnot ja on yhteensopiva WPML:n, Yoastin ja muiden lisäosien kanssa."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "Tämä muuttaa pysyvästi olemassa olevien artikkelien kommenttien ja pingien tilaa. Kytkimen poistaminen käytöstä ei avaa niitä uudelleen."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Sulje kaikki kommentit nyt"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Vahvista pysyvä muutos"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Kyllä"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Ei"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Virhe kommenttien tilan vaihtamisessa."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "Tarvitsetko apua monimutkaiseen siivoukseen tai siirtoon?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Verkkovirhe kommentteja päivitettäessä."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Tukea WordPress-lisäosiin"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "Haluatko varmasti poistaa kaikki roskakommentit?"
+msgid "Limit deletion (optional)"
+msgstr "Rajaa poistoa (valinnainen)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "Haluatko varmasti poistaa KAIKKI kommentit? Tätä toimintoa ei voi kumota!"
+msgid "Status"
+msgstr "Tila"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Poistetaan..."
+msgid "Any status"
+msgstr "Mikä tahansa tila"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Päivitetään..."
+msgid "Approved"
+msgstr "Hyväksytty"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Luodaan varmuuskopiota..."
+msgid "Pending"
+msgstr "Tarkastettavana"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Roskakommentit on poistettu onnistuneesti."
+msgid "Spam"
+msgstr "Roskaa"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Kaikki kommentit on poistettu onnistuneesti."
+msgid "Trash"
+msgstr "Roskakorissa"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Varmuuskopio on luotu onnistuneesti."
+msgid "Content type"
+msgstr "Sisältötyyppi"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Virhe roskakommenttien poistamisessa."
+msgid "Any content type"
+msgstr "Mikä tahansa sisältötyyppi"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Virhe kaikkien kommenttien poistamisessa."
+msgid "Written before"
+msgstr "Kirjoitettu ennen"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Virhe varmuuskopion luomisessa."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Yllä olevat luvut näyttävät, mikä vastaa näitä suodattimia. Valittuna päivänä kirjoitetut kommentit säilytetään."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Verkkovirhe roskakommentteja poistettaessa."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Virheellinen suodatin. Tarkista tila, sisältötyyppi ja päivämäärä."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Verkkovirhe kaikkia kommentteja poistettaessa."
+msgid "No comments match the selected types and filters."
+msgstr "Valittuja tyyppejä ja suodattimia vastaavia kommentteja ei ole."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Verkkovirhe varmuuskopiota luotaessa."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Siivous on valmis. Jos tästä lisäosasta oli sinulle apua, lyhyt arvostelu WordPress.orgissa auttaa muita sivustojen omistajia löytämään sen."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Suljetaan..."
+msgid "Write a review"
+msgstr "Kirjoita arvostelu"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Virhe kommenttien sulkemisessa."
+msgid "No thanks"
+msgstr "Ei kiitos"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Verkkovirhe kommentteja suljettaessa."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "Mukana reaktioita editorin muistiinpanoihin: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Virhe tilan lataamisessa."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Poista kommentit käytöstä koko sivustolla tai vain valituissa sisältötyypeissä, esimerkiksi sivuilla."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Kommentit on suljettu."
+msgid "Where to disable comments"
+msgstr "Missä kommentit poistetaan käytöstä"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Turvatarkistus epäonnistui."
+msgid "Entire website"
+msgstr "Koko sivusto"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Käyttöoikeudet eivät riitä."
+msgid "Only selected content types"
+msgstr "Vain valitut sisältötyypit"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "%d roskakommenttia poistettiin onnistuneesti."
+msgid "Content types without comments"
+msgstr "Sisältötyypit ilman kommentteja"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Roskakommentteja ei löytynyt."
+msgid "Save selection"
+msgstr "Tallenna valinta"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Kaikki kommentit poistettiin onnistuneesti."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Kaikentyyppisen uuden sisällön kommentit ovat tällä hetkellä aluksi suljettuina. Voit muuttaa tätä kohdassa Asetukset → Keskustelu."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Kommentteja ei löytynyt."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Kommentit on poistettu käytöstä: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Varmuuskopioitavia kommentteja ei löytynyt."
+msgid "Choose at least one content type."
+msgstr "Valitse vähintään yksi sisältötyyppi."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "WP_Filesystemiä ei voitu alustaa. Tarkista tiedostojen oikeudet tai anna FTP-tunnukset tarvittaessa."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Kommentit on poistettu käytöstä valituissa sisältötyypeissä."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Varmuuskopiotiedoston luominen epäonnistui."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Varmuuskopio luotiin onnistuneesti."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Virheellinen syötemuoto."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Virheellinen totuusarvo."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "Kommenttiasetusten päivittäminen epäonnistui."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Kommentit on poistettu käytöstä koko sivustolla. Käytä alla olevaa „Sulje kaikki kommentit nyt“ -toimintoa, jos olemassa olevat artikkelit sallivat edelleen kommentit."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Kommentit on otettu käyttöön koko sivustolla."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "%d artikkeli suljettiin."
-msgstr[1] "%d artikkelia suljettiin."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Asetukset ovat muuttuneet. Lataa sivu uudelleen ja yritä uudestaan."

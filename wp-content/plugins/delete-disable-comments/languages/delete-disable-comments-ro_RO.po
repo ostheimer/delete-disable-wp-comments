@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
@@ -15,242 +15,385 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Șterge și dezactivează comentariile"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Eroare la comutarea comentariilor."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Șterge comentariile spam"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Eroare de rețea la actualizarea comentariilor."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Elimină din baza de date toate comentariile marcate ca spam."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Șterge toate comentariile"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Elimină toate comentariile de pe site. Poți descărca o copie de siguranță înainte de ștergere."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Descarcă copia de siguranță"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Dezactivează comentariile"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Activează sau dezactivează comentariile pentru întregul site."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Comentariile sunt dezactivate în prezent"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Comentariile sunt activate în prezent"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Ștergi definitiv spamul din comentariile publice?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Ștergi definitiv comentariile selectate (%d)? Exportul CSV nu este o copie de siguranță care poate fi restaurată."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Închizi definitiv comentariile și pingurile la articolele existente? Comutatorul nu poate anula această modificare."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Se șterge..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Se actualizează..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Se creează exportul CSV..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "comentarii șterse până acum."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Alege cel puțin un tip de comentariu."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "Niciun comentariu nu corespunde tipurilor selectate."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Comentariile spam au fost șterse cu succes."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Toate comentariile au fost șterse cu succes."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Eroare la ștergerea comentariilor spam."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Eroare la ștergerea tuturor comentariilor."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Eroare de rețea la ștergerea comentariilor spam."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Eroare de rețea la ștergerea tuturor comentariilor."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Șterge comentariile spam"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Șterge comentariile selectate"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Exportă toate comentariile ca CSV"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Închide toate comentariile acum"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Se închide..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Eroare la închiderea comentariilor."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Eroare de rețea la închiderea comentariilor."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Eroare la încărcarea stării."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Șterge și dezactivează comentariile"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Comentariile sunt închise."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Verificarea de securitate a eșuat."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Permisiuni insuficiente."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Alege cel puțin un tip de comentariu valid."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Poziție de curățare nevalidă."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "Curățarea s-a oprit înainte de final. Este posibil ca unele comentarii să fie deja șterse. Verifică numerele și încearcă din nou."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "Curățarea continuă cu următorul lot."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "Comentariile selectate au fost șterse."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "Crearea exportului CSV a eșuat."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Format de intrare nevalid."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Valoare booleană nevalidă."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "Actualizarea setărilor comentariilor a eșuat."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Comentariile au fost dezactivate pe întregul site. Folosește „Închide toate comentariile acum” de mai jos dacă articolele existente încă permit comentarii."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Modulul nu mai blochează comentariile. Verifică setările implicite pentru discuții și articolele închise prin acțiunea separată de întreținere."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Comentariile la articole nu au putut fi închise. Reușita operațiunii nu a fost confirmată."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "%d articol a fost închis."
+msgstr[1] "%d articole au fost închise."
+msgstr[2] "%d de articole au fost închise."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "Numărul de comentarii nu a putut fi citit."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "Numărul de comentarii nu a putut fi citit. Curățarea nu este disponibilă până când baza de date poate fi citită."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Înlătură spamul din comentariile publice obișnuite. Recenziile produselor, notele din editor și tipurile personalizate rămân neatinse."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "comentarii spam corespunzătoare"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Alege ce vrei să înlături. Notele din editor, recenziile produselor și datele extensiilor sunt protejate implicit."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Tipuri de comentarii de șters"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Comentarii publice și pingback-uri"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Recenzii ale produselor"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Note din editor"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Alte tipuri personalizate de comentarii"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "Fișierul CSV include date personale și toate tipurile de comentarii. Nu este o copie de siguranță care poate fi restaurată. Fă o copie de siguranță a bazei de date înainte de ștergere."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Dezactivează comentariile"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Dezactivarea comentariilor pe întregul site închide și recenziile produselor. Reactivarea restaurează setările implicite salvate ale site-ului, dacă sunt disponibile, dar nu redeschide articolele închise cu butonul separat de întreținere."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Comentariile de pe acest site au fost dezactivate înainte de înregistrarea setărilor anterioare pentru discuții. După reactivare, verifică Setări → Discuții."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "%d articol din baza de date are încă comentarii sau pinguri deschise."
 msgstr[1] "%d articole din baza de date au încă comentarii sau pinguri deschise."
 msgstr[2] "%d de articole din baza de date au încă comentarii sau pinguri deschise."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Dă clic pe butonul de mai jos pentru a le închide printr-o singură actualizare SQL sigură. Aceasta ocolește hook-urile save_post și este compatibilă cu WPML, Yoast și alte module."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "Această acțiune modifică definitiv starea comentariilor și a pingurilor la articolele existente. Oprirea comutatorului nu le va redeschide."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Închide toate comentariile acum"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Confirmă modificarea definitivă"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Da"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Nu"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Eroare la comutarea comentariilor."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "Ai nevoie de ajutor pentru o curățare complexă sau o migrare?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Eroare de rețea la actualizarea comentariilor."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Suport pentru module WordPress"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "Sigur vrei să ștergi toate comentariile spam?"
+msgid "Limit deletion (optional)"
+msgstr "Limitează ștergerea (opțional)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "Sigur vrei să ștergi TOATE comentariile? Această acțiune nu poate fi anulată!"
+msgid "Status"
+msgstr "Stare"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Se șterge..."
+msgid "Any status"
+msgstr "Orice stare"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Se actualizează..."
+msgid "Approved"
+msgstr "Aprobat"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Se creează copia de siguranță..."
+msgid "Pending"
+msgstr "În așteptare"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Comentariile spam au fost șterse cu succes."
+msgid "Spam"
+msgstr "Spam"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Toate comentariile au fost șterse cu succes."
+msgid "Trash"
+msgstr "Gunoi"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Copia de siguranță a fost creată cu succes."
+msgid "Content type"
+msgstr "Tip de conținut"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Eroare la ștergerea comentariilor spam."
+msgid "Any content type"
+msgstr "Orice tip de conținut"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Eroare la ștergerea tuturor comentariilor."
+msgid "Written before"
+msgstr "Scrise înainte de"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Eroare la crearea copiei de siguranță."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Numerele de mai sus arată ce corespunde acestor filtre. Comentariile scrise în ziua aleasă sunt păstrate."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Eroare de rețea la ștergerea comentariilor spam."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Filtru nevalid. Verifică starea, tipul de conținut și data."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Eroare de rețea la ștergerea tuturor comentariilor."
+msgid "No comments match the selected types and filters."
+msgstr "Niciun comentariu nu corespunde tipurilor și filtrelor selectate."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Eroare de rețea la crearea copiei de siguranță."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Curățarea s-a încheiat. Dacă acest modul te-a ajutat, o scurtă recenzie pe WordPress.org îi ajută și pe alți proprietari de site-uri să îl găsească."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Se închide..."
+msgid "Write a review"
+msgstr "Scrie o recenzie"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Eroare la închiderea comentariilor."
+msgid "No thanks"
+msgstr "Nu, mulțumesc"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Eroare de rețea la închiderea comentariilor."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "Reacții la notele din editor incluse: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Eroare la încărcarea stării."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Dezactivează comentariile pentru întregul site sau numai pentru tipurile de conținut selectate, de exemplu pagini."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Comentariile sunt închise."
+msgid "Where to disable comments"
+msgstr "Unde se dezactivează comentariile"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Verificarea de securitate a eșuat."
+msgid "Entire website"
+msgstr "Întregul site"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Permisiuni insuficiente."
+msgid "Only selected content types"
+msgstr "Numai tipurile de conținut selectate"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "Au fost șterse cu succes %d comentarii spam."
+msgid "Content types without comments"
+msgstr "Tipuri de conținut fără comentarii"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Nu s-au găsit comentarii spam."
+msgid "Save selection"
+msgstr "Salvează selecția"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Toate comentariile au fost șterse cu succes."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "În prezent, conținutul nou de toate tipurile începe cu comentariile închise. Poți schimba acest lucru în Setări → Discuții."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Nu s-au găsit comentarii."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Comentariile sunt dezactivate pentru: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Nu s-au găsit comentarii pentru copia de siguranță."
+msgid "Choose at least one content type."
+msgstr "Alege cel puțin un tip de conținut."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "WP_Filesystem nu a putut fi inițializat. Verifică permisiunile fișierelor sau furnizează date FTP dacă este necesar."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Comentariile au fost dezactivate pentru tipurile de conținut selectate."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Crearea fișierului de copie de siguranță a eșuat."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Copia de siguranță a fost creată cu succes."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Format de intrare nevalid."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Valoare booleană nevalidă."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "Actualizarea setărilor comentariilor a eșuat."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Comentariile au fost dezactivate pe întregul site. Folosește „Închide toate comentariile acum” de mai jos dacă articolele existente încă permit comentarii."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Comentariile au fost activate pe întregul site."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "%d articol a fost închis."
-msgstr[1] "%d articole au fost închise."
-msgstr[2] "%d de articole au fost închise."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Setările s-au schimbat. Reîncarcă pagina și încearcă din nou."

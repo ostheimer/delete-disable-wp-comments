@@ -3,7 +3,7 @@
  * Plugin Name: Delete & Disable Comments – Bulk Delete Spam & All Comments
  * Plugin URI: https://www.ostheimer.at/leistungen/wordpress-plugins/delete-disable-comments
  * Description: Review comment counts, clean up selected types, export CSV, and disable public comments without losing editor Notes.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: Andreas Ostheimer
  * Author URI: https://www.ostheimer.at/
  * License: GPL v2 or later
@@ -22,13 +22,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Removed direct loading of wp-load.php via require_once to comply with review.
 
 // Define plugin constants
-define('DDWPC_VERSION', '1.3.0');
+define('DDWPC_VERSION', '1.3.1');
 define('DDWPC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('DDWPC_PLUGIN_URL', plugin_dir_url(__FILE__));
 
 // Include backend functions
 require_once DDWPC_PLUGIN_DIR . 'includes/functions.php';
 require_once DDWPC_PLUGIN_DIR . 'admin/admin-page.php';
+
+/**
+ * Make the bundled translations available on every supported WordPress version.
+ *
+ * WordPress 6.8 and later finds them through the Domain Path header. Older
+ * versions only look for language packs from WordPress.org, so the files in
+ * languages/ would never be used. An installed language pack still wins.
+ *
+ * @since 1.3.1
+ */
+function ddwpc_load_textdomain() {
+    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Needed for bundled files before WordPress 6.8.
+    load_plugin_textdomain('delete-disable-comments', false, dirname(plugin_basename(__FILE__)) . '/languages');
+}
+add_action('init', 'ddwpc_load_textdomain', 0);
 
 // Enqueue admin styles and scripts
 function ddwpc_admin_enqueue_scripts($hook) {

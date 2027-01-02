@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Slovenian\n"
 "Language: sl_SI\n"
@@ -15,62 +15,273 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : (n%100==3 || n%100==4) ? 2 : 3);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Izbriši in onemogoči komentarje"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Napaka pri preklopu komentarjev."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Izbriši neželene komentarje"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Omrežna napaka pri posodabljanju komentarjev."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Odstranite iz zbirke podatkov vse komentarje, označene kot neželene."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Izbriši vse komentarje"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Odstranite vse komentarje s svojega spletnega mesta. Pred brisanjem lahko prenesete varnostno kopijo."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Prenesi varnostno kopijo"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Onemogoči komentarje"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Vklopite ali izklopite komentarje za celotno spletno mesto."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Komentarji so trenutno onemogočeni"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Komentarji so trenutno omogočeni"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Trajno izbrisati neželeno vsebino iz javnih komentarjev?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Trajno izbrisati izbrane komentarje (%d)? Izvoz CSV ni varnostna kopija, ki bi jo bilo mogoče obnoviti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Trajno zapreti komentarje in pinge pri obstoječih prispevkih? Stikalo te spremembe ne more razveljaviti."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Brisanje..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Posodabljanje..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Ustvarjanje izvoza CSV..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "komentarjev doslej izbrisanih."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Izberite vsaj eno vrsto komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "Noben komentar ne ustreza izbranim vrstam."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Neželeni komentarji so bili uspešno izbrisani."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Vsi komentarji so bili uspešno izbrisani."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Napaka pri brisanju neželenih komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Napaka pri brisanju vseh komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Omrežna napaka pri brisanju neželenih komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Omrežna napaka pri brisanju vseh komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Izbriši neželene komentarje"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Izbriši izbrane komentarje"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Izvozi vse komentarje v CSV"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Zapri vse komentarje zdaj"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Zapiranje..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Napaka pri zapiranju komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Omrežna napaka pri zapiranju komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Napaka pri nalaganju stanja."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Izbriši in onemogoči komentarje"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Komentarji so zaprti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Varnostno preverjanje ni uspelo."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Nezadostna dovoljenja."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Izberite vsaj eno veljavno vrsto komentarjev."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Neveljaven položaj čiščenja."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "Čiščenje se je ustavilo pred koncem. Nekateri komentarji so morda že izbrisani. Preverite števila in poskusite znova."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "Čiščenje se nadaljuje z naslednjim sklopom."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "Izbrani komentarji so bili izbrisani."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "Izvoza CSV ni bilo mogoče ustvariti."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Neveljavna oblika vnosa."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Neveljavna logična vrednost."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "Posodobitev nastavitev komentarjev ni uspela."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Komentarji so bili onemogočeni na celotnem spletnem mestu. Uporabite spodaj „Zapri vse komentarje zdaj“, če obstoječi prispevki še vedno dovoljujejo komentarje."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Vtičnik ne blokira več komentarjev. Preverite privzete nastavitve razprave in prispevke, zaprte z ločenim vzdrževalnim dejanjem."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Komentarjev pri prispevkih ni bilo mogoče zapreti. Uspeh ni bil potrjen."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "%d prispevek je bil zaprt."
+msgstr[1] "%d prispevka sta bila zaprta."
+msgstr[2] "%d prispevki so bili zaprti."
+msgstr[3] "%d prispevkov je bilo zaprtih."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "Števila komentarjev ni bilo mogoče prebrati."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "Števila komentarjev ni bilo mogoče prebrati. Čiščenje ni na voljo, dokler zbirke podatkov ni mogoče brati."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Odstranite neželeno vsebino iz običajnih javnih komentarjev. Ocene izdelkov, opombe v urejevalniku in vrste po meri ostanejo nedotaknjene."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "ustreznih neželenih komentarjev"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Izberite, kaj želite odstraniti. Opombe v urejevalniku, ocene izdelkov in podatki razširitev so privzeto zaščiteni."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Vrste komentarjev za izbris"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Javni komentarji in povratni pingi"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Ocene izdelkov"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Opombe v urejevalniku"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Druge vrste komentarjev po meri"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "Datoteka CSV vsebuje osebne podatke in vse vrste komentarjev. To ni varnostna kopija, ki bi jo bilo mogoče obnoviti. Pred brisanjem naredite varnostno kopijo zbirke podatkov."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Onemogoči komentarje"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Onemogočanje komentarjev na celotnem spletnem mestu zapre tudi ocene izdelkov. Ob ponovnem vklopu se obnovijo shranjene privzete nastavitve spletnega mesta, če so na voljo, prispevki, zaprti z ločenim vzdrževalnim gumbom, pa se ne odprejo znova."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Komentarji na tem spletnem mestu so bili onemogočeni, preden so bile zabeležene prejšnje nastavitve razprave. Po ponovnem vklopu preverite Nastavitve → Razprava."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "%d prispevek v vaši zbirki podatkov ima še vedno odprte komentarje ali pinge."
@@ -78,181 +289,113 @@ msgstr[1] "%d prispevka v vaši zbirki podatkov imata še vedno odprte komentarj
 msgstr[2] "%d prispevki v vaši zbirki podatkov imajo še vedno odprte komentarje ali pinge."
 msgstr[3] "%d prispevkov v vaši zbirki podatkov ima še vedno odprte komentarje ali pinge."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Kliknite spodnji gumb, da jih zaprete z eno varno posodobitvijo SQL. To zaobide save_post hooks in je združljivo z WPML, Yoast in drugimi vtičniki."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "To trajno spremeni stanje komentarjev in pingov pri obstoječih prispevkih. Izklop stikala jih ne bo znova odprl."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Zapri vse komentarje zdaj"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Potrdite trajno spremembo"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Da"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Ne"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Napaka pri preklopu komentarjev."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "Potrebujete pomoč pri zahtevnem čiščenju ali selitvi?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Omrežna napaka pri posodabljanju komentarjev."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Podpora za vtičnike WordPress"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "Ali res želite izbrisati vse neželene komentarje?"
+msgid "Limit deletion (optional)"
+msgstr "Omeji brisanje (neobvezno)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "Ali res želite izbrisati VSE komentarje? Tega dejanja ni mogoče razveljaviti!"
+msgid "Status"
+msgstr "Stanje"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Brisanje..."
+msgid "Any status"
+msgstr "Katero koli stanje"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Posodabljanje..."
+msgid "Approved"
+msgstr "Odobreno"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Ustvarjanje varnostne kopije..."
+msgid "Pending"
+msgstr "Na čakanju"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Neželeni komentarji so bili uspešno izbrisani."
+msgid "Spam"
+msgstr "Neželeno"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Vsi komentarji so bili uspešno izbrisani."
+msgid "Trash"
+msgstr "Smeti"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Varnostna kopija je bila uspešno ustvarjena."
+msgid "Content type"
+msgstr "Vrsta vsebine"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Napaka pri brisanju neželenih komentarjev."
+msgid "Any content type"
+msgstr "Katera koli vrsta vsebine"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Napaka pri brisanju vseh komentarjev."
+msgid "Written before"
+msgstr "Napisano pred"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Napaka pri ustvarjanju varnostne kopije."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Zgornja števila kažejo, kaj ustreza tem filtrom. Komentarji, napisani na izbrani dan, se ohranijo."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Omrežna napaka pri brisanju neželenih komentarjev."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Neveljaven filter. Preverite stanje, vrsto vsebine in datum."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Omrežna napaka pri brisanju vseh komentarjev."
+msgid "No comments match the selected types and filters."
+msgstr "Noben komentar ne ustreza izbranim vrstam in filtrom."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Omrežna napaka pri ustvarjanju varnostne kopije."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Čiščenje je končano. Če vam je ta vtičnik pomagal, kratka ocena na WordPress.org pomaga drugim lastnikom spletnih mest, da ga najdejo."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Zapiranje..."
+msgid "Write a review"
+msgstr "Napiši oceno"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Napaka pri zapiranju komentarjev."
+msgid "No thanks"
+msgstr "Ne, hvala"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Omrežna napaka pri zapiranju komentarjev."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "Vključeni odzivi na opombe v urejevalniku: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Napaka pri nalaganju stanja."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Izklopite komentarje za celotno spletno mesto ali samo za izbrane vrste vsebine, na primer strani."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Komentarji so zaprti."
+msgid "Where to disable comments"
+msgstr "Kje onemogočiti komentarje"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Varnostno preverjanje ni uspelo."
+msgid "Entire website"
+msgstr "Celotno spletno mesto"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Nezadostna dovoljenja."
+msgid "Only selected content types"
+msgstr "Samo izbrane vrste vsebine"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "Uspešno izbrisanih %d neželenih komentarjev."
+msgid "Content types without comments"
+msgstr "Vrste vsebine brez komentarjev"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Ni najdenih neželenih komentarjev."
+msgid "Save selection"
+msgstr "Shrani izbor"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Vsi komentarji so bili uspešno izbrisani."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Nova vsebina vseh vrst ima trenutno komentarje na začetku zaprte. To lahko spremenite v razdelku Nastavitve → Razprava."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Ni najdenih komentarjev."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Komentarji so onemogočeni za: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Ni najdenih komentarjev za varnostno kopiranje."
+msgid "Choose at least one content type."
+msgstr "Izberite vsaj eno vrsto vsebine."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "WP_Filesystem ni bilo mogoče inicializirati. Preverite dovoljenja datotek ali po potrebi vnesite podatke FTP."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Komentarji so onemogočeni za izbrane vrste vsebine."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Ustvarjanje datoteke varnostne kopije ni uspelo."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Varnostna kopija je bila uspešno ustvarjena."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Neveljavna oblika vnosa."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Neveljavna logična vrednost."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "Posodobitev nastavitev komentarjev ni uspela."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Komentarji so bili onemogočeni na celotnem spletnem mestu. Uporabite spodaj „Zapri vse komentarje zdaj“, če obstoječi prispevki še vedno dovoljujejo komentarje."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Komentarji so bili omogočeni na celotnem spletnem mestu."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "%d prispevek je bil zaprt."
-msgstr[1] "%d prispevka sta bila zaprta."
-msgstr[2] "%d prispevki so bili zaprti."
-msgstr[3] "%d prispevkov je bilo zaprtih."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Nastavitve so se spremenile. Znova naložite stran in poskusite še enkrat."

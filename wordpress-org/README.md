@@ -69,7 +69,7 @@ svn mkdir https://plugins.svn.wordpress.org/delete-disable-comments/trunk -m "au
    svn commit -m "Update plugin directory assets"
    ```
 
-4. **Stable Tag** in `trunk/readme.txt` muss mit dem veröffentlichten Tag übereinstimmen (`Stable tag: 1.3.0`).
+4. **Stable Tag** in `trunk/readme.txt` muss mit dem veröffentlichten Tag übereinstimmen (`Stable tag: 1.3.1`).
 
 5. Nach dem Commit erscheinen Banner und Screenshots auf der Plugin-Seite nach Cache-Aktualisierung (oft innerhalb weniger Minuten, gelegentlich länger).
 
@@ -102,9 +102,10 @@ svn mkdir https://plugins.svn.wordpress.org/delete-disable-comments/trunk -m "au
 |--------|-----------|
 | Quellsprache im Code | Englisch (`msgid` in PHP/JS) — WordPress-i18n-Standard |
 | Mitgelieferte Locales | `de_AT`, `de_DE` sowie weitere EU-Locale-Dateien (`.po` + kompilierte `.mo` im Ordner `languages/`) |
-| Automatisches Laden | Seit WordPress 4.6 lädt Core die passende `.mo`-Datei anhand der Site-Locale (`WPLANG` / Benutzersprache) |
+| Automatisches Laden | Ab WordPress 6.8 findet Core die Dateien in `languages/` über den Header `Domain Path`. Für ältere Versionen ruft das Plugin `load_plugin_textdomain()` auf. |
+| Vorrang | Ein Sprachpaket von translate.wordpress.org geht immer vor, und zwar als Ganzes: Dort fehlende Texte erscheinen englisch, auch wenn die mitgelieferte Datei sie enthält. |
 | Englische Sites | Keine `.mo` nötig — Quellstrings werden direkt angezeigt |
-| Weitere EU-Sprachen | Ältere Übersetzungen sind mitgeliefert; neue Meldungen fallen bis zur Aktualisierung gegebenenfalls auf Englisch zurück |
+| Weitere EU-Sprachen | 22 Sprachen, maschinell übersetzt und nicht von Muttersprachlern geprüft. `npm test` meldet fehlende Texte, neue Texte also immer in allen Sprachen ergänzen. |
 
 **Übersetzungen kompilieren** (nach Änderungen an `.po`-Dateien):
 

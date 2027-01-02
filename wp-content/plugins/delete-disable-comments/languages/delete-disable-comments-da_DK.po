@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Delete & Disable Comments 1.0.5\n"
+"Project-Id-Version: Delete & Disable Comments 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ostheimer/delete-disable-wp-comments/issues\n"
-"POT-Creation-Date: 2026-05-21 12:00+0200\n"
-"PO-Revision-Date: 2026-05-21 12:00+0200\n"
+"POT-Creation-Date: 2026-09-23 20:19+0200\n"
+"PO-Revision-Date: 2026-12-28 12:00+0100\n"
 "Last-Translator: Andreas Ostheimer\n"
 "Language-Team: Danish\n"
 "Language: da_DK\n"
@@ -15,240 +15,383 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Codex\n"
 
-#: admin/admin-page.php:10
-#: delete-disable-comments.php:93
-#: delete-disable-comments.php:94
-msgid "Delete & Disable Comments"
-msgstr "Slet og deaktiver kommentarer"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:61
+msgid "Error toggling comments."
+msgstr "Fejl ved skift af kommentarstatus."
 
-#: admin/admin-page.php:15
-#: delete-disable-comments.php:79
-msgid "Delete Spam Comments"
-msgstr "Slet spamkommentarer"
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:62
+msgid "Network error while updating comments."
+msgstr "Netværksfejl under opdatering af kommentarer."
 
-#: admin/admin-page.php:16
-msgid "Remove all comments marked as spam from your database."
-msgstr "Fjern alle kommentarer markeret som spam fra din database."
-
-#: admin/admin-page.php:23
-#: delete-disable-comments.php:80
-msgid "Delete All Comments"
-msgstr "Slet alle kommentarer"
-
-#: admin/admin-page.php:24
-msgid "Remove all comments from your website. You can download a backup before deletion."
-msgstr "Fjern alle kommentarer fra dit websted. Du kan downloade en sikkerhedskopi før sletning."
-
-#: admin/admin-page.php:29
-#: delete-disable-comments.php:81
-msgid "Download Backup"
-msgstr "Download sikkerhedskopi"
-
-#: admin/admin-page.php:34
-msgid "Disable Comments"
-msgstr "Deaktiver kommentarer"
-
-#: admin/admin-page.php:35
-msgid "Toggle comments on or off for your entire website."
-msgstr "Slå kommentarer til eller fra for hele dit websted."
-
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:63
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:508
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:84
 msgid "Comments are currently disabled"
 msgstr "Kommentarer er i øjeblikket deaktiveret"
 
-#: admin/admin-page.php:43
-#: admin/admin-page.php:44
-#: delete-disable-comments.php:63
-#: delete-disable-comments.php:64
-#: includes/functions.php:400
-#: includes/functions.php:401
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:64
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:509
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:85
 msgid "Comments are currently enabled"
 msgstr "Kommentarer er i øjeblikket aktiveret"
 
-#: admin/admin-page.php:64
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:65
+msgid "Permanently delete spam from public comments?"
+msgstr "Vil du slette spam fra offentlige kommentarer permanent?"
+
+#. translators: %d is the number of comments selected for deletion.
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:67
+#, php-format
+msgid "Permanently delete %d selected comments? Exporting CSV does not create a restorable backup."
+msgstr "Vil du slette %d valgte kommentarer permanent? En CSV-eksport er ikke en sikkerhedskopi, der kan gendannes."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:68
+msgid "Permanently close comments and pings on existing posts? The toggle cannot undo this change."
+msgstr "Vil du lukke kommentarer og pings på eksisterende indlæg permanent? Ændringen kan ikke fortrydes med kontakten."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:69
+msgid "Deleting..."
+msgstr "Sletter..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:70
+msgid "Updating..."
+msgstr "Opdaterer..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:71
+msgid "Creating CSV export..."
+msgstr "Opretter CSV-eksport..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:72
+msgid "comments deleted so far."
+msgstr "kommentarer slettet indtil videre."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:73
+msgid "Choose at least one comment type."
+msgstr "Vælg mindst én kommentartype."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:74
+msgid "No comments match the selected types."
+msgstr "Ingen kommentarer svarer til de valgte typer."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:75
+msgid "Spam comments have been successfully deleted."
+msgstr "Spamkommentarer er blevet slettet."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:76
+msgid "All comments have been successfully deleted."
+msgstr "Alle kommentarer er blevet slettet."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:77
+msgid "Error deleting spam comments."
+msgstr "Fejl ved sletning af spamkommentarer."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:78
+msgid "Error deleting all comments."
+msgstr "Fejl ved sletning af alle kommentarer."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:79
+msgid "Network error while deleting spam comments."
+msgstr "Netværksfejl under sletning af spamkommentarer."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:80
+msgid "Network error while deleting all comments."
+msgstr "Netværksfejl under sletning af alle kommentarer."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:81
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:27
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:31
+msgid "Delete Spam Comments"
+msgstr "Slet spamkommentarer"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:82
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:39
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:58
+msgid "Delete Selected Comments"
+msgstr "Slet valgte kommentarer"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:83
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:61
+msgid "Export all comments as CSV"
+msgstr "Eksportér alle kommentarer som CSV"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:84
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:120
+msgid "Close all comments now"
+msgstr "Luk alle kommentarer nu"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:85
+msgid "Closing..."
+msgstr "Lukker..."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:86
+msgid "Error closing comments."
+msgstr "Fejl ved lukning af kommentarer."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:87
+msgid "Network error while closing comments."
+msgstr "Netværksfejl under lukning af kommentarer."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:88
+msgid "Error loading status."
+msgstr "Fejl ved indlæsning af status."
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:96
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:97
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:15
+msgid "Delete & Disable Comments"
+msgstr "Slet og deaktiver kommentarer"
+
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:341
+#: wp-content/plugins/delete-disable-comments/delete-disable-comments.php:362
+msgid "Comments are closed."
+msgstr "Kommentarer er lukkede."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:26
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:47
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:221
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:362
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:447
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:489
+msgid "Security check failed."
+msgstr "Sikkerhedskontrollen mislykkedes."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:33
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:54
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:225
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:370
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:454
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:497
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:516
+msgid "Insufficient permissions."
+msgstr "Utilstrækkelige tilladelser."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:62
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:69
+msgid "Choose at least one valid comment type."
+msgstr "Vælg mindst én gyldig kommentartype."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:149
+msgid "Invalid cleanup cursor."
+msgstr "Ugyldig position for oprydningen."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:178
+msgid "Cleanup stopped before completion. Some comments may already be deleted; check the counts and try again."
+msgstr "Oprydningen stoppede, før den var færdig. Nogle kommentarer kan allerede være slettet. Tjek antallene, og prøv igen."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:186
+msgid "Cleanup continues in the next batch."
+msgstr "Oprydningen fortsætter med næste portion."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:187
+msgid "Selected comments were deleted."
+msgstr "De valgte kommentarer blev slettet."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:232
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:238
+msgid "Failed to create CSV export."
+msgstr "CSV-eksporten kunne ikke oprettes."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:378
+msgid "Invalid input format."
+msgstr "Ugyldigt inputformat."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:388
+msgid "Invalid boolean value."
+msgstr "Ugyldig boolesk værdi."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:404
+msgid "Failed to update comment settings."
+msgstr "Kunne ikke opdatere kommentarindstillinger."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:421
+msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
+msgstr "Kommentarer er blevet deaktiveret på hele webstedet. Brug „Luk alle kommentarer nu“ nedenfor, hvis eksisterende indlæg stadig tillader kommentarer."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:424
+msgid "The plugin is no longer blocking comments. Check Discussion defaults and any posts closed by the separate maintenance action."
+msgstr "Pluginet blokerer ikke længere kommentarer. Tjek standardindstillingerne for diskussion og de indlæg, der er lukket med den separate vedligeholdelseshandling."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:462
+msgid "Could not close post comments. No success was reported."
+msgstr "Kommentarerne på indlæg kunne ikke lukkes. Handlingen blev ikke bekræftet som gennemført."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:470
+#, php-format
+msgid "%d post was closed."
+msgid_plural "%d posts were closed."
+msgstr[0] "%d indlæg blev lukket."
+msgstr[1] "%d indlæg blev lukket."
+
+#: wp-content/plugins/delete-disable-comments/includes/functions.php:522
+msgid "Could not read comment counts."
+msgstr "Antallet af kommentarer kunne ikke læses."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:19
+msgid "Could not read comment counts. Cleanup is unavailable until the database can be read."
+msgstr "Antallet af kommentarer kunne ikke læses. Oprydning er ikke mulig, før databasen kan læses."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:28
+msgid "Remove spam from ordinary public comments. Product reviews, editor Notes and custom types stay untouched."
+msgstr "Fjern spam fra almindelige offentlige kommentarer. Produktanmeldelser, bemærkninger i editoren og brugerdefinerede typer forbliver urørte."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:29
+msgid "matching spam comments"
+msgstr "matchende spamkommentarer"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:40
+msgid "Choose what to remove. Editor Notes, product reviews and extension data are protected by default."
+msgstr "Vælg, hvad der skal fjernes. Bemærkninger i editoren, produktanmeldelser og data fra udvidelser er beskyttet som standard."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:42
+msgid "Comment types to delete"
+msgstr "Kommentartyper, der skal slettes"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:45
+msgid "Public comments and pingbacks"
+msgstr "Offentlige kommentarer og pingbacks"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:46
+msgid "Product reviews"
+msgstr "Produktanmeldelser"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:47
+msgid "Editor Notes"
+msgstr "Bemærkninger i editoren"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:48
+msgid "Other custom comment types"
+msgstr "Andre brugerdefinerede kommentartyper"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:63
+msgid "The CSV includes personal data and all comment types. It is not a restorable backup. Make a database backup before deletion."
+msgstr "CSV-filen indeholder persondata og alle kommentartyper. Den er ikke en sikkerhedskopi, der kan gendannes. Tag en sikkerhedskopi af databasen, før du sletter."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:71
+msgid "Disable Comments"
+msgstr "Deaktiver kommentarer"
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:73
+msgid "Disabling comments on the entire website also closes product reviews. Switching back restores saved site defaults when available, but does not reopen posts closed with the separate maintenance button."
+msgstr "Når du deaktiverer kommentarer på hele webstedet, lukkes produktanmeldelser også. Når du aktiverer dem igen, gendannes webstedets gemte standardindstillinger, hvis de findes, men indlæg, der er lukket med den separate vedligeholdelsesknap, åbnes ikke igen."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:75
+msgid "This site was disabled before its previous Discussion defaults were recorded. Check Settings → Discussion after switching back on."
+msgstr "Kommentarer blev deaktiveret på dette websted, før de tidligere diskussionsindstillinger blev gemt. Tjek Indstillinger → Diskussion, når du har aktiveret dem igen."
+
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:106
+#, php-format
 msgid "%d post in your database still has open comments or pings."
 msgid_plural "%d posts in your database still have open comments or pings."
 msgstr[0] "%d indlæg i din database har stadig åbne kommentarer eller pingbacks."
 msgstr[1] "%d indlæg i din database har stadig åbne kommentarer eller pingbacks."
 
-#: admin/admin-page.php:76
-msgid "Click the button below to close them in a single safe SQL update. This bypasses save_post hooks and is compatible with WPML, Yoast, and other plugins."
-msgstr "Klik på knappen nedenfor for at lukke dem med én sikker SQL-opdatering. Dette omgår save_post hooks og er kompatibelt med WPML, Yoast og andre plugins."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:117
+msgid "This permanently changes the comment and ping status of existing posts. Switching the toggle off will not reopen them."
+msgstr "Dette ændrer permanent status for kommentarer og pings på eksisterende indlæg. De åbnes ikke igen, når kontakten slås fra."
 
-#: admin/admin-page.php:79
-#: delete-disable-comments.php:82
-msgid "Close all comments now"
-msgstr "Luk alle kommentarer nu"
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:134
+msgid "Confirm permanent change"
+msgstr "Bekræft permanent ændring"
 
-#: admin/admin-page.php:95
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:138
 msgid "Yes"
 msgstr "Ja"
 
-#: admin/admin-page.php:98
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:141
 msgid "No"
 msgstr "Nej"
 
-#: delete-disable-comments.php:61
-msgid "Error toggling comments."
-msgstr "Fejl ved skift af kommentarstatus."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "Need help with a complex cleanup or migration?"
+msgstr "Har du brug for hjælp til en kompleks oprydning eller migrering?"
 
-#: delete-disable-comments.php:62
-msgid "Network error while updating comments."
-msgstr "Netværksfejl under opdatering af kommentarer."
+#: wp-content/plugins/delete-disable-comments/admin/admin-page.php:150
+msgid "WordPress plugin support"
+msgstr "Hjælp til WordPress-plugins"
 
-#: delete-disable-comments.php:65
-msgid "Do you really want to delete all spam comments?"
-msgstr "Vil du virkelig slette alle spamkommentarer?"
+msgid "Limit deletion (optional)"
+msgstr "Begræns sletningen (valgfrit)"
 
-#: delete-disable-comments.php:66
-msgid "Do you really want to delete ALL comments? This action cannot be undone!"
-msgstr "Vil du virkelig slette ALLE kommentarer? Denne handling kan ikke fortrydes!"
+msgid "Status"
+msgstr "Status"
 
-#: delete-disable-comments.php:67
-msgid "Deleting..."
-msgstr "Sletter..."
+msgid "Any status"
+msgstr "Alle statusser"
 
-#: delete-disable-comments.php:68
-msgid "Updating..."
-msgstr "Opdaterer..."
+msgid "Approved"
+msgstr "Godkendt"
 
-#: delete-disable-comments.php:69
-msgid "Creating backup..."
-msgstr "Opretter sikkerhedskopi..."
+msgid "Pending"
+msgstr "Afventer"
 
-#: delete-disable-comments.php:70
-msgid "Spam comments have been successfully deleted."
-msgstr "Spamkommentarer er blevet slettet."
+msgid "Spam"
+msgstr "Spam"
 
-#: delete-disable-comments.php:71
-msgid "All comments have been successfully deleted."
-msgstr "Alle kommentarer er blevet slettet."
+msgid "Trash"
+msgstr "Papirkurv"
 
-#: delete-disable-comments.php:72
-msgid "Backup has been successfully created."
-msgstr "Sikkerhedskopien er blevet oprettet."
+msgid "Content type"
+msgstr "Indholdstype"
 
-#: delete-disable-comments.php:73
-msgid "Error deleting spam comments."
-msgstr "Fejl ved sletning af spamkommentarer."
+msgid "Any content type"
+msgstr "Alle indholdstyper"
 
-#: delete-disable-comments.php:74
-msgid "Error deleting all comments."
-msgstr "Fejl ved sletning af alle kommentarer."
+msgid "Written before"
+msgstr "Skrevet før"
 
-#: delete-disable-comments.php:75
-msgid "Error creating backup."
-msgstr "Fejl ved oprettelse af sikkerhedskopi."
+msgid "The numbers above show what matches these filters. Comments written on the chosen day are kept."
+msgstr "Tallene ovenfor viser, hvad der svarer til disse filtre. Kommentarer skrevet på den valgte dag bevares."
 
-#: delete-disable-comments.php:76
-msgid "Network error while deleting spam comments."
-msgstr "Netværksfejl under sletning af spamkommentarer."
+msgid "Invalid filter. Check status, content type and date."
+msgstr "Ugyldigt filter. Tjek status, indholdstype og dato."
 
-#: delete-disable-comments.php:77
-msgid "Network error while deleting all comments."
-msgstr "Netværksfejl under sletning af alle kommentarer."
+msgid "No comments match the selected types and filters."
+msgstr "Ingen kommentarer svarer til de valgte typer og filtre."
 
-#: delete-disable-comments.php:78
-msgid "Network error while creating backup."
-msgstr "Netværksfejl under oprettelse af sikkerhedskopi."
+msgid "Cleanup finished. If this plugin helped you, a short review on WordPress.org helps other site owners find it."
+msgstr "Oprydningen er færdig. Hvis dette plugin hjalp dig, kan en kort anmeldelse på WordPress.org hjælpe andre webstedsejere med at finde det."
 
-#: delete-disable-comments.php:83
-msgid "Closing..."
-msgstr "Lukker..."
+msgid "Write a review"
+msgstr "Skriv en anmeldelse"
 
-#: delete-disable-comments.php:84
-msgid "Error closing comments."
-msgstr "Fejl ved lukning af kommentarer."
+msgid "No thanks"
+msgstr "Nej tak"
 
-#: delete-disable-comments.php:85
-msgid "Network error while closing comments."
-msgstr "Netværksfejl under lukning af kommentarer."
+#. translators: %d is the number of reactions deleted together with editor Notes.
+msgid "Reactions to editor Notes included: %d"
+msgstr "Heraf reaktioner på bemærkninger i editoren: %d"
 
-#: delete-disable-comments.php:86
-msgid "Error loading status."
-msgstr "Fejl ved indlæsning af status."
+msgid "Turn comments off for your entire website or only for selected content types, such as pages."
+msgstr "Slå kommentarer fra for hele webstedet eller kun for valgte indholdstyper, for eksempel sider."
 
-#: delete-disable-comments.php:325
-msgid "Comments are closed."
-msgstr "Kommentarer er lukkede."
+msgid "Where to disable comments"
+msgstr "Hvor kommentarer skal deaktiveres"
 
-#: includes/functions.php:26
-#: includes/functions.php:85
-#: includes/functions.php:139
-#: includes/functions.php:261
-#: includes/functions.php:344
-#: includes/functions.php:381
-msgid "Security check failed."
-msgstr "Sikkerhedskontrollen mislykkedes."
+msgid "Entire website"
+msgstr "Hele webstedet"
 
-#: includes/functions.php:33
-#: includes/functions.php:92
-#: includes/functions.php:146
-#: includes/functions.php:269
-#: includes/functions.php:351
-#: includes/functions.php:389
-msgid "Insufficient permissions."
-msgstr "Utilstrækkelige tilladelser."
+msgid "Only selected content types"
+msgstr "Kun valgte indholdstyper"
 
-#: includes/functions.php:67
-msgid "Successfully deleted %d spam comments."
-msgstr "%d spamkommentarer blev slettet."
+msgid "Content types without comments"
+msgstr "Indholdstyper uden kommentarer"
 
-#: includes/functions.php:74
-msgid "No spam comments found."
-msgstr "Ingen spamkommentarer fundet."
+msgid "Save selection"
+msgstr "Gem valg"
 
-#: includes/functions.php:123
-msgid "Successfully deleted all comments."
-msgstr "Alle kommentarer blev slettet."
+msgid "New content of all types currently starts with closed comments. You can change this under Settings → Discussion."
+msgstr "Nyt indhold af alle typer starter i øjeblikket med lukkede kommentarer. Du kan ændre det under Indstillinger → Diskussion."
 
-#: includes/functions.php:128
-msgid "No comments found."
-msgstr "Ingen kommentarer fundet."
+#. translators: %s: comma-separated list of content types, for example "Pages, Media".
+#, php-format
+msgid "Comments are disabled for: %s"
+msgstr "Kommentarer er deaktiveret for: %s"
 
-#: includes/functions.php:190
-msgid "No comments found to backup."
-msgstr "Ingen kommentarer fundet til sikkerhedskopi."
+msgid "Choose at least one content type."
+msgstr "Vælg mindst én indholdstype."
 
-#: includes/functions.php:214
-msgid "Could not initialize WP_Filesystem. Check file permissions or provide FTP credentials if required."
-msgstr "Kunne ikke initialisere WP_Filesystem. Kontroller filrettighederne, eller angiv FTP-oplysninger, hvis det kræves."
+msgid "Comments have been disabled for the selected content types."
+msgstr "Kommentarer er blevet deaktiveret for de valgte indholdstyper."
 
-#: includes/functions.php:232
-msgid "Failed to create backup file."
-msgstr "Kunne ikke oprette sikkerhedskopifil."
-
-#: includes/functions.php:249
-msgid "Backup created successfully."
-msgstr "Sikkerhedskopi oprettet."
-
-#: includes/functions.php:277
-msgid "Invalid input format."
-msgstr "Ugyldigt inputformat."
-
-#: includes/functions.php:287
-msgid "Invalid boolean value."
-msgstr "Ugyldig boolesk værdi."
-
-#: includes/functions.php:303
-msgid "Failed to update comment settings."
-msgstr "Kunne ikke opdatere kommentarindstillinger."
-
-#: includes/functions.php:318
-msgid "Comments have been disabled site-wide. Use \"Close all comments now\" below if existing posts still allow comments."
-msgstr "Kommentarer er blevet deaktiveret på hele webstedet. Brug „Luk alle kommentarer nu“ nedenfor, hvis eksisterende indlæg stadig tillader kommentarer."
-
-#: includes/functions.php:321
-msgid "Comments have been enabled site-wide."
-msgstr "Kommentarer er blevet aktiveret på hele webstedet."
-
-#: includes/functions.php:362
-msgid "%d post was closed."
-msgid_plural "%d posts were closed."
-msgstr[0] "%d indlæg blev lukket."
-msgstr[1] "%d indlæg blev lukket."
+msgid "The settings have changed. Reload the page and try again."
+msgstr "Indstillingerne er blevet ændret. Genindlæs siden, og prøv igen."
