@@ -91,7 +91,7 @@ svn mkdir https://plugins.svn.wordpress.org/delete-disable-comments/trunk -m "au
 ## Hinweise
 
 - Screenshots und Banner nutzen englische UI-Texte (breitere Reichweite im Verzeichnis).
-- Die aktuelle Admin-Oberfläche ist auf Deutsch vollständig übersetzt. Andere mitgelieferte Locales können bei neuen Meldungen auf Englisch zurückfallen.
+- Die Admin-Oberfläche ist auf Deutsch und in 22 weiteren Sprachen vollständig übersetzt.
 - Review-Feedback von WordPress.org ist im Repo unter `documentation/archive/wordpress-org-review-feedback.md` archiviert.
 
 ## Mehrsprachigkeit (EU)

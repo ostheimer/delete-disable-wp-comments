@@ -1,6 +1,6 @@
 # ROADMAP – Delete & Disable Comments
 
-Stand: 2026-12-28 (v1.3.0 veröffentlicht)
+Stand: 2027-01-02 (v1.3.1 veröffentlicht)
 
 ## Erledigt
 
@@ -32,7 +32,8 @@ Stand: 2026-12-28 (v1.3.0 veröffentlicht)
 | Release 1.2.1 auf WordPress.org | ✅ | 27.12.2026, deutsche Texte in GlotPress eingetragen |
 | Kommentare nur für ausgewählte Inhaltstypen abschalten | ✅ | v1.3.0, Option `ddwpc_disabled_post_types` (leer = gesamte Website) |
 | Release 1.3.0 auf WordPress.org | ✅ | 27.12.2026, deutsche Texte in GlotPress eingetragen |
-| Oberfläche in 22 weiteren Sprachen vollständig übersetzt, Laden vor WordPress 6.8 | ✅ | v1.3.1, noch nicht veröffentlicht |
+| Oberfläche in 22 weiteren Sprachen vollständig übersetzt, Laden vor WordPress 6.8 | ✅ | v1.3.1, maschinell übersetzt, nicht von Muttersprachlern geprüft |
+| Release 1.3.1 auf WordPress.org | ✅ | 02.01.2027, erster SVN-Upload aus der Cloud |
 
 ## In Arbeit / Geplant
 
