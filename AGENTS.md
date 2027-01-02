@@ -18,10 +18,12 @@ die Fragen, immer nur eine auf einmal. Der frühere PM-Chat am Mac ist abgelöst
 - Vor jeder sichtbaren Änderung bekommt der Inhaber ein Bild vom Ist-Zustand und vom Entwurf und sagt Ja.
 - Ohne das Ja des Inhabers zu genau dieser Version weder Tag `v*` noch SVN-Upload. Liegt es vor, wird nicht noch
   einmal gefragt. Einen vorhandenen Tag nie neu setzen.
-- Den Tag `v*` setzt ein Chat am Mac, weil das aus der Cloud nicht geht. Er verlangt dafür ein vom Inhaber getipptes
-  Ja, ein Klick auf eine Karte reicht ihm nicht. Der SVN-Upload nach wordpress.org läuft aus der Cloud (erstmals
-  am 02.01.2027 mit 1.3.1) oder am Mac. Die Datei mit den SVN-Zugangsdaten nie anzeigen. Ist der Mac für den Tag
-  nicht erreichbar, wartet die Veröffentlichung, und der Koordinator sagt es dem Inhaber.
+- Den Tag `v*` setzt ein Chat am Mac, den der Koordinator startet, weil das aus der Cloud nicht geht. Beobachtung,
+  keine Vorgabe des Inhabers: Bei 1.3.1 nahm die Sicherheitsprüfung am Mac eine weitergegebene Kartenantwort nicht
+  an, sondern erst seine getippte Nachricht. Damit er nur einmal gefragt wird, bittet die Frage nach der Freigabe
+  gleich um einen getippten Satz, der Version und Tag nennt. Der SVN-Upload nach wordpress.org läuft aus der Cloud
+  (erstmals am 02.01.2027 mit 1.3.1) oder am Mac. Die Datei mit den SVN-Zugangsdaten nie anzeigen. Ist der Mac für
+  den Tag nicht erreichbar, wartet die Veröffentlichung, und der Koordinator sagt es dem Inhaber.
 - Ist eine Version mit wesentlicher Neuerung live geprüft, bekommt ihr GitHub-Release zusätzlich zum
   vorhandenen Text den Abschnitt „Projekt-Update“ nach dem Muster von v1.2.0. Kein neuer Tag, und nie für
   Sicherheitslücken oder interne Änderungen.
